@@ -19,6 +19,7 @@
 package org.apache.flink.runtime.operators.coordination;
 
 import org.apache.flink.runtime.concurrent.ComponentMainThreadExecutor;
+import org.apache.flink.runtime.execution.ExecutionState;
 import org.apache.flink.runtime.executiongraph.ExecutionAttemptID;
 import org.apache.flink.runtime.messages.Acknowledge;
 import org.apache.flink.runtime.operators.coordination.util.IncompleteFuturesTracker;
@@ -120,6 +121,16 @@ class SubtaskGatewayImpl implements OperatorCoordinator.SubtaskGateway {
                                 if (isToleratedLoss(evt, failure)) {
                                     return;
                                 }
+                                if (isTaskAlreadyFailed(failure)) {
+                                    // The task failed on its own and reports that failure to the
+                                    // scheduler. Failing it here as well would only race with that
+                                    // report and replace the actual failure cause.
+                                    LOG.info(
+                                            "Not failing {} for the lost event '{}': the task has already failed.",
+                                            subtaskAccess.subtaskName(),
+                                            evt);
+                                    return;
+                                }
                                 String msg =
                                         String.format(
                                                 EVENT_LOSS_ERROR_MESSAGE,
@@ -159,6 +170,12 @@ class SubtaskGatewayImpl implements OperatorCoordinator.SubtaskGateway {
     private static boolean isToleratedLoss(OperatorEvent evt, Throwable failure) {
         return evt.isLossTolerant()
                 && ExceptionUtils.findThrowable(failure, TaskNotRunningException.class).isPresent();
+    }
+
+    private static boolean isTaskAlreadyFailed(Throwable failure) {
+        return ExceptionUtils.findThrowable(failure, TaskNotRunningException.class)
+                .map(e -> e.getState() == ExecutionState.FAILED)
+                .orElse(false);
     }
 
     private void sendEventInternal(

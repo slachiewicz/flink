@@ -19,6 +19,7 @@
 package org.apache.flink.runtime.operators.coordination;
 
 import org.apache.flink.runtime.concurrent.ComponentMainThreadExecutorServiceAdapter;
+import org.apache.flink.runtime.execution.ExecutionState;
 import org.apache.flink.runtime.messages.Acknowledge;
 import org.apache.flink.runtime.operators.coordination.EventReceivingTasks.EventWithSubtask;
 import org.apache.flink.runtime.operators.coordination.EventReceivingTasks.TestSubtaskAccess;
@@ -189,6 +190,49 @@ class SubtaskGatewayImplTest {
 
         assertThat(future).isCompletedExceptionally();
         assertThat(subtaskAccess.getTaskFailoverReasons()).isEmpty();
+    }
+
+    @Test
+    void lostEventToTaskFailedOnTaskManagerDoesNotTriggerFailover() {
+        final TestSubtaskAccess subtaskAccess =
+                sendEventFailingWith(
+                        new FlinkException(
+                                new TaskNotRunningException("Task", ExecutionState.FAILED)));
+
+        assertThat(subtaskAccess.getTaskFailoverReasons()).isEmpty();
+    }
+
+    @Test
+    void lostEventToTaskNotRunningInOtherStateTriggersFailover() {
+        final TestSubtaskAccess subtaskAccess =
+                sendEventFailingWith(
+                        new FlinkException(
+                                new TaskNotRunningException("Task", ExecutionState.FINISHED)));
+
+        assertThat(subtaskAccess.getTaskFailoverReasons()).hasSize(1);
+    }
+
+    @Test
+    void lostEventToTaskWithUnknownStateTriggersFailover() {
+        assertThat(
+                        sendEventFailingWith(new TaskNotRunningException("Task not running"))
+                                .getTaskFailoverReasons())
+                .hasSize(1);
+    }
+
+    private static TestSubtaskAccess sendEventFailingWith(Throwable failure) {
+        final EventReceivingTasks receiver =
+                EventReceivingTasks.createForRunningTasksFailingRpcs(failure);
+        final TestSubtaskAccess subtaskAccess =
+                (TestSubtaskAccess) getUniqueElement(receiver.getAccessesForSubtask(10));
+        final SubtaskGatewayImpl gateway =
+                new SubtaskGatewayImpl(
+                        subtaskAccess,
+                        ComponentMainThreadExecutorServiceAdapter.forMainThread(),
+                        new IncompleteFuturesTracker());
+
+        assertThat(gateway.sendEvent(new TestOperatorEvent(42, false))).isCompletedExceptionally();
+        return subtaskAccess;
     }
 
     private static <T> T getUniqueElement(Collection<T> collection) {

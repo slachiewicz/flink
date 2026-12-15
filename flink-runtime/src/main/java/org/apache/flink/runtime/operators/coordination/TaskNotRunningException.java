@@ -21,16 +21,32 @@ package org.apache.flink.runtime.operators.coordination;
 import org.apache.flink.runtime.execution.ExecutionState;
 import org.apache.flink.util.FlinkException;
 
+import javax.annotation.Nullable;
+
 /** An exception indicating that a target task is not running. */
 public class TaskNotRunningException extends FlinkException {
 
     private static final long serialVersionUID = 1L;
 
+    /** The state the task was in when it rejected the request, if known. */
+    @Nullable private final ExecutionState state;
+
     public TaskNotRunningException(String message) {
         super(message);
+        this.state = null;
     }
 
     public TaskNotRunningException(String taskDescription, ExecutionState state) {
         super(taskDescription + " is currently not RUNNING but in state " + state);
+        this.state = state;
+    }
+
+    /**
+     * Returns the state the task was in when it rejected the request, or null if the sender did not
+     * record it.
+     */
+    @Nullable
+    public ExecutionState getState() {
+        return state;
     }
 }

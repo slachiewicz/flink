@@ -39,9 +39,11 @@ import org.apache.flink.runtime.io.network.partition.ResultPartitionID;
 import org.apache.flink.runtime.io.network.partition.ResultPartitionType;
 import org.apache.flink.runtime.io.network.partition.consumer.RemoteChannelStateChecker;
 import org.apache.flink.runtime.jobgraph.IntermediateDataSetID;
+import org.apache.flink.runtime.jobgraph.OperatorID;
 import org.apache.flink.runtime.jobgraph.tasks.AbstractInvokable;
 import org.apache.flink.runtime.jobgraph.tasks.TaskInvokable;
 import org.apache.flink.runtime.jobmanager.PartitionProducerDisposedException;
+import org.apache.flink.runtime.operators.coordination.TaskNotRunningException;
 import org.apache.flink.runtime.operators.testutils.ExpectedTestException;
 import org.apache.flink.runtime.shuffle.PartitionDescriptor;
 import org.apache.flink.runtime.shuffle.PartitionDescriptorBuilder;
@@ -83,6 +85,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.apache.flink.runtime.testutils.CommonTestUtils.waitUntilCondition;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
@@ -266,6 +269,20 @@ class TaskTest {
 
         // verify final state
         assertThat(task.getExecutionState()).isSameAs(ExecutionState.FAILED);
+    }
+
+    @Test
+    void testDeliverOperatorEventToFailedTask() throws Exception {
+        final Task task = createTaskBuilder().build(Executors.directExecutor());
+        task.failExternally(new Exception("test"));
+
+        assertThatThrownBy(() -> task.deliverOperatorEvent(new OperatorID(), null))
+                .isInstanceOfSatisfying(
+                        TaskNotRunningException.class,
+                        exception ->
+                                assertThat(exception.getState()).isSameAs(ExecutionState.FAILED));
+
+        task.run();
     }
 
     @Test

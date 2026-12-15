@@ -1564,7 +1564,7 @@ public class Task
         if (invokable == null
                 || (currentState != ExecutionState.RUNNING
                         && currentState != ExecutionState.INITIALIZING)) {
-            throw new TaskNotRunningException("Task is not running, but in state " + currentState);
+            throw new TaskNotRunningException("Task", currentState);
         }
 
         if (invokable instanceof CoordinatedTask) {
