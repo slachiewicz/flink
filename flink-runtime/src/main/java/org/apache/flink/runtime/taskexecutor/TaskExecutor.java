@@ -261,6 +261,12 @@ public class TaskExecutor extends RpcEndpoint implements TaskExecutorGateway {
 
     private final TaskSlotTable<Task> taskSlotTable;
 
+    /**
+     * Final FAILED reports in flight after their attempts have been removed from the slot table.
+     */
+    private final Map<ExecutionAttemptID, CompletableFuture<Acknowledge>> pendingFailureReports =
+            new HashMap<>();
+
     private final Map<JobID, UUID> currentSlotOfferPerJob = new HashMap<>();
 
     private final JobTable jobTable;
@@ -1444,9 +1450,20 @@ public class TaskExecutor extends RpcEndpoint implements TaskExecutorGateway {
 
         final Task task = taskSlotTable.getTask(executionAttemptID);
         if (task == null) {
-            return FutureUtils.completedExceptionally(
+            final TaskNotRunningException notRunning =
                     new TaskNotRunningException(
-                            "Task " + executionAttemptID + " not running on TaskManager"));
+                            "Task " + executionAttemptID + " not running on TaskManager");
+            final CompletableFuture<Acknowledge> failureReport =
+                    pendingFailureReports.get(executionAttemptID);
+            if (failureReport != null) {
+                // Let the JobMaster process the original failure before it sees the event loss.
+                // A failed or timed-out report still allows the normal event-loss handling.
+                return failureReport.handle(
+                        (ack, reportFailure) -> {
+                            throw new CompletionException(notRunning);
+                        });
+            }
+            return FutureUtils.completedExceptionally(notRunning);
         }
 
         try {
@@ -2116,8 +2133,12 @@ public class TaskExecutor extends RpcEndpoint implements TaskExecutorGateway {
         CompletableFuture<Acknowledge> futureAcknowledge =
                 jobMasterGateway.updateTaskExecutionState(taskExecutionState);
 
+        if (taskExecutionState.getExecutionState() == ExecutionState.FAILED) {
+            pendingFailureReports.put(executionAttemptID, futureAcknowledge);
+        }
         futureAcknowledge.whenCompleteAsync(
                 (ack, throwable) -> {
+                    pendingFailureReports.remove(executionAttemptID, futureAcknowledge);
                     if (throwable != null) {
                         failTask(jobID, executionAttemptID, throwable);
                     }

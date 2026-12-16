@@ -38,6 +38,7 @@ import org.apache.flink.runtime.deployment.TaskDeploymentDescriptor;
 import org.apache.flink.runtime.deployment.TaskDeploymentDescriptorBuilder;
 import org.apache.flink.runtime.entrypoint.ClusterInformation;
 import org.apache.flink.runtime.execution.Environment;
+import org.apache.flink.runtime.execution.ExecutionState;
 import org.apache.flink.runtime.execution.librarycache.TestingClassLoaderLease;
 import org.apache.flink.runtime.executiongraph.ExecutionAttemptID;
 import org.apache.flink.runtime.externalresource.ExternalResourceInfoProvider;
@@ -56,6 +57,8 @@ import org.apache.flink.runtime.io.network.partition.TaskExecutorPartitionTracke
 import org.apache.flink.runtime.io.network.partition.TaskExecutorPartitionTrackerImpl;
 import org.apache.flink.runtime.io.network.partition.TestingTaskExecutorPartitionTracker;
 import org.apache.flink.runtime.jobgraph.IntermediateDataSetID;
+import org.apache.flink.runtime.jobgraph.OperatorID;
+import org.apache.flink.runtime.jobgraph.tasks.AbstractInvokable;
 import org.apache.flink.runtime.jobgraph.tasks.TaskInvokable;
 import org.apache.flink.runtime.jobmaster.AllocatedSlotInfo;
 import org.apache.flink.runtime.jobmaster.AllocatedSlotReport;
@@ -70,6 +73,9 @@ import org.apache.flink.runtime.messages.Acknowledge;
 import org.apache.flink.runtime.metrics.NoOpMetricRegistry;
 import org.apache.flink.runtime.metrics.groups.TaskManagerMetricGroup;
 import org.apache.flink.runtime.metrics.groups.UnregisteredMetricGroups;
+import org.apache.flink.runtime.operators.coordination.OperatorEvent;
+import org.apache.flink.runtime.operators.coordination.TaskNotRunningException;
+import org.apache.flink.runtime.operators.coordination.TestOperatorEvent;
 import org.apache.flink.runtime.registration.RegistrationResponse;
 import org.apache.flink.runtime.registration.RegistrationResponse.Failure;
 import org.apache.flink.runtime.registration.RetryingRegistrationConfiguration;
@@ -99,6 +105,7 @@ import org.apache.flink.runtime.taskexecutor.slot.TestingTaskSlotTable;
 import org.apache.flink.runtime.taskexecutor.slot.ThreadSafeTaskSlotTable;
 import org.apache.flink.runtime.taskmanager.LocalUnresolvedTaskManagerLocation;
 import org.apache.flink.runtime.taskmanager.Task;
+import org.apache.flink.runtime.taskmanager.TaskExecutionState;
 import org.apache.flink.runtime.taskmanager.UnresolvedTaskManagerLocation;
 import org.apache.flink.runtime.testtasks.BlockingNoOpInvokable;
 import org.apache.flink.runtime.testtasks.NoOpInvokable;
@@ -112,6 +119,7 @@ import org.apache.flink.util.ExceptionUtils;
 import org.apache.flink.util.ExecutorUtils;
 import org.apache.flink.util.FlinkException;
 import org.apache.flink.util.Reference;
+import org.apache.flink.util.SerializedValue;
 import org.apache.flink.util.TimeUtils;
 import org.apache.flink.util.concurrent.Executors;
 import org.apache.flink.util.concurrent.FutureUtils;
@@ -128,6 +136,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -2846,6 +2856,17 @@ class TaskExecutorTest {
     private TaskExecutorTestingContext createTaskExecutorTestingContext(
             final TaskSlotTable<Task> taskSlotTable, HeartbeatServices heartbeatServices)
             throws IOException {
+        return createTaskExecutorTestingContext(
+                taskSlotTable,
+                heartbeatServices,
+                state -> CompletableFuture.completedFuture(Acknowledge.get()));
+    }
+
+    private TaskExecutorTestingContext createTaskExecutorTestingContext(
+            TaskSlotTable<Task> taskSlotTable,
+            HeartbeatServices heartbeatServices,
+            Function<TaskExecutionState, CompletableFuture<Acknowledge>> updateTaskState)
+            throws IOException {
         final OneShotLatch offerSlotsLatch = new OneShotLatch();
         final TestingJobMasterGateway jobMasterGateway =
                 new TestingJobMasterGatewayBuilder()
@@ -2854,6 +2875,7 @@ class TaskExecutorTest {
                                     offerSlotsLatch.trigger();
                                     return CompletableFuture.completedFuture(slotOffers);
                                 })
+                        .setUpdateTaskExecutionStateFunction(updateTaskState)
                         .build();
         rpc.registerGateway(jobMasterGateway.getAddress(), jobMasterGateway);
 
@@ -3084,6 +3106,79 @@ class TaskExecutorTest {
         // verify
         assertThat(SharedResourceCollectingInvokable.timesAllocated).hasValue(1);
         assertThat(SharedResourceCollectingInvokable.timesDeallocated).hasValue(1);
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void testOperatorEventToRemovedFailedTaskWaitsForFinalStateReport(boolean acknowledged)
+            throws Exception {
+        final CompletableFuture<TaskExecutionState> reportedFailure = new CompletableFuture<>();
+        final CompletableFuture<Acknowledge> reportAcknowledgment = new CompletableFuture<>();
+        try (TaskExecutorTestingContext ctx =
+                createTaskExecutorTestingContext(
+                        TaskSlotUtils.createTaskSlotTable(1, EXECUTOR_EXTENSION.getExecutor()),
+                        HeartbeatServices.noOp(),
+                        state -> {
+                            if (state.getExecutionState() == ExecutionState.FAILED) {
+                                reportedFailure.complete(state);
+                                return reportAcknowledgment;
+                            }
+                            return CompletableFuture.completedFuture(Acknowledge.get());
+                        })) {
+            ctx.start();
+            final ResourceManagerId rmId = getResourceManagerId();
+            final TaskExecutorGateway gateway =
+                    ctx.taskExecutor.getSelfGateway(TaskExecutorGateway.class);
+            final AllocationID allocationId = new AllocationID();
+            requestSlot(
+                    gateway,
+                    jobId,
+                    allocationId,
+                    new SlotID(ctx.taskExecutor.getResourceID(), 0),
+                    ResourceProfile.UNKNOWN,
+                    ctx.jobMasterGateway.getAddress(),
+                    rmId);
+            ctx.offerSlotsLatch.await();
+            final ExecutionAttemptID attemptId =
+                    submit(allocationId, ctx.jobMasterGateway, gateway, FailingInvokable.class);
+
+            final TaskExecutionState failure = reportedFailure.get(10, TimeUnit.SECONDS);
+            assertThat(failure.getID()).isEqualTo(attemptId);
+            assertThat(failure.getError(getClass().getClassLoader()))
+                    .hasMessage("original task failure");
+            final SerializedValue<OperatorEvent> event =
+                    new SerializedValue<>(new TestOperatorEvent());
+            final CompletableFuture<Acknowledge> eventResult =
+                    callInMain(
+                            ctx,
+                            () -> {
+                                assertThat(ctx.taskSlotTable.getTask(attemptId)).isNull();
+                                return ctx.taskExecutor.sendOperatorEventToTask(
+                                        attemptId, new OperatorID(), event);
+                            });
+
+            assertThat(eventResult).isNotDone();
+            if (acknowledged) {
+                reportAcknowledgment.complete(Acknowledge.get());
+            } else {
+                reportAcknowledgment.completeExceptionally(new FlinkException("report rejected"));
+            }
+            assertThat(eventResult)
+                    .failsWithin(Duration.ofSeconds(10))
+                    .withThrowableOfType(ExecutionException.class)
+                    .withCauseInstanceOf(TaskNotRunningException.class);
+        }
+    }
+
+    public static final class FailingInvokable extends AbstractInvokable {
+        public FailingInvokable(Environment environment) {
+            super(environment);
+        }
+
+        @Override
+        public void invoke() {
+            throw new IllegalStateException("original task failure");
+        }
     }
 
     private void waitForTasks(
