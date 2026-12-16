@@ -1,0 +1,38 @@
+    static java.util.concurrent.CountDownLatch entered, release;
+    public static class Held extends AbstractInvokable {
+        public Held(Environment env) { super(env); }
+        public void invoke() { throw new IllegalStateException("application"); }
+        public void cleanUp(Throwable t) throws Exception {
+            entered.countDown();
+            release.await();
+        }
+    }
+
+    @Test
+    void replay40078() throws Exception {
+        entered = new java.util.concurrent.CountDownLatch(1);
+        release = new java.util.concurrent.CountDownLatch(1);
+        TaskManagerActions actions = org.mockito.Mockito.mock(TaskManagerActions.class);
+        Task task = createTaskBuilder().setInvokable(Held.class).setTaskManagerActions(actions)
+                .build(Executors.directExecutor());
+        task.startTaskThread();
+        try {
+            assertThat(entered.await(15, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
+            assertThat(task.getExecutionState()).isEqualTo(ExecutionState.FAILED);
+            assertThat(task.getFailureCause()).hasMessage("application");
+            assertThat(task.getTerminationFuture()).isNotDone();
+            Throwable rejection = org.assertj.core.api.Assertions.catchThrowable(
+                    () -> task.deliverOperatorEvent(null, null));
+            assertThat(rejection).isInstanceOf(TaskNotRunningException.class);
+            Replay.check(rejection, false, Boolean.getBoolean("original"));
+            Replay.check(rejection, true, false);
+            Replay.check(new TaskNotRunningException("missing"), false, true);
+            org.mockito.Mockito.verify(actions, org.mockito.Mockito.never()).updateTaskExecutionState(
+                    org.mockito.ArgumentMatchers.argThat(x -> x.getExecutionState() == ExecutionState.FAILED));
+        } finally {
+            release.countDown();
+            task.getTerminationFuture().get(15, java.util.concurrent.TimeUnit.SECONDS);
+        }
+        org.mockito.Mockito.verify(actions).updateTaskExecutionState(
+                org.mockito.ArgumentMatchers.argThat(x -> x.getExecutionState() == ExecutionState.FAILED));
+    }
