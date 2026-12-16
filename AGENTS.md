@@ -1,0 +1,2 @@
+Local collaboration research only. Never publish, push, schedule, contact assignees or modify upstream working trees. Preserve existing work. Pin revisions and check hashes before experiments.
+For each case separate source evidence, environment, desired properties and hypotheses. Split observable writes and queues. Bound identities explicitly. Require reachability, weak versus strong fairness sensitivity, exact negative controls and controlled Java replay. Record failed runs too. Review raw logs before interpreting abstract results. No claim about all of Flink.

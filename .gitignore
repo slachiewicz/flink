@@ -1,0 +1,7 @@
+.src/
+.search
+*.jar
+states/
+*.class
+*_TTrace*
+.build/
