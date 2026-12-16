@@ -1,0 +1,39 @@
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/Task.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/Task.java
+@@ -1564,6 +1564,9 @@
+         if (invokable == null
+                 || (currentState != ExecutionState.RUNNING
+                         && currentState != ExecutionState.INITIALIZING)) {
++            if (currentState == ExecutionState.FAILED && failureCause != null) {
++                throw new TaskNotRunningException("Task failed", new org.apache.flink.util.SerializedThrowable(failureCause));
++            }
+             throw new TaskNotRunningException("Task is not running, but in state " + currentState);
+         }
+ 
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/TaskNotRunningException.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/TaskNotRunningException.java
+@@ -26,6 +26,10 @@
+ 
+     private static final long serialVersionUID = 1L;
+ 
++    public TaskNotRunningException(String message, org.apache.flink.util.SerializedThrowable failure) {
++        super(message, failure);
++    }
++
+     public TaskNotRunningException(String message) {
+         super(message);
+     }
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/SubtaskGatewayImpl.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/SubtaskGatewayImpl.java
+@@ -128,7 +128,10 @@
+                                 Runnables.assertNoException(
+                                         () ->
+                                                 subtaskAccess.triggerTaskFailover(
+-                                                        new FlinkException(msg, failure)));
++                                                        ExceptionUtils.findThrowable(failure, TaskNotRunningException.class)
++                                                                .map(Throwable::getCause)
++                                                                .filter(org.apache.flink.util.SerializedThrowable.class::isInstance)
++                                                                .orElseGet(() -> new FlinkException(msg, failure))));
+                             }
+                         },
+                         mainThreadExecutor);

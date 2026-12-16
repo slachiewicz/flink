@@ -1,0 +1,50 @@
+--- a/flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/Task.java
++++ b/flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/Task.java
+@@ -1115,17 +1115,35 @@
+         return transitionState(currentState, newState, null);
+     }
+ 
++    private final Object failedWriter = new Object();
++    private Throwable eventFailure;
++
++    private boolean publishState(ExecutionState expected, ExecutionState next, Throwable cause) {
++        if (next != ExecutionState.FAILED) {
++            return STATE_UPDATER.compareAndSet(this, expected, next);
++        }
++        // Serialize competing failed writers. Only a winning FAILED CAS makes
++        // this field readable by event delivery. FAILED is terminal.
++        synchronized (failedWriter) {
++            if (executionState != expected || expected == ExecutionState.FAILED) {
++                return false;
++            }
++            eventFailure = cause;
++            return STATE_UPDATER.compareAndSet(this, expected, next);
++        }
++    }
++
+     /**
+      * Try to transition the execution state from the current state to the new state.
+      *
+      * @param currentState of the execution
+      * @param newState of the execution
+      * @param cause of the transition change or null
+      * @return true if the transition was successful, otherwise false
+      */
+     private boolean transitionState(
+             ExecutionState currentState, ExecutionState newState, Throwable cause) {
+-        if (STATE_UPDATER.compareAndSet(this, currentState, newState)) {
++        if (publishState(currentState, newState, cause)) {
+             if (cause == null) {
+                 LOG.info(
+                         "{} ({}) switched from {} to {}.",
+@@ -1564,8 +1582,8 @@
+         if (invokable == null
+                 || (currentState != ExecutionState.RUNNING
+                         && currentState != ExecutionState.INITIALIZING)) {
+-            if (currentState == ExecutionState.FAILED && failureCause != null) {
+-                throw new TaskNotRunningException("Task failed", new org.apache.flink.util.SerializedThrowable(failureCause));
++            if (currentState == ExecutionState.FAILED && eventFailure != null) {
++                throw new TaskNotRunningException("Task failed", new org.apache.flink.util.SerializedThrowable(eventFailure));
+             }
+             throw new TaskNotRunningException("Task is not running, but in state " + currentState);
+         }

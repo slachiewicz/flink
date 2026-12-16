@@ -1,7 +1,25 @@
     static java.util.concurrent.CountDownLatch entered, release;
+    static volatile Task subject;
+    static java.util.concurrent.CountDownLatch gap, resume;
+    static class Probe extends IllegalStateException {
+        private transient boolean paused;
+        Probe() { super("application"); }
+        @Override
+        public Throwable getCause() {
+            if (subject.getExecutionState() == ExecutionState.FAILED && !paused) {
+                paused = true;
+                gap.countDown();
+                try {
+                    if (!resume.await(20, java.util.concurrent.TimeUnit.SECONDS)) throw new AssertionError();
+                } catch (InterruptedException ex) { throw new AssertionError(ex); }
+            }
+            return null;
+        }
+    }
+
     public static class Held extends AbstractInvokable {
         public Held(Environment env) { super(env); }
-        public void invoke() { throw new IllegalStateException("application"); }
+        public void invoke() { throw new Probe(); }
         public void cleanUp(Throwable t) throws Exception {
             entered.countDown();
             release.await();
@@ -15,8 +33,21 @@
         TaskManagerActions actions = org.mockito.Mockito.mock(TaskManagerActions.class);
         Task task = createTaskBuilder().setInvokable(Held.class).setTaskManagerActions(actions)
                 .build(Executors.directExecutor());
+        subject = task;
+        gap = new java.util.concurrent.CountDownLatch(1);
+        resume = new java.util.concurrent.CountDownLatch(1);
         task.startTaskThread();
         try {
+            assertThat(gap.await(15, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
+            assertThat(task.getFailureCause()).isNull();
+            task.failExternally(new IllegalArgumentException("competing failure"));
+            assertThat(task.getFailureCause()).isNull();
+            System.out.println("before publication");
+            Throwable early = org.assertj.core.api.Assertions.catchThrowable(
+                    () -> task.deliverOperatorEvent(null, null));
+            Replay.check(early, false, Boolean.getBoolean("original"), true);
+            resume.countDown();
+            System.out.println("inside cleanup");
             assertThat(entered.await(15, java.util.concurrent.TimeUnit.SECONDS)).isTrue();
             assertThat(task.getExecutionState()).isEqualTo(ExecutionState.FAILED);
             assertThat(task.getFailureCause()).hasMessage("application");
@@ -30,6 +61,7 @@
             org.mockito.Mockito.verify(actions, org.mockito.Mockito.never()).updateTaskExecutionState(
                     org.mockito.ArgumentMatchers.argThat(x -> x.getExecutionState() == ExecutionState.FAILED));
         } finally {
+            resume.countDown();
             release.countDown();
             task.getTerminationFuture().get(15, java.util.concurrent.TimeUnit.SECONDS);
         }

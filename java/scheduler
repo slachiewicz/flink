@@ -1,0 +1,40 @@
+    @Test
+    void replayScheduler() throws Exception {
+        Throwable rejection = java.util.Objects.requireNonNull(Replay.early);
+        CompletableFuture<Acknowledge> rpc = new CompletableFuture<>();
+        DefaultScheduler scheduler = createSchedulerAndDeployTasks((id, op, event) -> rpc);
+        var attempt = scheduler.getExecutionGraph().getJobVertex(testVertexId)
+                .getTaskVertices()[0].getCurrentExecutionAttempt();
+        var result = getCoordinator(scheduler).getSubtaskGateway(0).sendEvent(new TestOperatorEvent());
+        executor.triggerAll();
+        assertThat(result).isNotDone();
+        rpc.completeExceptionally(rejection);
+        executor.triggerAll();
+        assertThat(result).isCompletedExceptionally();
+        if ("f".equals(System.getProperty("variant"))) {
+            assertThat(attempt.getState()).isEqualTo(ExecutionState.RUNNING);
+            System.out.println("scheduler still running before report");
+        } else {
+            assertThat(attempt.getState()).isEqualTo(ExecutionState.FAILED);
+            String error = attempt.getFailureInfo().get().getException().getFullStringifiedStackTrace();
+            System.out.println("scheduler first failure " + error.lines().findFirst().get());
+            if ("ordered".equals(System.getProperty("variant"))) {
+                assertThat(error).contains("application");
+            } else {
+                assertThat(error).contains("was lost").doesNotContain("Probe: application");
+            }
+        }
+        scheduler.updateTaskExecutionState(new org.apache.flink.runtime.taskmanager.TaskExecutionState(
+                attempt.getAttemptId(), ExecutionState.FAILED, new IllegalStateException("application")));
+        executor.triggerAll();
+        assertThat(attempt.getState()).isEqualTo(ExecutionState.FAILED);
+        if (!Boolean.getBoolean("restart")) {
+            String cause = scheduler.getExecutionGraph().getFailureInfo().getException().getFullStringifiedStackTrace();
+            System.out.println("job after late report contains application=" + cause.contains("application") + " event loss=" + cause.contains("was lost"));
+            if ("f".equals(System.getProperty("variant")) || "ordered".equals(System.getProperty("variant"))) {
+                assertThat(cause).contains("application");
+            } else {
+                assertThat(cause).contains("was lost").doesNotContain("Exception: application");
+            }
+        }
+    }

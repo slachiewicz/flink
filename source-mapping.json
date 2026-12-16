@@ -1,0 +1,339 @@
+[
+  {
+    "path": "flink-rpc/flink-rpc-akka/src/main/java/org/apache/flink/runtime/rpc/pekko/PekkoRpcActor.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "59d1c45b18c7e37efcae99e7bc2e76d652691d4e4d3d75697865fd83facc0d22",
+    "methods": {
+      "handleRpcInvocation": 285
+    },
+    "actions": [
+      "Timeout:handleRpcInvocation"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/deployment/ResultPartitionDeploymentDescriptor.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "8789549e92dd17dedad0b2295cdb9dde5eaa2312f9de193162ffb8161c0b3615",
+    "methods": {},
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/execution/Environment.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "c4ae479e1ba5bae8fc3cccc40e941ce4579b3f9d8164b806861966ff7a1acf21",
+    "methods": {},
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/DefaultExecutionGraph.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "a56a4d7e0e40fcf3faef3536c8cbb1f18312039445d2326c7baeafa91dbfe6a6",
+    "methods": {
+      "notifySchedulerNgAboutInternalTaskFailure": 1723,
+      "updateState": 1419
+    },
+    "actions": [
+      "Handle:notifySchedulerNgAboutInternalTaskFailure",
+      "Receive:updateState"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/Execution.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "d09551742124999a12daaf1483569c95be4be322621690dee91bc062068b7545",
+    "methods": {
+      "fail": 1004,
+      "processFail": 1308
+    },
+    "actions": [
+      "Handle:fail",
+      "Handle:processFail"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/ExecutionGraph.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "bf1b701966f961e8f50bb7443b4b96b2e1616ea0a4dd6a47e5540aa412f04d1d",
+    "methods": {
+      "updateState": 205
+    },
+    "actions": [
+      "Receive:updateState"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/jobmaster/DefaultExecutionDeploymentReconciler.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "50a7b948b3fe97d8e221b163bc77a2ac55b9e2ce2a59ccaac66900a64f368fa5",
+    "methods": {
+      "reconcileExecutionDeployments": 42
+    },
+    "actions": [
+      "Detect:reconcileExecutionDeployments"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/jobmaster/JobMaster.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "96f97575d64e6f76ab824f1e112ac84d5f5308625e828188cafe86b36f8a8dc6",
+    "methods": {
+      "updateTaskExecutionState": 531,
+      "notifyHeartbeatTimeout": 1600,
+      "onMissingDeploymentsOf": 282
+    },
+    "actions": [
+      "Receive:updateTaskExecutionState",
+      "Disconnect:notifyHeartbeatTimeout",
+      "Detect:onMissingDeploymentsOf"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/ExecutionSubtaskAccess.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "f81c3d50a999b9c520a6658e8901ecd5e9672245ceafd04bf6556562ec710f86",
+    "methods": {
+      "isStillRunning": 95,
+      "triggerTaskFailover": 101
+    },
+    "actions": [
+      "Handle:isStillRunning",
+      "Handle:triggerTaskFailover"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/OperatorCoordinatorHolder.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "68813630237535d0038b3d52dc1e3634f8943f676c7015ce8bb15f844b73f68a",
+    "methods": {
+      "completeCheckpointOnceEventsAreDone": 362
+    },
+    "actions": [
+      "Snapshot:completeCheckpointOnceEventsAreDone"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/SubtaskAccess.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "6c25a7a0712edd6a4719819d3765d5bdd0ed9cb92505588fc8d4e8d769b63a18",
+    "methods": {
+      "triggerTaskFailover": 81
+    },
+    "actions": [
+      "Handle:triggerTaskFailover"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/SubtaskGatewayImpl.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "0f7513f6ec1750a73fbed1be41cfe158d5851129a5cd12f51c7b3c3d7c6a9a53",
+    "methods": {
+      "sendEvent": 98,
+      "isToleratedLoss": 159
+    },
+    "actions": [
+      "Send:sendEvent",
+      "Handle:isToleratedLoss"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/TaskNotRunningException.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "22be0dddb2ba967fdcc745518ee99876fae6e1f361521252bb640826cd396d8b",
+    "methods": {
+      "TaskNotRunningException": 29
+    },
+    "actions": [
+      "Deliver:TaskNotRunningException"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/util/IncompleteFuturesTracker.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "01c7b5d5415718dc285a2416cd58ab6d37bbef4a3ec3843c830e71eecb6d5513",
+    "methods": {
+      "getCurrentIncompleteAndReset": 64,
+      "trackFutureWhileIncomplete": 42
+    },
+    "actions": [
+      "Snapshot:getCurrentIncompleteAndReset",
+      "Checkpoint:trackFutureWhileIncomplete"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/DefaultScheduler.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "56a20ebf1675f5f8b2271d0ae56b827309ca90533a55b1401a44ebdc208c6a6a",
+    "methods": {
+      "handleTaskFailure": 289
+    },
+    "actions": [
+      "Recover:handleTaskFailure"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/SchedulerBase.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "9610c42dc6296b56418921185818a84f80cb167615d4bff35a4e77a93f5c239c",
+    "methods": {
+      "updateTaskExecutionState": 799
+    },
+    "actions": [
+      "Receive:updateTaskExecutionState"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/adaptive/AdaptiveScheduler.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "0f9701d45c6c0ee9fb0056d04bed4944dca86ddc44d15cf7ab816ea341a324ab",
+    "methods": {
+      "updateTaskExecutionState": 860
+    },
+    "actions": [
+      "Receive:updateTaskExecutionState"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/taskexecutor/TaskExecutor.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "acc09041961917c5586f0d4ecaa381e99587d2ca44ba91a946db2b39a7204b7d",
+    "methods": {
+      "sendOperatorEventToTask": 1438,
+      "unregisterTaskAndNotifyFinalState": 2128,
+      "updateTaskExecutionState": 2110,
+      "retrievePayload": 2747
+    },
+    "actions": [
+      "Deliver:sendOperatorEventToTask",
+      "Remove:unregisterTaskAndNotifyFinalState",
+      "Report:updateTaskExecutionState",
+      "Detect:retrievePayload"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/taskexecutor/slot/TaskSlotTableImpl.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "11f03eac9490f2edb24990a31b8bd88e49b2f672c7912e88f79f1032fc29eae5",
+    "methods": {
+      "removeTask": 568,
+      "getTask": 590,
+      "getTasks": 601
+    },
+    "actions": [
+      "Remove:removeTask",
+      "Deliver:getTask",
+      "Detect:getTasks"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/RuntimeEnvironment.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "16c53106eca2fca0443ae9a47b09c0341832bb45df1f70571ddf41918a909311",
+    "methods": {},
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/Task.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "0d2b61f0aa96a3a0dcd70accc506f372f7e29e84720269e57cb7180f68838130",
+    "methods": {
+      "transitionStateOnFailure": 869,
+      "transitionState": 1126,
+      "notifyFinalState": 1093,
+      "deliverOperatorEvent": 1559,
+      "doRun": 585
+    },
+    "actions": [
+      "TaskFails:transitionStateOnFailure",
+      "Publish:transitionState",
+      "Finish:notifyFinalState",
+      "Deliver:deliverOperatorEvent",
+      "Cleanup:doRun"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/TaskManagerActions.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "e0dd5400b21838c6950ccd49027f1bc17979e0872a511dac781b36ce3db76558",
+    "methods": {
+      "updateTaskExecutionState": 48
+    },
+    "actions": [
+      "Report:updateTaskExecutionState"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/test/java/org/apache/flink/runtime/operators/coordination/OperatorCoordinatorSchedulerTest.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "6c91e9c2ce445cd81dfeee6c993f48deb80a1f5e5b25f988f813d3868023f32f",
+    "methods": {},
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/test/java/org/apache/flink/runtime/operators/coordination/SubtaskGatewayImplTest.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "ef4d2e54fc2f5c4ed4b07f0113dc8929206507ed2c96ebfeac3e6d651b2db5b3",
+    "methods": {},
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/test/java/org/apache/flink/runtime/taskmanager/TaskTest.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "2a88110380936f7267b343eed5fbf03e8039d793d8da70d95a35fded39138135",
+    "methods": {},
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/test/java/org/apache/flink/runtime/taskmanager/TestTaskBuilder.java",
+    "revision": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+    "sha256": "4802f78d8dc258c1cb08956f322f0324520802818c6da8863c6572e1be22dc93",
+    "methods": {},
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/SubtaskGatewayImpl.java",
+    "revision": "ff24968ae2ea141ee7bf950e5c31911a81207141",
+    "sha256": "b266476fa66bdf3ca30773aa2d16d400fbdcf6a8bbef7fbcf133220bb83beaba",
+    "methods": {
+      "sendEvent": 99,
+      "isToleratedLoss": 170,
+      "isTaskAlreadyFailed": 175
+    },
+    "actions": [
+      "Send:sendEvent",
+      "Handle:isToleratedLoss",
+      "Handle:isTaskAlreadyFailed"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/operators/coordination/TaskNotRunningException.java",
+    "revision": "ff24968ae2ea141ee7bf950e5c31911a81207141",
+    "sha256": "efeec67594111cb2900c0de81b80c84aa8b8597185bda2691347c137a3c8d8e5",
+    "methods": {
+      "TaskNotRunningException": 34,
+      "getState": 49
+    },
+    "actions": [
+      "Deliver:TaskNotRunningException",
+      "Handle:getState"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/taskmanager/Task.java",
+    "revision": "ff24968ae2ea141ee7bf950e5c31911a81207141",
+    "sha256": "4533bb15ed0364991a3463561e4f51fa40335c7f02722a83762be4bd9f67a4ae",
+    "methods": {
+      "transitionStateOnFailure": 869,
+      "transitionState": 1126,
+      "notifyFinalState": 1093,
+      "deliverOperatorEvent": 1559,
+      "doRun": 585
+    },
+    "actions": [
+      "TaskFails:transitionStateOnFailure",
+      "Publish:transitionState",
+      "Finish:notifyFinalState",
+      "Deliver:deliverOperatorEvent",
+      "Cleanup:doRun"
+    ]
+  }
+]
