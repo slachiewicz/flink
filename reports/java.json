@@ -1,0 +1,39 @@
+{
+  "jdk": "Corretto 17.0.20",
+  "commands": [
+    "make java",
+    "RESTART=true make java",
+    "bash java/mutation.sh",
+    "bash java/standalone.sh"
+  ],
+  "standalone": {
+    "base": "expected FAILED instead of RUNNING observed",
+    "fork": "pass"
+  },
+  "variants": [
+    "base",
+    "fork",
+    "candidate",
+    "ordered"
+  ],
+  "tests_per_variant_per_restart_mode": 10,
+  "hashes": {
+    "java/classpath.lock": "443ff027ba6eb5c960fa297945bd4bd5797e2923dbc93b6b881ec8cd8968fccc",
+    "java/deps.py": "f5c1924ca589bf6bc5f9bfc1728eaffe9c19607b1fec99d3519ca9f990f875e1",
+    "java/Run.java": "f1b773957cb45f31c75fbc02c65c5a286c9f7a3aa4508afb1b2386d3c8dd106a",
+    "java/propagate.patch": "d61647d0648ed328fe1db99caf764e5cd24b63ac8ca8eed51d7e134b67715a98",
+    "java/assignee-test.patch": "d2dfd8abb07d48bc4d0077036d16be604eed0e592fe204922763a4f4e2526cec",
+    "java/scheduler": "8eaa74eb6b9d912109e5d1da038c2f8e941bfed104fc3b71f8b6d78e7b6b75fd",
+    "java/standalone.sh": "5b0af394f721cf169874ed21f2647f7a9c5b0b34220e6bb46cec488b42f1160b",
+    "java/Replay.java": "6f214b12025b6e3cb44ca16df4bd3e7c7d17c0817304db12c47de9c830dcf307",
+    "java/fragment": "cbc6de4c9c3a40c602ed2c20c4e22572add6a39145afe533e7da14d88aa3a05c",
+    "java/mutation.sh": "e279cbefcec2a59e07624edb9e785879678604f17447c8cb48a17ed0f88d080a",
+    "java/test.sh": "7d291003d45f66225235477fceb1cb953440b423cc74743c0f74ff02183a0699",
+    "java/ordered.patch": "e50d7c2e05fc19fed5fd8338fce1c80aa3fe49463eb1bd5b33b9991fe9c9469a",
+    "reports/java.log": "5f6916f3c3afa6e080ebae22ab30b7d37c5a00c08a8263ca26877cf8b5c2ae17",
+    "reports/java-mutation.log": "a635c62271253212e0e9bc262bbd5ef3f6a732af23a94ea84daa5723bf54b1c1",
+    "reports/standalone-6.log": "baa61a84d9a48ca2fac418d4899853282df1462d4e4164913daace3ebe835c88",
+    "reports/standalone-f.log": "a6e786453ed9b648c826f2d1606b01cf382db31ee5f23b27d61b10f894a386f6",
+    "reports/restart.log": "e8e206ff6a006aeeba859280de97ae7c882185b576871b34a3829d342c2209a2"
+  }
+}

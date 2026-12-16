@@ -23,3 +23,16 @@ In reports/java.log each of 6, f, candidate and ordered passed nine tests. The i
 - **High severity, medium confidence.** Both patches construct SerializedThrowable synchronously during event delivery. Throwable serialization can run user code or wait on a lock held by the failing thread. In the ordered variant this can overlap the task thread traversing the same cause. The probe allows the second traversal to proceed. It does not test blocking serialization. Any progress claim assumes this operation terminates.
 - **Medium severity, high confidence.** The ordered patch serializes FAILED writers. A reader observing FAILED via volatile executionState sees the preceding eventFailure write through the successful CAS. A competing nonfailure transition can win and leave an unused reference, but the FAILED guard prevents reading it and a subsequent FAILED writer replaces it. The replay has one failure writer. Test competing distinct causes and cancellation before extrapolating to arbitrary schedules.
 - **Medium severity, high confidence.** The ordered field holds the raw transition argument. Task.java:1128–1156 skips recording null causes and causes containing CancelTaskException. Restrict cause equivalence to ordinary non-null failures. The ordered experiment does not make getFailureCause() atomic with FAILED.
+
+## Final assessment
+
+The additional DefaultScheduler test passed for all four variants in both logs. With restart disabled, the injected early rejection followed by a synthetic late report left event loss as the job failure for base and candidate. The fork waited for the report. Ordered recorded the application failure immediately. This extends the mock evidence to scheduler handling under controlled delivery.
+
+- **High severity, high confidence.** The restart-enabled replay checks the original attempt only. It skips the final job cause assertion and never checks deployment of a successor or delivery to it. Successful recovery and preservation across restart remain unverified.
+- **Medium severity, high confidence.** ORDERED assumes both bare and known rejections convey the application cause. Cause passes at one event and the strip control masks a bare rejection. This checks the consequence of publication ordering. The Java competing failure arrives after FAILED is visible, so neither exercise establishes which writer wins a simultaneous race.
+
+## Correction after replacement replay
+
+**High confidence.** The revised restart test supersedes the earlier original-attempt-only finding. All four variants deployed a distinct replacement. The harness advanced it to RUNNING and verified that it stayed there after a stale task update and an attempted late RPC completion. The old event was already exceptional and delayed.completeExceptionally returned false. ExecutionSubtaskAccess registers the RPC future and fails outstanding futures on terminal state. Its running check and failover target also refer to the original execution.
+
+The stale mutation trace (states 7–11, Send → Detect → Recover → Deliver → Handle) is a model artifact for this path. It lets an outstanding RPC first resolve after recovery and then directs failure to the successor. The Java replay demonstrates rejection of duplicate completion. It does not exercise a previously queued callback running after replacement or establish full-job recovery.

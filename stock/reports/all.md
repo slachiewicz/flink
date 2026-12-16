@@ -1,0 +1,61 @@
+# FLINK-40078 bounded checks
+
+See README for assumptions, Java evidence and limitations. Full constants and revisions in sibling JSON.
+
+Run | Expected | Actual | Generated | Distinct | Depth | Seconds
+---|---|---|---|---|---|---
+[ORIGINAL-Cause---1-000](ORIGINAL-Cause---1-000.log) | counterexample | counterexample | 27 | 20 | 5 | 0.721
+[ORIGINAL-Safe---1-000](ORIGINAL-Safe---1-000.log) | verified | verified | 306 | 161 | 14 | 0.74
+[ORIGINAL-Recognition---1-000](ORIGINAL-Recognition---1-000.log) | verified | verified | 306 | 161 | 14 | 0.767
+[ORIGINAL-Safe---2-110](ORIGINAL-Safe---2-110.log) | verified | verified | 22007 | 7468 | 19 | 0.869
+[ORIGINAL-Progress---1-110](ORIGINAL-Progress---1-110.log) | verified | verified | 2387 | 940 | 16 | 0.977
+[ORIGINAL-Safe---1-001](ORIGINAL-Safe---1-001.log) | verified | verified | 301 | 146 | 14 | 0.759
+[SUPPRESS_FAILED-Cause---1-000](SUPPRESS_FAILED-Cause---1-000.log) | verified | verified | 311 | 158 | 14 | 0.765
+[SUPPRESS_FAILED-Safe---1-000](SUPPRESS_FAILED-Safe---1-000.log) | verified | verified | 311 | 158 | 14 | 0.79
+[SUPPRESS_FAILED-Recognition---1-000](SUPPRESS_FAILED-Recognition---1-000.log) | counterexample | counterexample | 311 | 158 | 14 | 0.863
+[SUPPRESS_FAILED-Safe---2-110](SUPPRESS_FAILED-Safe---2-110.log) | verified | verified | 20353 | 6662 | 19 | 0.86
+[SUPPRESS_FAILED-Progress---1-110](SUPPRESS_FAILED-Progress---1-110.log) | verified | verified | 2297 | 886 | 16 | 0.903
+[SUPPRESS_FAILED-Safe---1-001](SUPPRESS_FAILED-Safe---1-001.log) | verified | verified | 301 | 146 | 14 | 0.751
+[PROPAGATE_CAUSE-Cause---1-000](PROPAGATE_CAUSE-Cause---1-000.log) | counterexample | counterexample | 27 | 20 | 5 | 0.721
+[PROPAGATE_CAUSE-Safe---1-000](PROPAGATE_CAUSE-Safe---1-000.log) | verified | verified | 326 | 176 | 14 | 0.735
+[PROPAGATE_CAUSE-Recognition---1-000](PROPAGATE_CAUSE-Recognition---1-000.log) | verified | verified | 326 | 176 | 14 | 0.795
+[PROPAGATE_CAUSE-Safe---2-110](PROPAGATE_CAUSE-Safe---2-110.log) | verified | verified | 24331 | 8380 | 19 | 0.911
+[PROPAGATE_CAUSE-Progress---1-110](PROPAGATE_CAUSE-Progress---1-110.log) | verified | verified | 2543 | 1012 | 16 | 0.997
+[PROPAGATE_CAUSE-Safe---1-001](PROPAGATE_CAUSE-Safe---1-001.log) | verified | verified | 301 | 146 | 14 | 0.746
+[DEFERRED_FAILOVER-Cause---1-000](DEFERRED_FAILOVER-Cause---1-000.log) | counterexample | counterexample | 49 | 33 | 6 | 0.706
+[DEFERRED_FAILOVER-Safe---1-000](DEFERRED_FAILOVER-Safe---1-000.log) | verified | verified | 364 | 191 | 14 | 0.758
+[DEFERRED_FAILOVER-Recognition---1-000](DEFERRED_FAILOVER-Recognition---1-000.log) | verified | verified | 364 | 191 | 14 | 0.785
+[DEFERRED_FAILOVER-Safe---2-110](DEFERRED_FAILOVER-Safe---2-110.log) | verified | verified | 26179 | 9026 | 19 | 0.917
+[DEFERRED_FAILOVER-Progress---1-110](DEFERRED_FAILOVER-Progress---1-110.log) | verified | inconclusive | 950 | 449 | None | 0.899
+[DEFERRED_FAILOVER-Safe---1-001](DEFERRED_FAILOVER-Safe---1-001.log) | verified | verified | 301 | 146 | 14 | 0.735
+[ORDERED-Cause---1-000](ORDERED-Cause---1-000.log) | verified | verified | 305 | 158 | 14 | 0.736
+[ORDERED-Safe---1-000](ORDERED-Safe---1-000.log) | verified | verified | 305 | 158 | 14 | 0.753
+[ORDERED-Recognition---1-000](ORDERED-Recognition---1-000.log) | verified | verified | 305 | 158 | 14 | 0.822
+[ORDERED-Safe---2-110](ORDERED-Safe---2-110.log) | verified | verified | 21711 | 7296 | 19 | 0.868
+[ORDERED-Progress---1-110](ORDERED-Progress---1-110.log) | verified | verified | 2371 | 928 | 16 | 0.964
+[ORDERED-Safe---1-001](ORDERED-Safe---1-001.log) | verified | verified | 301 | 146 | 14 | 0.754
+[PROPAGATE_CAUSE-PublishedCause---1-000](PROPAGATE_CAUSE-PublishedCause---1-000.log) | verified | verified | 326 | 176 | 14 | 0.762
+[ORIGINAL-General---1-000](ORIGINAL-General---1-000.log) | counterexample | counterexample | 306 | 161 | 14 | 0.768
+[SUPPRESS_FAILED-NoGap---1-110](SUPPRESS_FAILED-NoGap---1-110.log) | counterexample | counterexample | 25 | 19 | 4 | 0.707
+[SUPPRESS_FAILED-NoBlock---1-110](SUPPRESS_FAILED-NoBlock---1-110.log) | counterexample | counterexample | 211 | 124 | 7 | 0.734
+[SUPPRESS_FAILED-NoDrop---1-110](SUPPRESS_FAILED-NoDrop---1-110.log) | counterexample | counterexample | 317 | 170 | 8 | 0.753
+[SUPPRESS_FAILED-NoRecovery---1-110](SUPPRESS_FAILED-NoRecovery---1-110.log) | counterexample | counterexample | 27 | 21 | 4 | 0.687
+[SUPPRESS_FAILED-NoPending---1-110](SUPPRESS_FAILED-NoPending---1-110.log) | counterexample | counterexample | 184 | 108 | 7 | 0.692
+[SUPPRESS_FAILED-NoLate---1-110](SUPPRESS_FAILED-NoLate---1-110.log) | counterexample | counterexample | 406 | 212 | 8 | 0.736
+[SUPPRESS_FAILED-NoWaiting---1-110](SUPPRESS_FAILED-NoWaiting---1-110.log) | counterexample | counterexample | 13 | 10 | 3 | 0.699
+[SUPPRESS_FAILED-NoAck---1-110](SUPPRESS_FAILED-NoAck---1-110.log) | counterexample | counterexample | 14 | 11 | 3 | 0.735
+[SUPPRESS_FAILED-NoAbort---1-110](SUPPRESS_FAILED-NoAbort---1-110.log) | counterexample | counterexample | 177 | 103 | 6 | 0.727
+[SUPPRESS_FAILED-NoComplete---1-110](SUPPRESS_FAILED-NoComplete---1-110.log) | counterexample | counterexample | 84 | 55 | 5 | 0.727
+[ORIGINAL-Recognition-ignore-1-000](ORIGINAL-Recognition-ignore-1-000.log) | counterexample | counterexample | 325 | 164 | 14 | 0.756
+[ORIGINAL-Safe-unknown-1-010](ORIGINAL-Safe-unknown-1-010.log) | counterexample | counterexample | 142 | 84 | 9 | 0.736
+[ORIGINAL-Safe-ack-1-010](ORIGINAL-Safe-ack-1-010.log) | counterexample | counterexample | 27 | 20 | 5 | 0.713
+[ORIGINAL-Safe-cp-1-010](ORIGINAL-Safe-cp-1-010.log) | counterexample | counterexample | 75 | 48 | 7 | 0.705
+[ORIGINAL-Safe-early-1-010](ORIGINAL-Safe-early-1-010.log) | counterexample | counterexample | 18 | 15 | 5 | 0.713
+[ORIGINAL-Safe-stale-1-010](ORIGINAL-Safe-stale-1-010.log) | counterexample | counterexample | 283 | 153 | 11 | 0.739
+[ORDERED-Cause-strip-1-000](ORDERED-Cause-strip-1-000.log) | counterexample | counterexample | 27 | 20 | 5 | 0.707
+[PROPAGATE_CAUSE-PublishedCause-strip-1-000](PROPAGATE_CAUSE-PublishedCause-strip-1-000.log) | counterexample | counterexample | 42 | 29 | 6 | 0.697
+[DEFERRED_FAILOVER-Recognition-noTimer-1-000](DEFERRED_FAILOVER-Recognition-noTimer-1-000.log) | counterexample | counterexample | 321 | 170 | 14 | 0.776
+[SUPPRESS_FAILED-Recognition-clean-1-000](SUPPRESS_FAILED-Recognition-clean-1-000.log) | verified | verified | 311 | 158 | 14 | 0.839
+[SUPPRESS_FAILED-Recognition-strong-1-000](SUPPRESS_FAILED-Recognition-strong-1-000.log) | counterexample | counterexample | 311 | 158 | 14 | 0.77
+[ORIGINAL-Progress-unfair-1-000](ORIGINAL-Progress-unfair-1-000.log) | counterexample | counterexample | 306 | 161 | 14 | 0.787
+[PROPAGATE_CAUSE-Cause-late-1-000](PROPAGATE_CAUSE-Cause-late-1-000.log) | verified | verified | 185 | 102 | 14 | 0.73

@@ -1,0 +1,11 @@
+# Minimum test contribution for FLINK-40078
+
+**Keep the single scheduler test** in [assignee-test.patch](java/assignee-test.patch) if the chosen policy remains suppression of explicit FAILED rejections. It adds one observable ordering across two asynchronous inputs. Do not bundle the model, JUnit overlay, experimental production changes or extra gateway tests.
+
+At [ff24968](https://github.com/slachiewicz/flink/commit/ff24968ae2ea141ee7bf950e5c31911a81207141), TaskTest.testDeliverOperatorEventToFailedTask verifies the exception state after failExternally. SubtaskGatewayImplTest covers escalation for FAILED, FINISHED and unknown states using a test access object and checks exceptional completion. Those boundaries already have coverage.
+
+[OperatorCoordinatorSchedulerTest](https://github.com/slachiewicz/flink/blob/ff24968ae2ea141ee7bf950e5c31911a81207141/flink-runtime/src/test/java/org/apache/flink/runtime/operators/coordination/OperatorCoordinatorSchedulerTest.java) has the same Git blob at both revisions. Its taskTaskManagerFailuresAreReportedBack checks a failed future. Its finishing-task checkpoint test concerns a tolerant event. Neither exercises the proposed sequence of a required rejection followed by a delayed failure report to the same execution.
+
+The standalone test records an outstanding send, completes the RPC exceptionally, drains the executor, checks the attempt remains RUNNING, then submits the application failure and verifies its recorded cause. [Base](reports/standalone-6.log) fails specifically at the intermediate state assertion. [Fork](reports/standalone-f.log) passes. The fixture injects both inputs. It does not show real cleanup progress, RPC serialization, or unconditional eventual recovery.
+
+Before sharing, consider using TestOperatorEvent(42, false) to make required delivery explicit and the event value deterministic. Check the return of delivery.completeExceptionally to catch competing completion. Run the exact final patch through the pinned native Flink build, including formatting. If the selected design instead propagates the application cause immediately, revise the intermediate RUNNING assertion because it encodes suppression specifically. Keep the final cause check.

@@ -1,0 +1,175 @@
+python3 sources.py
+29 source snapshots checked
+bash java/test.sh
+6
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+before publication
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task is not running, but in state FAILED
+inside cleanup
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task is not running, but in state FAILED
+tolerant=true escalated=false org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task is not running, but in state FAILED
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: missing
+scheduler first failure org.apache.flink.util.FlinkException: An OperatorEvent from an OperatorCoordinator to a task was lost. Triggering task failover to ensure consistency. Event: 'TestOperatorEvent (1218864105)', targetTask: Vertex with OperatorCoordinator (1/2) - execution #0
+replacement running after stale update and event rejection
+
+Test run finished after 695 ms
+[         3 containers found      ]
+[         0 containers skipped    ]
+[         3 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         0 containers failed     ]
+[         9 tests found           ]
+[         0 tests skipped         ]
+[         9 tests started         ]
+[         0 tests aborted         ]
+[         9 tests successful      ]
+[         0 tests failed          ]
+
+
+Test run finished after 266 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+f
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+before publication
+tolerant=false escalated=false org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task is currently not RUNNING but in state FAILED
+inside cleanup
+tolerant=false escalated=false org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task is currently not RUNNING but in state FAILED
+tolerant=true escalated=false org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task is currently not RUNNING but in state FAILED
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: missing
+scheduler still running before report
+replacement running after stale update and event rejection
+
+Test run finished after 531 ms
+[         3 containers found      ]
+[         0 containers skipped    ]
+[         3 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         0 containers failed     ]
+[         9 tests found           ]
+[         0 tests skipped         ]
+[         9 tests started         ]
+[         0 tests aborted         ]
+[         9 tests successful      ]
+[         0 tests failed          ]
+
+
+Test run finished after 225 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+candidate
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+before publication
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task is not running, but in state FAILED
+inside cleanup
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task failed
+tolerant=true escalated=false org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task failed
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: missing
+scheduler first failure org.apache.flink.util.FlinkException: An OperatorEvent from an OperatorCoordinator to a task was lost. Triggering task failover to ensure consistency. Event: 'TestOperatorEvent (1974918491)', targetTask: Vertex with OperatorCoordinator (1/2) - execution #0
+replacement running after stale update and event rejection
+
+Test run finished after 594 ms
+[         3 containers found      ]
+[         0 containers skipped    ]
+[         3 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         0 containers failed     ]
+[         9 tests found           ]
+[         0 tests skipped         ]
+[         9 tests started         ]
+[         0 tests aborted         ]
+[         9 tests successful      ]
+[         0 tests failed          ]
+
+
+Test run finished after 260 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+
+ordered
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+before publication
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task failed
+inside cleanup
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task failed
+tolerant=true escalated=false org.apache.flink.runtime.operators.coordination.TaskNotRunningException: Task failed
+tolerant=false escalated=true org.apache.flink.runtime.operators.coordination.TaskNotRunningException: missing
+scheduler first failure org.apache.flink.runtime.taskmanager.TaskTest$Probe: application
+replacement running after stale update and event rejection
+
+Test run finished after 635 ms
+[         3 containers found      ]
+[         0 containers skipped    ]
+[         3 containers started    ]
+[         0 containers aborted    ]
+[         3 containers successful ]
+[         0 containers failed     ]
+[         9 tests found           ]
+[         0 tests skipped         ]
+[         9 tests started         ]
+[         0 tests aborted         ]
+[         9 tests successful      ]
+[         0 tests failed          ]
+
+
+Test run finished after 262 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
+

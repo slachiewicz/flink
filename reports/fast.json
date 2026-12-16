@@ -1,0 +1,282 @@
+{
+  "case": "FLINK-40078",
+  "base": "60d21c286de62ac4e5d3ed05dcdc323982dcfe8e",
+  "branch": "ff24968ae2ea141ee7bf950e5c31911a81207141",
+  "environment": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment Corretto-27.0.0.33.1 (build 27+33-FR)\nOpenJDK 64-Bit Server VM Corretto-27.0.0.33.1 (build 27+33-FR, mixed mode, sharing)",
+  "assumptions": "README.md",
+  "java_replay": "see java.log if separately executed",
+  "mutation_key": "Mut",
+  "workers": 1,
+  "hashes": {
+    "OperatorEventFailure.tla": "f2b7b5d1a7a17bc112b4e13ebb66f5487bbf9d9432f208a82b7cb9a3e6eba619",
+    "run.py": "5845913475dd887d6f9de235aaded9b6fe5396cf5cb675b816b7fb34b7aa90ba",
+    "local.py": "0edbfd381407887c6adbcbc9e2ff5528025e78c22b0f78204a9bda82c99347b9",
+    "source-mapping.json": "aac60186e0c21cbf29ade0d12f99196bbe7dc85de487ba3ff2f958189d298bc7",
+    "tla2tools.jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    ".build/tlc2/tool/fp/FPSet.class": "99ed9b39b4d8441afff8eb83da7aa89d4df22bd04fa4475a331bcfbf1ef81768"
+  },
+  "runs": [
+    {
+      "constants": {
+        "Policy": "ORIGINAL",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Cause",
+      "expected": "counterexample",
+      "actual": "counterexample",
+      "exit": 12,
+      "generated": 27,
+      "distinct": 20,
+      "depth": 5,
+      "seconds": 0.879,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-ORIGINAL-Cause---1-000-1797443831852667000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-ORIGINAL-Cause---1-000.cfg OperatorEventFailure",
+      "config": "b0aaab9d260aa3e5dfa52f51f308d01a7a9a332710962de646c51412aef2fa79",
+      "output": "reports/fast-ORIGINAL-Cause---1-000.log",
+      "digest": "55cf5a98334cc8fe07883e337212f150416bbdf92cb07d19c07997c2f3cf09ff",
+      "complete": false,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "ORIGINAL",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Safe",
+      "expected": "verified",
+      "actual": "verified",
+      "exit": 0,
+      "generated": 306,
+      "distinct": 161,
+      "depth": 14,
+      "seconds": 0.925,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-ORIGINAL-Safe---1-000-1797443832732414000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-ORIGINAL-Safe---1-000.cfg OperatorEventFailure",
+      "config": "65c677d18cc86ea321fe1b5bcd173e070c02d107201c668a01210dd4df17d259",
+      "output": "reports/fast-ORIGINAL-Safe---1-000.log",
+      "digest": "b977531dde25a68f1cb401cf094929d0ed7d19fb7eb331fa964ada04508cff5b",
+      "complete": true,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "SUPPRESS_FAILED",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Cause",
+      "expected": "verified",
+      "actual": "verified",
+      "exit": 0,
+      "generated": 311,
+      "distinct": 158,
+      "depth": 14,
+      "seconds": 0.925,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-SUPPRESS_FAILED-Cause---1-000-1797443833658341000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-SUPPRESS_FAILED-Cause---1-000.cfg OperatorEventFailure",
+      "config": "820527e298b6c65a73b5ce60f6209cc45aebe74e9e53a3a37e8a5d2cd769fac1",
+      "output": "reports/fast-SUPPRESS_FAILED-Cause---1-000.log",
+      "digest": "3c408b5865b158b572ba905d58a9363cb71b8c0bf46c473d9b1d2660304e831f",
+      "complete": true,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "SUPPRESS_FAILED",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Safe",
+      "expected": "verified",
+      "actual": "verified",
+      "exit": 0,
+      "generated": 311,
+      "distinct": 158,
+      "depth": 14,
+      "seconds": 0.889,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-SUPPRESS_FAILED-Safe---1-000-1797443834584582000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-SUPPRESS_FAILED-Safe---1-000.cfg OperatorEventFailure",
+      "config": "c1eb4fa55551588258c260c8edb8305e19733c22f3a747d9113201cc9886852f",
+      "output": "reports/fast-SUPPRESS_FAILED-Safe---1-000.log",
+      "digest": "47c65fec4169331eec5b41e443e28eb9748432d140df403d605f52fdee79aaea",
+      "complete": true,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "PROPAGATE_CAUSE",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Cause",
+      "expected": "counterexample",
+      "actual": "counterexample",
+      "exit": 12,
+      "generated": 27,
+      "distinct": 20,
+      "depth": 5,
+      "seconds": 0.819,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-PROPAGATE_CAUSE-Cause---1-000-1797443835474931000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-PROPAGATE_CAUSE-Cause---1-000.cfg OperatorEventFailure",
+      "config": "974802067bc78da7d0d5ce750ff9953b792f3f9519b7d91bc25c979b78079ef3",
+      "output": "reports/fast-PROPAGATE_CAUSE-Cause---1-000.log",
+      "digest": "fd4d830b45d79da3188c39c80036f8872b934768e1e1660d152d733c196cf0ab",
+      "complete": false,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "PROPAGATE_CAUSE",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Safe",
+      "expected": "verified",
+      "actual": "verified",
+      "exit": 0,
+      "generated": 326,
+      "distinct": 176,
+      "depth": 14,
+      "seconds": 0.973,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-PROPAGATE_CAUSE-Safe---1-000-1797443836294210000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-PROPAGATE_CAUSE-Safe---1-000.cfg OperatorEventFailure",
+      "config": "18d07a3e002d2786cef79ba22c0f75de271c256b67214a9ab9bba47261caea83",
+      "output": "reports/fast-PROPAGATE_CAUSE-Safe---1-000.log",
+      "digest": "b47183d013619652c27ff9a1e7926b3d9d3fa4002f04df0c2eb93c7f208b8e54",
+      "complete": true,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "DEFERRED_FAILOVER",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Cause",
+      "expected": "counterexample",
+      "actual": "counterexample",
+      "exit": 12,
+      "generated": 49,
+      "distinct": 33,
+      "depth": 6,
+      "seconds": 0.835,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-DEFERRED_FAILOVER-Cause---1-000-1797443837267775000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-DEFERRED_FAILOVER-Cause---1-000.cfg OperatorEventFailure",
+      "config": "674c70c889421ac78485772733ed665053ebf8b3510e09a4425e8f5c5cca203b",
+      "output": "reports/fast-DEFERRED_FAILOVER-Cause---1-000.log",
+      "digest": "d96d4da88bb43f5f1bd55a5051b489c37bd7c38611b765cb6756ee67b1263860",
+      "complete": false,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "DEFERRED_FAILOVER",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Safe",
+      "expected": "verified",
+      "actual": "verified",
+      "exit": 0,
+      "generated": 364,
+      "distinct": 191,
+      "depth": 14,
+      "seconds": 0.837,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-DEFERRED_FAILOVER-Safe---1-000-1797443838103090000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-DEFERRED_FAILOVER-Safe---1-000.cfg OperatorEventFailure",
+      "config": "d9a4e35ca419f856f15faa75b5da23f4dcbff92af01c364bc0c177636abd36ea",
+      "output": "reports/fast-DEFERRED_FAILOVER-Safe---1-000.log",
+      "digest": "241b1fea82a2e09b760216615bc58e64148a3be548d5944957029c294a518dde",
+      "complete": true,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "ORDERED",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Cause",
+      "expected": "verified",
+      "actual": "verified",
+      "exit": 0,
+      "generated": 305,
+      "distinct": 158,
+      "depth": 14,
+      "seconds": 0.894,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-ORDERED-Cause---1-000-1797443838941210000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-ORDERED-Cause---1-000.cfg OperatorEventFailure",
+      "config": "5106dc9743e8e616c66048a284ff929bd5c7310e9a48542e0f476e45c2583058",
+      "output": "reports/fast-ORDERED-Cause---1-000.log",
+      "digest": "6b28e823955fa786a9f4da9693c33ad6c15d68f951c925b12115c036b38f4457",
+      "complete": true,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    },
+    {
+      "constants": {
+        "Policy": "ORDERED",
+        "Mut": "-",
+        "N": 1,
+        "Restart": false,
+        "Faults": false,
+        "Tolerant": false
+      },
+      "property": "Safe",
+      "expected": "verified",
+      "actual": "verified",
+      "exit": 0,
+      "generated": 305,
+      "distinct": 158,
+      "depth": 14,
+      "seconds": 0.898,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp .build:tla2tools.jar tlc2.TLC -metadir states/fast-ORDERED-Safe---1-000-1797443839836560000 -workers 1 -fp 0 -seed 1 -deadlock -config reports/fast-ORDERED-Safe---1-000.cfg OperatorEventFailure",
+      "config": "b1024d2529da68d308d917795373e9dcc7487c07d236ca61fce70fbc0daa4200",
+      "output": "reports/fast-ORDERED-Safe---1-000.log",
+      "digest": "8e62bd1065afe64b32a185b63bf6e7e7fa20cd2a7f4c32a5b2b0596e5fb65513",
+      "complete": true,
+      "tool": [
+        "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+      ]
+    }
+  ]
+}
