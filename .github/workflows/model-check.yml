@@ -20,7 +20,7 @@ jobs:
       - run: |
           export PATH="$JAVA_HOME_17_X64/bin:$PATH"
           mv reports baseline
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then make check; else make check-all; fi
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then make check; else make check-all && make mutations; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -36,3 +36,14 @@ The additional DefaultScheduler test passed for all four variants in both logs. 
 **High confidence.** The revised restart test supersedes the earlier original-attempt-only finding. All four variants deployed a distinct replacement. The harness advanced it to RUNNING and verified that it stayed there after a stale task update and an attempted late RPC completion. The old event was already exceptional and delayed.completeExceptionally returned false. ExecutionSubtaskAccess registers the RPC future and fails outstanding futures on terminal state. Its running check and failover target also refer to the original execution.
 
 The stale mutation trace (states 7–11, Send → Detect → Recover → Deliver → Handle) is a model artifact for this path. It lets an outstanding RPC first resolve after recovery and then directs failure to the successor. The Java replay demonstrates rejection of duplicate completion. It does not exercise a previously queued callback running after replacement or establish full-job recovery.
+
+## Final fresh-context review follow-up
+
+A second reviewer with fresh context read the spec, raw logs, manifests, mapping and Java replay and tried to disprove the conclusions. It verified all 55 manifest rows against the raw logs, confirmed the masking and suppression traces reach their target states, and confirmed the suppression stutter is genuine rather than fairness-masked. No High-severity finding disproved the central claim. The remaining findings narrow how results may be worded; the spec and properties were not changed.
+
+- Unbounded phase-1 stutter over-approximates the Java `findThrowable` + log window; the replay widens it with a synthetic latch. Treat the delay as an over-approximation exposing the window (spec lines 11–12).
+- `Recover` is a flag flip with no successor-owned event slots; claim only a distinct attempt ID with fenced callbacks in the replay (spec lines 50, 53, 79).
+- `Recognition` accepts any `~Live`, so an independent detector would satisfy it. Scope the reported runs to `Faults = FALSE` (spec line 83).
+- `PublishedCause` covers `known → required` only, not bare-rejection masking; read it with `Cause` (spec line 77).
+- `stock/reports/all.md` leaves `DEFERRED_FAILOVER-Progress---1-110` inconclusive after disk exhaustion; `stock/reports/retry.log` completes it with 2687 generated, 1066 distinct, depth 16.
+- Headline numbers use the local FPSet substitution (`local.py`); stock TLC was repeated separately with a matching spec hash and counts.

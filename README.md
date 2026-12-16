@@ -1,6 +1,6 @@
 # Flink runtime protocol lab · FLINK-40078
 
-[Next steps](NEXT.md) · [Standalone test](java/assignee-test.patch) · [Coverage review](TEST-REVIEW.md) · [CI investigation](CI-NOTES.md)
+[Final report](FINAL-REPORT.md) · [Next steps](NEXT.md) · [Standalone test](java/assignee-test.patch) · [Coverage review](TEST-REVIEW.md) · [CI investigation](CI-NOTES.md)
 
 Independent local research. The central race is which failure reaches the scheduler first. Withholding cleanup does not require withholding heartbeats.
 
