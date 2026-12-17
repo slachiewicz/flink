@@ -62,3 +62,15 @@ Use a barrier before competing transitions and record which compare-and-set wins
 ## 6. Review and handoff
 
 Prepare a private packet with one test patch, exact SHAs, focused commands, base and fork logs, the minimal trace and the unresolved decision. Include the implementation patch only after the concurrency and transport checks pass. Ask for explicit approval before sharing. After this case stabilizes, start the two-partition ownership investigation in JOURNAL.md.
+
+## 7. Finish checklist
+
+1. Run `python3 audit_report.py` and `git diff --check`. Confirm `review-fixes` tracks `origin/review-fixes` and contains the audit/report commits. The branch is a formal-verification repository hosted at the personal `slachiewicz/flink` remote. Keep that distinction clear in any PR or collaborator note.
+2. Re-run the focused Maven test in a clean isolated base worktree after resolving the Maven cache lock. Run the same focused test on the fork head. Save Surefire XML and full logs. The standalone harness is supporting evidence, not a substitute.
+3. Run surrounding Task, SubtaskGatewayImpl, OperatorCoordinatorHolder and TaskExecutor tests. Then run the focused module test suite on JDK 17. Record any Java 11/25 matrix failures independently of this race.
+4. Exercise held cleanup through TaskExecutor and JobMaster. Establish whether heartbeats, reconciliation, timeouts, or disconnect detect the failed attempt. Repeat on DefaultScheduler and AdaptiveScheduler, with restart enabled and disabled.
+5. Resolve with maintainers whether the current suppression has an acceptable recovery bound. Do not recommend cause forwarding on the event RPC thread until serialization, cancellation and competing-writer behavior are tested.
+6. If the single scheduler test remains useful, prepare a minimal patch against the current PR head. Confirm issue ownership and review status at that time. Share it only after explicit approval. Do not open a parallel PR.
+7. Refresh the model from any implementation changes, run the stock TLC matrix, audit raw traces and manifests, and update the report. CI/Linux remains outstanding until executed.
+
+**Completion criteria** — focused base/fork Maven test is reproducible; liveness behavior is demonstrated under held cleanup or explicitly left conditional; remaining limitations are accurately reported; repository and report status agree.

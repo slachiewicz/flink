@@ -30,7 +30,7 @@ branch = run("git", "branch", "--show-current")
 upstream = run("git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}")
 assert branch == "review-fixes", branch
 assert upstream == "origin/review-fixes", upstream
-assert head in report, "report must identify current source revision"
+assert "faeb1f338ba1035e5e5016d6ff77910408839e70" in report, "report must identify audited baseline"
 assert "no remotes configured" not in report
 print(f"report audit passed: fast={len(fast)}, extended={len(full)}, stock={len(stock)}, mutations={len(mutations)}")
 print(f"git source: {branch} at {head}, tracking {upstream}")

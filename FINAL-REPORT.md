@@ -1,6 +1,6 @@
 # FLINK-40078 formal-verification proof of concept — final report
 
-Status: **proof of concept complete and reproduced locally**. This is local research on an issue assigned to another contributor. The formal-verification repository was pushed to the personal remote `slachiewicz/flink` on branch `review-fixes` at `faeb1f338ba1035e5e5016d6ff77910408839e70`. No upstream Apache Flink source branch, PR, issue, or schedule was changed. The pushed branch has no common Git ancestor with Flink `master`, so it is a separate research repository hosted under that remote. Formal-model results apply only to the stated finite bounds; they do not verify Flink.
+Status: **proof of concept complete and reproduced locally**. This is local research on an issue assigned to another contributor. The formal-verification repository was pushed to the personal remote `slachiewicz/flink` on branch `review-fixes` at `faeb1f338ba1035e5e5016d6ff77910408839e70`. No upstream Apache Flink source branch, PR, issue, or schedule was changed. The current pushed branch head is recorded by Git, while this report identifies the audited baseline `faeb1f338ba1035e5e5016d6ff77910408839e70`. The pushed branch has no common Git ancestor with Flink `master`, so it is a separate research repository hosted under that remote. Formal-model results apply only to the stated finite bounds; they do not verify Flink.
 
 ## Evidence separation
 
