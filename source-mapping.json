@@ -335,5 +335,32 @@
       "Deliver:deliverOperatorEvent",
       "Cleanup:doRun"
     ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/taskexecutor/TaskExecutor.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "repository": "https://raw.githubusercontent.com/apache/flink",
+    "sha256": "9932b9701fb2b5ae492ad54a771bf42350edcbccf21ecb40d15d556fb2cd0a64",
+    "methods": {
+      "shouldRetainPartitionsOnJobManagerConnectionLost": 421,
+      "disconnectJobManagerConnection": 1915,
+      "getAndRetainPartitionWithMetrics": 1508,
+      "scheduleResultPartitionCleanup": 2094
+    },
+    "actions": [
+      "PartitionRetention"
+    ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/io/network/partition/TaskExecutorPartitionTrackerImpl.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "repository": "https://raw.githubusercontent.com/apache/flink",
+    "sha256": "4f405ed8324d8e347cffaf59cef631eb59e5706968a26200b84e5e7e8e49ca81",
+    "methods": {
+      "stopTrackingAndReleaseJobPartitionsFor": 79
+    },
+    "actions": [
+      "PartitionRetention"
+    ]
   }
 ]

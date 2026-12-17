@@ -5,3 +5,5 @@ states/
 *.class
 *_TTrace*
 .build/
+__pycache__/
+*.py[cod]

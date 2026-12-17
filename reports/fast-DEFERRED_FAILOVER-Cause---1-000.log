@@ -1,12 +1,12 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 6104] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 17.0.20 x86_64, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 48089] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
 Parsing file /Users/slachiewicz/oss/flink-formal-verification/OperatorEventFailure.tla
 Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module OperatorEventFailure
-Starting... (2026-12-17 12:15:05)
+Starting... (2026-12-17 15:28:02)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-17 12:15:05.
+Finished computing initial states: 1 distinct state generated at 2026-12-17 15:28:02.
 Error: Invariant Cause is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -96,4 +96,4 @@ s = [ phase |-> 1,
 49 states generated, 33 distinct states found, 12 states left on queue.
 The depth of the complete state graph search is 6.
 The average outdegree of the complete state graph is 2 (minimum is 1, the maximum 2 and the 95th percentile is 2).
-Finished in 00s at (2026-12-17 12:15:05)
+Finished in 00s at (2026-12-17 15:28:02)

@@ -1,0 +1,2 @@
+# Preserve raw tool output, including its original blank-line whitespace.
+reports/implementation/*.log -whitespace

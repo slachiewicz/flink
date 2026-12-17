@@ -6,7 +6,8 @@ for item in mapping:
     if not re.fullmatch('[a-f0-9]{40}', rev): raise ValueError(rev)
     p = Path('.src')/rev/path
     if not p.exists() or '--remote' in sys.argv:
-        url = f'https://raw.githubusercontent.com/slachiewicz/flink/{rev}/{path}'
+        repository = item.get('repository', 'https://raw.githubusercontent.com/slachiewicz/flink')
+        url = f'{repository}/{rev}/{path}'
         data = urllib.request.urlopen(url,timeout=45).read()
         if hashlib.sha256(data).hexdigest()!=item['sha256']: raise ValueError(url)
         if not p.exists():

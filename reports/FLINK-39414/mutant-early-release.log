@@ -1,0 +1,91 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 48778] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/partition-lifecycle/PartitionRetention.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module PartitionRetention
+Starting... (2026-12-17 15:31:21)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-17 15:31:21.
+Error: Invariant RetainedPartitionsRemainAvailable is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ cleanupRequested = FALSE
+/\ tasksTerminated = FALSE
+/\ connected = TRUE
+/\ disconnectSeen = FALSE
+/\ timer = "none"
+/\ retained = FALSE
+/\ cleanupSet = FALSE
+/\ released = {}
+
+State 2: <Disconnect line 28, col 5 to line 35, col 56 of module PartitionRetention>
+/\ cleanupRequested = FALSE
+/\ tasksTerminated = FALSE
+/\ connected = FALSE
+/\ disconnectSeen = TRUE
+/\ timer = "armed"
+/\ retained = FALSE
+/\ cleanupSet = TRUE
+/\ released = {}
+
+State 3: <Reconnect line 38, col 5 to line 41, col 47 of module PartitionRetention>
+/\ cleanupRequested = FALSE
+/\ tasksTerminated = FALSE
+/\ connected = TRUE
+/\ disconnectSeen = TRUE
+/\ timer = "armed"
+/\ retained = FALSE
+/\ cleanupSet = TRUE
+/\ released = {}
+
+State 4: <RetainPartitions line 44, col 5 to line 54, col 47 of module PartitionRetention>
+/\ cleanupRequested = FALSE
+/\ tasksTerminated = FALSE
+/\ connected = TRUE
+/\ disconnectSeen = TRUE
+/\ timer = "armed"
+/\ retained = TRUE
+/\ cleanupSet = FALSE
+/\ released = {}
+
+State 5: <FireCleanupTimer line 57, col 5 to line 65, col 46 of module PartitionRetention>
+/\ cleanupRequested = TRUE
+/\ tasksTerminated = FALSE
+/\ connected = TRUE
+/\ disconnectSeen = TRUE
+/\ timer = "fired"
+/\ retained = TRUE
+/\ cleanupSet = FALSE
+/\ released = {}
+
+State 6: <CompleteTaskTermination line 68, col 5 to line 71, col 47 of module PartitionRetention>
+/\ cleanupRequested = TRUE
+/\ tasksTerminated = TRUE
+/\ connected = TRUE
+/\ disconnectSeen = TRUE
+/\ timer = "fired"
+/\ retained = TRUE
+/\ cleanupSet = FALSE
+/\ released = {}
+
+State 7: <ReleasePartitions line 74, col 5 to line 79, col 54 of module PartitionRetention>
+/\ cleanupRequested = TRUE
+/\ tasksTerminated = TRUE
+/\ connected = TRUE
+/\ disconnectSeen = TRUE
+/\ timer = "fired"
+/\ retained = TRUE
+/\ cleanupSet = FALSE
+/\ released = {p1, p2}
+
+15 states generated, 11 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+Finished in 00s at (2026-12-17 15:31:21)

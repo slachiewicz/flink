@@ -1,4 +1,4 @@
-# Flink runtime protocol lab · FLINK-40078
+# Flink runtime protocol lab
 
 [Final report](FINAL-REPORT.md) · [Next steps](NEXT.md) · [Standalone test](java/assignee-test.patch) · [Coverage review](TEST-REVIEW.md) · [CI investigation](CI-NOTES.md)
 
@@ -8,7 +8,7 @@ Independent local research. The central race is which failure reaches the schedu
 
 ## Reproduce
 
-Run from this directory. The sole case is FLINK-40078. Use a JDK, Python 3.10+, Git, curl, shasum and Make on macOS or Linux. Tested versions are recorded in the journal and JSON. No build changes to Flink.
+Run from this directory. Executable cases are FLINK-40078 and the initial bounded FLINK-39414 partition-retention model. Use a JDK, Python 3.10+, Git, curl, shasum and Make on macOS or Linux. Tested versions are recorded in the journal and JSON. No build changes to Flink.
 
 ```sh
 make bootstrap
@@ -16,8 +16,10 @@ make bootstrap
 make local
 make validate
 make check CASE=FLINK-40078
+make check CASE=FLINK-39414
 make check-all
 make mutations CASE=FLINK-40078
+make report CASE=FLINK-39414
 make stock
 make report
 # Switch PATH to JDK 17 for the Java runs
@@ -26,6 +28,8 @@ RESTART=true make java
 bash java/mutation.sh
 bash java/standalone.sh
 ```
+
+FLINK-39414 raw TLC output and machine-readable run manifests are written beneath `reports/FLINK-39414/`. The retained, unretained, no-recovery and mutant outcomes are described in `specs/partition-lifecycle/README.md`.
 
 Bootstrap checks the [official release](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4) against an [independent checksum](https://github.com/libersoft-org/libersystem/blob/main/toolchain.lock). The JAR reports TLC 2.19. The main matrix uses local.py, which substitutes Object for UnicastRemoteObject in one FPSet class under .build; this modified local runtime is single-process only and its class hash is in the JSON. `make stock` runs the same matrix with the unmodified JAR via stock/run.py and writes stock/reports; it completed with no inconclusive rows on this host after the model revision. Both manifests record their runtime explicitly. stock/reports/retry.log is retained from the earlier spec revision. CI is prepared for stock execution and has not run. Current [TLC documentation](https://github.com/tlaplus/tlaplus/blob/master/general/docs/current-tools.md) describes JSON dumpTrace. The pinned help advertises state dumps without that switch. Keep raw state traces, extract summary metrics only.
 
