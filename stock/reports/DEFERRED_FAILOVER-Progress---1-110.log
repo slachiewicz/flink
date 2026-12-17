@@ -1,39 +1,21 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 59619] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /Users/slachiewicz/oss/flink-formal-verification/.build/stock/OperatorEventFailure.tla
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 6537] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 17.0.20 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/OperatorEventFailure.tla
 Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module OperatorEventFailure
-Starting... (2026-12-16 19:41:00)
+Starting... (2026-12-17 12:16:02)
 Implied-temporal checking--satisfiability problem has 3 branches.
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-16 19:41:01.
-Error: TLC threw an unexpected exception.
-This was probably caused by an error in the spec or model.
-See the User Output or TLC Console for clues to what happened.
-The exception was a java.io.IOException
-: No space left on device
-Error: The error occurred when TLC was evaluating the nested
-expressions at the following positions:
-    The error call stack is empty.
-
-950 states generated, 449 distinct states found, 139 states left on queue.
-Error: TLC threw an unexpected exception.
-This was probably caused by an error in the spec or model.
-See the User Output or TLC Console for clues to what happened.
-The exception was a java.io.IOException
-: No space left on device
-Finished in 00s at (2026-12-16 19:41:01)
-java.io.FileNotFoundException: /var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla (No space left on device)
-	at java.base/java.io.FileOutputStream.open0(Native Method)
-	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
-	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
-	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
-	at util.SimpleFilenameToStream.read(SimpleFilenameToStream.java:242)
-	at util.SimpleFilenameToStream.locate(SimpleFilenameToStream.java:208)
-	at util.SimpleFilenameToStream.resolve(SimpleFilenameToStream.java:298)
-	at tlc2.tool.impl.Spec.getModuleFiles(Spec.java:639)
-	at tlc2.tool.impl.Tool.getModuleFiles(Tool.java:103)
-	at tlc2.tool.ModelChecker.getModuleFiles(ModelChecker.java:1180)
-	at tlc2.TLC.getModuleFiles(TLC.java:1233)
-	at tlc2.TLC.main(TLC.java:297)
+Finished computing initial states: 1 distinct state generated at 2026-12-17 12:16:02.
+Progress(16) at 2026-12-17 12:16:03: 3,028 states generated, 1,190 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 3570 total distinct states at (2026-12-17 12:16:03)
+Finished checking temporal properties in 00s at 2026-12-17 12:16:03
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.2E-13
+3028 states generated, 1190 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 16.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
+Finished in 01s at (2026-12-17 12:16:03)

@@ -1,12 +1,12 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 59658] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /Users/slachiewicz/oss/flink-formal-verification/.build/stock/OperatorEventFailure.tla
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 6748] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 17.0.20 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/OperatorEventFailure.tla
 Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module OperatorEventFailure
-Starting... (2026-12-16 19:41:15)
+Starting... (2026-12-17 12:16:22)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-16 19:41:15.
+Finished computing initial states: 1 distinct state generated at 2026-12-17 12:16:22.
 Error: Invariant NoComplete is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -19,9 +19,11 @@ s = [ phase |-> 0,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 2: <Send line 24, col 12 to line 24, col 71 of module OperatorEventFailure>
+State 2: <Send line 27, col 12 to line 28, col 70 of module OperatorEventFailure>
 s = [ phase |-> 0,
   ev |-> <<"sent">>,
   jm |-> "running",
@@ -31,9 +33,11 @@ s = [ phase |-> 0,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 3: <Snapshot line 54, col 13 to line 55, col 47 of module OperatorEventFailure>
+State 3: <Snapshot line 65, col 13 to line 66, col 47 of module OperatorEventFailure>
 s = [ phase |-> 0,
   ev |-> <<"sent">>,
   jm |-> "running",
@@ -43,9 +47,11 @@ s = [ phase |-> 0,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "waiting" ]
+  cp |-> "waiting",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 4: <Deliver line 25, col 15 to line 30, col 65 of module OperatorEventFailure>
+State 4: <Deliver line 29, col 15 to line 34, col 65 of module OperatorEventFailure>
 s = [ phase |-> 0,
   ev |-> <<"ack">>,
   jm |-> "running",
@@ -55,9 +61,11 @@ s = [ phase |-> 0,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "waiting" ]
+  cp |-> "waiting",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 5: <Checkpoint line 56, col 15 to line 58, col 69 of module OperatorEventFailure>
+State 5: <Checkpoint line 67, col 15 to line 69, col 69 of module OperatorEventFailure>
 s = [ phase |-> 0,
   ev |-> <<"ack">>,
   jm |-> "running",
@@ -67,9 +75,11 @@ s = [ phase |-> 0,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "complete" ]
+  cp |-> "complete",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-84 states generated, 55 distinct states found, 29 states left on queue.
+105 states generated, 65 distinct states found, 35 states left on queue.
 The depth of the complete state graph search is 5.
-The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 3 and the 95th percentile is 3).
-Finished in 00s at (2026-12-16 19:41:15)
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 4 and the 95th percentile is 4).
+Finished in 00s at (2026-12-17 12:16:22)

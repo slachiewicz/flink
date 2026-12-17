@@ -1,0 +1,216 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 6520] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 17.0.20 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/OperatorEventFailure.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module OperatorEventFailure
+Starting... (2026-12-17 12:15:59)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-17 12:15:59.
+Progress(14) at 2026-12-17 12:15:59: 373 states generated, 200 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 200 total distinct states at (2026-12-17 12:15:59)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+s = [ phase |-> 0,
+  ev |-> <<"idle">>,
+  jm |-> "running",
+  rejected |-> {},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 2: <TaskFails line 13, col 14 to line 13, col 30 of module OperatorEventFailure>
+s = [ phase |-> 1,
+  ev |-> <<"idle">>,
+  jm |-> "running",
+  rejected |-> {},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 3: <Step line 12, col 14 to line 12, col 55 of module OperatorEventFailure>
+s = [ phase |-> 2,
+  ev |-> <<"idle">>,
+  jm |-> "running",
+  rejected |-> {},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 4: <Send line 27, col 12 to line 28, col 70 of module OperatorEventFailure>
+s = [ phase |-> 2,
+  ev |-> <<"sent">>,
+  jm |-> "running",
+  rejected |-> {},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 5: <Step line 12, col 14 to line 12, col 55 of module OperatorEventFailure>
+s = [ phase |-> 3,
+  ev |-> <<"sent">>,
+  jm |-> "running",
+  rejected |-> {},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 6: <Deliver line 29, col 15 to line 34, col 65 of module OperatorEventFailure>
+s = [ phase |-> 3,
+  ev |-> <<"known">>,
+  jm |-> "running",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 7: <Step line 12, col 14 to line 12, col 55 of module OperatorEventFailure>
+s = [ phase |-> 4,
+  ev |-> <<"known">>,
+  jm |-> "running",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 8: <Snapshot line 65, col 13 to line 66, col 47 of module OperatorEventFailure>
+s = [ phase |-> 4,
+  ev |-> <<"known">>,
+  jm |-> "running",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "waiting",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 9: <Step line 12, col 14 to line 12, col 55 of module OperatorEventFailure>
+s = [ phase |-> 5,
+  ev |-> <<"known">>,
+  jm |-> "running",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> FALSE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "waiting",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 10: <Handle line 48, col 5 to line 57, col 63 of module OperatorEventFailure>
+s = [ phase |-> 5,
+  ev |-> <<"required">>,
+  jm |-> "running",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> TRUE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "waiting",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
+
+State 11: <Expire line 58, col 11 to line 58, col 104 of module OperatorEventFailure>
+s = [ phase |-> 5,
+  ev |-> <<"required">>,
+  jm |-> "mask",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> TRUE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "waiting",
+  owner |-> <<1>>,
+  recognizedBy |-> "expire" ]
+
+State 12: <Checkpoint line 67, col 15 to line 69, col 69 of module OperatorEventFailure>
+s = [ phase |-> 5,
+  ev |-> <<"required">>,
+  jm |-> "mask",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> TRUE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "abort",
+  owner |-> <<1>>,
+  recognizedBy |-> "expire" ]
+
+State 13: <Report line 18, col 11 to line 20, col 65 of module OperatorEventFailure>
+s = [ phase |-> 6,
+  ev |-> <<"required">>,
+  jm |-> "mask",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> TRUE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "abort",
+  owner |-> <<1>>,
+  recognizedBy |-> "expire" ]
+
+State 14: <Receive line 21, col 12 to line 22, col 75 of module OperatorEventFailure>
+s = [ phase |-> 7,
+  ev |-> <<"required">>,
+  jm |-> "mask",
+  rejected |-> {1},
+  early |-> FALSE,
+  timer |-> TRUE,
+  connected |-> TRUE,
+  successor |-> "absent",
+  attempt |-> 1,
+  cp |-> "abort",
+  owner |-> <<1>>,
+  recognizedBy |-> "expire" ]
+
+State 15: Stuttering
+Finished checking temporal properties in 00s at 2026-12-17 12:15:59
+373 states generated, 200 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-17 12:15:59)

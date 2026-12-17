@@ -1,12 +1,12 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 59643] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
-Parsing file /Users/slachiewicz/oss/flink-formal-verification/.build/stock/OperatorEventFailure.tla
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 6678] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 17.0.20 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/OperatorEventFailure.tla
 Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module OperatorEventFailure
-Starting... (2026-12-16 19:41:09)
+Starting... (2026-12-17 12:16:17)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-16 19:41:09.
+Finished computing initial states: 1 distinct state generated at 2026-12-17 12:16:17.
 Error: Invariant NoBlock is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -19,9 +19,11 @@ s = [ phase |-> 0,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 2: <TaskFails line 11, col 14 to line 11, col 30 of module OperatorEventFailure>
+State 2: <TaskFails line 13, col 14 to line 13, col 30 of module OperatorEventFailure>
 s = [ phase |-> 1,
   ev |-> <<"idle">>,
   jm |-> "running",
@@ -31,9 +33,11 @@ s = [ phase |-> 1,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 3: <Step line 10, col 14 to line 10, col 55 of module OperatorEventFailure>
+State 3: <Step line 12, col 14 to line 12, col 55 of module OperatorEventFailure>
 s = [ phase |-> 2,
   ev |-> <<"idle">>,
   jm |-> "running",
@@ -43,9 +47,11 @@ s = [ phase |-> 2,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 4: <Step line 10, col 14 to line 10, col 55 of module OperatorEventFailure>
+State 4: <Step line 12, col 14 to line 12, col 55 of module OperatorEventFailure>
 s = [ phase |-> 3,
   ev |-> <<"idle">>,
   jm |-> "running",
@@ -55,9 +61,11 @@ s = [ phase |-> 3,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 5: <Send line 24, col 12 to line 24, col 71 of module OperatorEventFailure>
+State 5: <Send line 27, col 12 to line 28, col 70 of module OperatorEventFailure>
 s = [ phase |-> 3,
   ev |-> <<"sent">>,
   jm |-> "running",
@@ -67,9 +75,11 @@ s = [ phase |-> 3,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 6: <Deliver line 25, col 15 to line 30, col 65 of module OperatorEventFailure>
+State 6: <Deliver line 29, col 15 to line 34, col 65 of module OperatorEventFailure>
 s = [ phase |-> 3,
   ev |-> <<"known">>,
   jm |-> "running",
@@ -79,9 +89,11 @@ s = [ phase |-> 3,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-State 7: <Handle line 43, col 5 to line 51, col 62 of module OperatorEventFailure>
+State 7: <Handle line 48, col 5 to line 57, col 63 of module OperatorEventFailure>
 s = [ phase |-> 3,
   ev |-> <<"required">>,
   jm |-> "running",
@@ -91,9 +103,11 @@ s = [ phase |-> 3,
   connected |-> TRUE,
   successor |-> "absent",
   attempt |-> 1,
-  cp |-> "open" ]
+  cp |-> "open",
+  owner |-> <<1>>,
+  recognizedBy |-> "none" ]
 
-211 states generated, 124 distinct states found, 56 states left on queue.
+264 states generated, 147 distinct states found, 68 states left on queue.
 The depth of the complete state graph search is 7.
-The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 4 and the 95th percentile is 3).
-Finished in 00s at (2026-12-16 19:41:09)
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 4 and the 95th percentile is 4).
+Finished in 00s at (2026-12-17 12:16:17)

@@ -18,23 +18,24 @@ Pinned revisions: base `60d21c286de62ac4e5d3ed05dcdc323982dcfe8e`, branch head `
 Commands were run from the repository root. Observed outcomes:
 
 - `make validate` → SANY parsed `OperatorEventFailure.tla`; 29 pinned source snapshots checked.
-- `make check-all` → exit 0; every run's `actual == expected`.
+- `make check`, `make check-all` → exit 0; every run's `actual == expected` (70 runs in `all`).
 - `make mutations` → exit 0; every run's `actual == expected`.
+- `make stock` → exit 0; 70 stock-TLC runs, none inconclusive, all expected outcomes matched.
 - `make java` (JDK `17.0.20-amzn`) → exit 0; 9 + 1 tests successful, 0 failed.
 - `RESTART=true make java` → exit 0; 9 + 1 tests successful, 0 failed.
 - `bash java/mutation.sh` → exit 0; "Both the gateway and scheduler detected missing early publication".
 - `actionlint .github/workflows/model-check.yml` → exit 0; `zizmor` → no findings.
 
-Regenerating the reports changed only timestamp-bearing metadata in logs; all verdicts matched the committed evidence, so the committed reports were restored unchanged.
+The model was revised during finalization to address the review findings (below), so reports were regenerated rather than restored.
 
-Verified: `make check-all && make mutations` → all expected outcomes matched.
+Verified: `make check-all` (70 runs), `make mutations`, `make stock` (70 runs) → all expected outcomes matched.
 Verified: `make java` and `RESTART=true make java` under JDK 17 → 9+1 tests pass per variant.
 
 ## Acceptance criteria
 
 Each criterion is mapped to the artifact that carries the evidence, not restated as a duplicated summary.
 
-1. **Spec parses and executes** — `make validate` (SANY), `reports/all.json` (55 executed runs). Stock-TLC runs in `stock/reports/all.json`.
+1. **Spec parses and executes** — `make validate` (SANY), `reports/all.json` (70 executed runs). Stock-TLC runs in `stock/reports/all.json` (70 runs).
 2. **Traceable to real Flink source** — `source-mapping.json` anchors; `sources.py --remote` checks digests against the pinned fork; README "Java evidence" call paths.
 3. **Original and proposed policies compared** — `run.py` policy set in `reports/all.md` (ORIGINAL, SUPPRESS_FAILED, PROPAGATE_CAUSE, DEFERRED_FAILOVER, plus ORDERED).
 4. **Historical failure reproduced or absence explained** — masking trace `reports/ORIGINAL-Cause---1-000.log`; deterministic replay `reports/java.log` and `reports/standalone-6.log` vs `reports/standalone-f.log`.
@@ -57,28 +58,28 @@ The candidate `ORDERED` policy preserves the cause at both controlled gates but 
 
 Prior adversarial review is in `REVIEW.md` and `TEST-REVIEW.md`; all four findings marked superseded were verified against the current spec and logs. A fresh-context adversarial review was commissioned during finalization. It independently verified all 55 runs against the raw logs (no count mismatches, no `generated < distinct`, all verdict labels agree), confirmed the decisive traces reach their target states, and confirmed the stall is a genuine stutter rather than a fairness artifact. **No High-severity finding disproves the central claim.**
 
-Its Medium/Low findings are precision issues about how results are worded, not model defects; the model and properties were deliberately left unchanged rather than weakened to improve a verdict.
+Its six Medium/Low findings were fixed in the model, harness and manifests rather than only documented. No property was weakened to make a check pass.
 
-| Finding | Severity / confidence | Disposition |
+| Finding | Severity / confidence | Fix and evidence |
 |---|---|---|
-| Unbounded stutter between the FAILED CAS and cause publication over-approximates Java's `findThrowable`+log window, widened by a synthetic latch in the replay | Medium / High | Recorded as a limitation below; arbitrary phase-1 delay is an over-approximation used to expose the window, not a measured Java timing claim. |
-| `Recover` is a flag flip with no successor-owned event slots; `Recover` resets no events/timer/checkpoint | Medium / High | Restart claims are narrowed to "distinct attempt ID with fenced callbacks in the replay"; a delayed callback hitting a replacement remains a disclosed conservative model artifact (`Mut=stale`). |
-| `Recognition` accepts any `~Live`, so independent detection would satisfy it | Medium / High | Scoped to `Faults = FALSE` configurations in the matrix; the property does not attribute recognition to the required rejection. |
-| `PublishedCause` covers `known → required` but not bare-rejection masking | Low / High | Stated as a boundary: it is a targeted control, read together with `Cause`, not a standalone guarantee. |
-| Stock manifest leaves one `Progress` row inconclusive; the successful retry is only in the journal | Low / High | Cross-referenced in `REVIEW.md`; the stock retry (`stock/reports/retry.log`, 2687/1066/16) resolves that row. |
-| Headline numbers come from a locally modified TLC class; stock was repeated separately | Low / High | Stated explicitly: local runs use `local.py`'s FPSet substitution for RMI-restricted hosts; stock runs were repeated and match on spec hash and counts. |
+| Unbounded stutter between the FAILED CAS and cause publication over-approximates Java's window | Medium / High | Added `Publishes`; it verifies for all five policies, proving phase 1 cannot stutter forever under `WF(Publish)`. The finite gap models `findThrowable` + log, widened only by the replay's synthetic latch. |
+| `Recover` is a flag flip with no successor-owned event slots and resets no events | Medium / High | Events carry an `owner` attempt; `FenceOld` moves pending attempt-1 events to a terminal state before recovery and resets the timer. `OldEventFenced` and `NoLate` verify normally and fail under `stale`. |
+| `Recognition` accepts any `~Live`, so independent detection satisfies it | Medium / High | Added `recognizedBy` and `RecognitionByEvent`; it is an expected counterexample whose trace shows post-removal detection winning. Attribution is now measured, not assumed. |
+| `PublishedCause` covers `known → required` but not bare-rejection masking | Low / High | Added `PublishedCauseBare`: `ORDERED` verifies, `PROPAGATE_CAUSE` produces a counterexample. |
+| Stock manifest left one `Progress` row inconclusive; retry only in the journal | Low / High | Added `make stock` / `stock/run.py`; the regenerated stock matrix has no inconclusive rows. The old retry log is retained from the prior revision. |
+| Headline numbers came from a locally modified TLC class | Low / High | Both manifests now record `runtime`; the stock matrix uses the unmodified JAR. |
 
-Acceptance criteria the review found only partially met within the stated scope, all already disclosed in README: Linux/CI execution not yet recorded (workflow present, unrun); source traceability is mechanical digest+anchor checking, not semantic equivalence; fairness choices are asserted and probed by controls, not derived from Java. These are limitations, not silent gaps.
+Acceptance criteria still only partially met within the stated scope, disclosed in README: Linux/CI execution not yet recorded (workflow present, unrun); source traceability is mechanical digest+anchor checking, not semantic equivalence; fairness choices are asserted and probed by controls, not derived from Java.
 
 ## Verification limitations
 
 - The model is a bounded abstraction of one TM, one JM, one attempt and one event set. It does not verify Flink as a whole.
-- Arbitrary phase-1 delay between the `FAILED` CAS and cause publication is an over-approximation; the Java window is `findThrowable` plus logging. The replay widens it with a synthetic latch to expose the race.
-- Restart is one replacement attempt with a fenced-callback flag, not successor-owned event state; full-job recovery across restart is not proven.
-- `Recognition` is checked with faults disabled and does not attribute recognition to the required event; `PublishedCause` covers only `known → required`.
+- The phase-1 gap is finite (`Publishes` verifies) and models the Java `findThrowable` + log window; the replay widens it with a synthetic latch to expose the race. No wall-clock bound is claimed.
+- Restart is one replacement attempt with old events fenced before it; the successor has no event submissions of its own and full-job recovery across restart is not proven.
+- `Recognition` is checked with faults disabled and does not attribute recognition; `RecognitionByEvent` is an expected counterexample witnessing post-removal detection. `PublishedCauseBare` shows `PROPAGATE_CAUSE` still loses the bare-rejection cause.
 - Withholding cleanup does not withhold heartbeats. No unconditional independent detector is established; an indefinite stall depends on continued heartbeats and no other detection route.
 - `ORDERED` serializes user throwables on the event path; serialization may run user code, block or exceed RPC limits. The candidate patches are not recommended for upstream use as-is.
-- Local TLC runs use a locally modified FPSet class; stock TLC was repeated separately with matching spec hash and counts. Linux and CI execution are not yet recorded.
+- The local matrix uses a modified FPSet class; the stock matrix uses the unmodified JAR and both manifests record their runtime. Linux and CI execution are not yet recorded.
 - `sources.py` verifies pinned digests and line anchors, not Java↔TLA+ semantic equivalence.
 
 ## Deliverables

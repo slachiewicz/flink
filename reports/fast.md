@@ -4,13 +4,18 @@ See README for assumptions, Java evidence and limitations. Full constants and re
 
 Run | Expected | Actual | Generated | Distinct | Depth | Seconds
 ---|---|---|---|---|---|---
-[fast-ORIGINAL-Cause---1-000](fast-ORIGINAL-Cause---1-000.log) | counterexample | counterexample | 27 | 20 | 5 | 0.879
-[fast-ORIGINAL-Safe---1-000](fast-ORIGINAL-Safe---1-000.log) | verified | verified | 306 | 161 | 14 | 0.925
-[fast-SUPPRESS_FAILED-Cause---1-000](fast-SUPPRESS_FAILED-Cause---1-000.log) | verified | verified | 311 | 158 | 14 | 0.925
-[fast-SUPPRESS_FAILED-Safe---1-000](fast-SUPPRESS_FAILED-Safe---1-000.log) | verified | verified | 311 | 158 | 14 | 0.889
-[fast-PROPAGATE_CAUSE-Cause---1-000](fast-PROPAGATE_CAUSE-Cause---1-000.log) | counterexample | counterexample | 27 | 20 | 5 | 0.819
-[fast-PROPAGATE_CAUSE-Safe---1-000](fast-PROPAGATE_CAUSE-Safe---1-000.log) | verified | verified | 326 | 176 | 14 | 0.973
-[fast-DEFERRED_FAILOVER-Cause---1-000](fast-DEFERRED_FAILOVER-Cause---1-000.log) | counterexample | counterexample | 49 | 33 | 6 | 0.835
-[fast-DEFERRED_FAILOVER-Safe---1-000](fast-DEFERRED_FAILOVER-Safe---1-000.log) | verified | verified | 364 | 191 | 14 | 0.837
-[fast-ORDERED-Cause---1-000](fast-ORDERED-Cause---1-000.log) | verified | verified | 305 | 158 | 14 | 0.894
-[fast-ORDERED-Safe---1-000](fast-ORDERED-Safe---1-000.log) | verified | verified | 305 | 158 | 14 | 0.898
+[fast-ORIGINAL-Cause---1-000](fast-ORIGINAL-Cause---1-000.log) | counterexample | counterexample | 27 | 20 | 5 | 0.283
+[fast-ORIGINAL-Safe---1-000](fast-ORIGINAL-Safe---1-000.log) | verified | verified | 315 | 170 | 14 | 0.286
+[fast-ORIGINAL-Publishes---1-000](fast-ORIGINAL-Publishes---1-000.log) | verified | verified | 315 | 170 | 14 | 0.331
+[fast-SUPPRESS_FAILED-Cause---1-000](fast-SUPPRESS_FAILED-Cause---1-000.log) | verified | verified | 320 | 167 | 14 | 0.284
+[fast-SUPPRESS_FAILED-Safe---1-000](fast-SUPPRESS_FAILED-Safe---1-000.log) | verified | verified | 320 | 167 | 14 | 0.282
+[fast-SUPPRESS_FAILED-Publishes---1-000](fast-SUPPRESS_FAILED-Publishes---1-000.log) | verified | verified | 320 | 167 | 14 | 0.318
+[fast-PROPAGATE_CAUSE-Cause---1-000](fast-PROPAGATE_CAUSE-Cause---1-000.log) | counterexample | counterexample | 27 | 20 | 5 | 0.276
+[fast-PROPAGATE_CAUSE-Safe---1-000](fast-PROPAGATE_CAUSE-Safe---1-000.log) | verified | verified | 336 | 188 | 14 | 0.286
+[fast-PROPAGATE_CAUSE-Publishes---1-000](fast-PROPAGATE_CAUSE-Publishes---1-000.log) | verified | verified | 336 | 188 | 14 | 0.324
+[fast-DEFERRED_FAILOVER-Cause---1-000](fast-DEFERRED_FAILOVER-Cause---1-000.log) | counterexample | counterexample | 49 | 33 | 6 | 0.28
+[fast-DEFERRED_FAILOVER-Safe---1-000](fast-DEFERRED_FAILOVER-Safe---1-000.log) | verified | verified | 373 | 200 | 14 | 0.319
+[fast-DEFERRED_FAILOVER-Publishes---1-000](fast-DEFERRED_FAILOVER-Publishes---1-000.log) | verified | verified | 373 | 200 | 14 | 0.341
+[fast-ORDERED-Cause---1-000](fast-ORDERED-Cause---1-000.log) | verified | verified | 315 | 170 | 14 | 0.289
+[fast-ORDERED-Safe---1-000](fast-ORDERED-Safe---1-000.log) | verified | verified | 315 | 170 | 14 | 0.299
+[fast-ORDERED-Publishes---1-000](fast-ORDERED-Publishes---1-000.log) | verified | verified | 315 | 170 | 14 | 0.31

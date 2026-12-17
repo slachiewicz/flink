@@ -6,7 +6,7 @@ OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader clas
 before publication
 scheduler first failure org.apache.flink.util.FlinkException: An OperatorEvent from an OperatorCoordinator to a task was lost. Triggering task failover to ensure consistency. Event: 'TestOperatorEvent (132659602)', targetTask: Vertex with OperatorCoordinator (1/2) - execution #0
 
-Test run finished after 541 ms
+Test run finished after 1351 ms
 [         3 containers found      ]
 [         0 containers skipped    ]
 [         3 containers started    ]
@@ -39,7 +39,7 @@ but was:
        java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
        java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-Test run finished after 242 ms
+Test run finished after 661 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]

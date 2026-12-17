@@ -37,13 +37,15 @@ The additional DefaultScheduler test passed for all four variants in both logs. 
 
 The stale mutation trace (states 7–11, Send → Detect → Recover → Deliver → Handle) is a model artifact for this path. It lets an outstanding RPC first resolve after recovery and then directs failure to the successor. The Java replay demonstrates rejection of duplicate completion. It does not exercise a previously queued callback running after replacement or establish full-job recovery.
 
-## Final fresh-context review follow-up
+## Fresh-context review and disposition
 
-A second reviewer with fresh context read the spec, raw logs, manifests, mapping and Java replay and tried to disprove the conclusions. It verified all 55 manifest rows against the raw logs, confirmed the masking and suppression traces reach their target states, and confirmed the suppression stutter is genuine rather than fairness-masked. No High-severity finding disproved the central claim. The remaining findings narrow how results may be worded; the spec and properties were not changed.
+A second reviewer with fresh context read the spec, raw logs, manifests, mapping and Java replay and tried to disprove the conclusions. It verified all manifest rows against the raw logs, confirmed the masking and suppression traces reach their target states, and confirmed the suppression stutter is genuine rather than fairness-masked. No High-severity finding disproved the central claim. The six Medium/Low findings were then fixed in the model, harness and manifests rather than only documented:
 
-- Unbounded phase-1 stutter over-approximates the Java `findThrowable` + log window; the replay widens it with a synthetic latch. Treat the delay as an over-approximation exposing the window (spec lines 11–12).
-- `Recover` is a flag flip with no successor-owned event slots; claim only a distinct attempt ID with fenced callbacks in the replay (spec lines 50, 53, 79).
-- `Recognition` accepts any `~Live`, so an independent detector would satisfy it. Scope the reported runs to `Faults = FALSE` (spec line 83).
-- `PublishedCause` covers `known → required` only, not bare-rejection masking; read it with `Cause` (spec line 77).
-- `stock/reports/all.md` leaves `DEFERRED_FAILOVER-Progress---1-110` inconclusive after disk exhaustion; `stock/reports/retry.log` completes it with 2687 generated, 1066 distinct, depth 16.
-- Headline numbers use the local FPSet substitution (`local.py`); stock TLC was repeated separately with a matching spec hash and counts.
+- **Publication window.** `Publishes` is now a checked temporal property. It verifies for all five policies, so phase 1 cannot stutter forever under `WF(Publish)`; the finite interleavings model the real Java `findThrowable` + log window, widened only by the replay's synthetic `getCause` latch. The prior "unbounded stutter" wording is corrected.
+- **Successor isolation.** Events now carry an `owner` attempt. `FenceOld` moves pending attempt-1 events to a terminal state before `Recover`; `OldEventFenced` and `NoLate` verify under normal restart and fail under the `stale` mutation. The claim is still limited to a distinct attempt ID with fenced callbacks; the successor has no event submissions of its own.
+- **Recognition attribution.** `recognizedBy` records the first cause of scheduler recognition. `RecognitionByEvent` is expected to fail: its traces show post-removal detection winning the race. The limitation is now an executable, classified counterexample instead of prose, and `Recognition` remains scoped to `Faults = FALSE`.
+- **Bare rejection.** `PublishedCauseBare` checks the bare-rejection path. `ORDERED` verifies and `PROPAGATE_CAUSE` produces a counterexample, so the boundary is measured rather than inferred.
+- **Stock manifest.** `make stock` regenerates the full stock-TLC matrix with the unmodified JAR. The current run has no inconclusive rows; `stock/reports/retry.log` is retained from the earlier spec revision.
+- **Runtime disclosure.** Both manifests now record their runtime: the local matrix uses the FPSet substitution, the stock matrix uses the unmodified JAR.
+
+After the fixes, `make check`, `make check-all`, `make mutations`, `make stock` and the Java replay all pass. All model conclusions remain bounded to the stated finite configurations.

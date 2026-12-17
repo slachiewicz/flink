@@ -1,5 +1,15 @@
 # Execution journal · 2026-12-16
 
+## 2026-12-17 · finding remediation
+
+Reran every gate on the existing workspace: SANY parse, 29 source snapshots, 55-run TLC matrix, mutation matrix, Java replay with and without restart under JDK 17. All expected outcomes matched. Commissioned a fresh-context adversarial review; it found no High-severity defect and six Medium/Low precision issues. Fixed all six in the artifacts instead of only documenting them.
+
+- Added `Publishes` (verifies for all policies), proving weak fairness bounds the FAILED-to-publication gap; the Java window is `findThrowable` plus logging, widened only by the replay latch.
+- Added `owner` per event, `FenceOld` before recovery and `OldEventFenced`/`NoLate` checks; both verify normally and fail under `stale`. `Recover` now resets the fallback timer. An initial separate `FenceOld` masked the `unfair` control; scoping it to `attempt = 1` restored the expected counterexample.
+- Added `recognizedBy` and `RecognitionByEvent` (expected counterexample: post-removal detection wins), and `PublishedCauseBare` (`ORDERED` verifies, `PROPAGATE_CAUSE` violates).
+- Added `stock/run.py` and `make stock`; regenerated the full stock matrix with the unmodified JAR, no inconclusive rows. Both manifests now record their runtime. The old retry log is retained from the prior revision.
+- Regenerated reports, revalidated all gates (70-run local and stock matrices), and updated README, REVIEW.md and FINAL-REPORT.md. No Java replay change was needed. No external writes.
+
 1. Inspected git worktree list, status, disk and installed tools. The main Flink checkout was ca17e52868e, neither requested SHA was available locally, another investigation had staged edits, and free space was about 1.6 GiB. Initialized an independent repository without remotes. Later saw the other investigation advance to 2a4f78e9b49. I made no edits there. That separate lock-based implementation is not one of the tested variants.
 2. Resolved FLINK-40078 through GitHub fetch_commit to ff24968ae2ea141ee7bf950e5c31911a81207141. Retrieved pinned files using GitHub fetch_file for that revision and 60d21c286de62ac4e5d3ed05dcdc323982dcfe8e. Source index records paths, method anchors and SHA-256. Read the issue description in Chrome, including NoRestart and the NOT NULL enforcer example. JIRA REST changelog access failed. Complete issue history and the supplied CI run were not independently verified. Reviewed linked PR #30384 and related PRs below. No external writes.
 3. Shell DNS was blocked. Obtained the official tools JAR through Chrome, verified SHA-256, diagnosed stock RMI listener denial, introduced local-only FPSet override. reports/pilot.log and original.cfg are exploratory evidence for the earlier model at 5432518, outside the final matrix. Local host macOS ARM64, Git 2.56.1, Maven 3.10.2, Python 3.15.3, Amazon Corretto 27 for TLC and 17.0.20 for Java. Maven reactor was impractical with the missing checkout, restricted network and disk. Rebuilt selected sources from scratch with javac and Maven cache artifacts. No reliance on earlier /tmp compiled classes in final tests.
