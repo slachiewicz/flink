@@ -66,11 +66,38 @@ Prepare a private packet with one test patch, exact SHAs, focused commands, base
 ## 7. Finish checklist
 
 1. Run `python3 audit_report.py` and `git diff --check`. Confirm `review-fixes` tracks `origin/review-fixes` and contains the audit/report commits. The branch is a formal-verification repository hosted at the personal `slachiewicz/flink` remote. Keep that distinction clear in any PR or collaborator note.
-2. Re-run the focused Maven test in a clean isolated base worktree after resolving the Maven cache lock. Run the same focused test on the fork head. Save Surefire XML and full logs. The standalone harness is supporting evidence, not a substitute.
-3. Run surrounding Task, SubtaskGatewayImpl, OperatorCoordinatorHolder and TaskExecutor tests. Then run the focused module test suite on JDK 17. Record any Java 11/25 matrix failures independently of this race.
+2. **Done, JDK 17:** the focused scheduler test has Maven red/green evidence on the base and fork behavior in an isolated worktree. Initial Maven attempts failed before test execution; the later run used a temporary POM workaround, restored byte-for-byte.
+3. **Partially done, JDK 17:** Task, SubtaskGatewayImpl, OperatorCoordinatorHolder and OperatorCoordinatorScheduler classes pass. TaskExecutor tests are blocked during test RPC initialization because the package-generated Pekko dependency artifact is missing; the package attempt hit a local Maven lock. Full runtime suite and Java 11/25 matrices remain outstanding.
 4. Exercise held cleanup through TaskExecutor and JobMaster. Establish whether heartbeats, reconciliation, timeouts, or disconnect detect the failed attempt. Repeat on DefaultScheduler and AdaptiveScheduler, with restart enabled and disabled.
 5. Resolve with maintainers whether the current suppression has an acceptable recovery bound. Do not recommend cause forwarding on the event RPC thread until serialization, cancellation and competing-writer behavior are tested.
 6. If the single scheduler test remains useful, prepare a minimal patch against the current PR head. Confirm issue ownership and review status at that time. Share it only after explicit approval. Do not open a parallel PR.
 7. Refresh the model from any implementation changes, run the stock TLC matrix, audit raw traces and manifests, and update the report. CI/Linux remains outstanding until executed.
 
 **Completion criteria** — focused base/fork Maven test is reproducible; liveness behavior is demonstrated under held cleanup or explicitly left conditional; remaining limitations are accurately reported; repository and report status agree.
+
+## Focused Maven phase attempt (2026-12-17)
+
+The exact-base test patch applies cleanly in `/private/tmp/flink-formal-base` at `60d21c286de62ac4e5d3ed05dcdc323982dcfe8e`. Three focused Maven invocations were attempted under Corretto 17:
+
+- `mvn -o -pl flink-runtime -am ... test` first stopped on a Maven cache lock.
+- Retrying online reached reactor model validation, then failed before tests because `flink-python/pom.xml` declares `maven-dependency-plugin` twice.
+- `mvn -f flink-runtime/pom.xml ... test` passed module model parsing but could not resolve this source revision's `2.5-SNAPSHOT` sibling test artifacts from the configured Red Hat repository.
+- `mvn -pl flink-runtime ... test` again hit the root `flink-python` duplicate-plugin model error.
+
+Those initial attempts did not execute the focused test. This was later resolved using a temporary, restored POM workaround in the detached worktree; see the subsequent red/green result. The separate TaskExecutor RPC setup issue remains open below.
+
+## Focused Maven base/fork result (2026-12-17)
+
+The focused scheduler test now has a Maven red/green result in one detached worktree. Base `60d21c286de62ac4e5d3ed05dcdc323982dcfe8e` failed the intended intermediate assertion, `expected RUNNING but was FAILED`. Applying the three production-file changes from fork head `ff24968ae2ea141ee7bf950e5c31911a81207141` made that same test pass: Surefire reports `Tests run: 1, Failures: 0, Errors: 0, Skipped: 0`.
+
+The command used JDK 17, `-pl flink-runtime -am`, the focused test selector, `-Denforcer.skip=true`, `-Dspotless.skip`, `-Dcheckstyle.skip`, and `-Drat.skip`. To get past a pre-existing duplicate `maven-dependency-plugin` declaration in `flink-python/pom.xml`, that declaration was removed only for the local Maven invocation and restored byte-for-byte afterward. This is a focused test result, not a clean full-project build or full surrounding-suite result. The detached worktree retains the test and fork production patch for inspection at `/private/tmp/flink-formal-base`.
+
+The surrounding test classes have since run on the fork patch in this worktree. `SubtaskGatewayImplTest` (8), `OperatorCoordinatorHolderTest` (19), `OperatorCoordinatorSchedulerTest` (34; 2 skipped), and `TaskTest` (42) all passed. `TaskExecutorTest` did not execute successfully: all 37 tests errored during `TestingRpcService` initialization because the runtime Pekko dependency directory had not been created. This is setup failure, not a test assertion failure. The runtime loader documents that packaging `flink-rpc-akka` and `flink-rpc-akka-loader` first creates its bundled test RPC artifact. A follow-up package attempt was blocked before Maven project scanning by an Aether `.m2` file-lock error; no production files were changed to address it.
+
+## Held-cleanup liveness source review (2026-12-17)
+
+Source inspection confirms an important conditional liveness risk, but it is not yet a deterministic TaskExecutor/JobMaster reproduction. In `Task.doRun`, `transitionStateOnFailure` runs before resource cleanup, but `notifyFinalState()` is called only after cleanup in the `finally` block. `TaskManagerActionsImpl.updateTaskExecutionState` handles terminal notifications asynchronously via `unregisterTaskAndNotifyFinalState`, which removes the task from the slot table and sends its final state to JobMaster. Until that callback, TaskExecutor's heartbeat payload iterates `taskSlotTable.getTasks(jobId)` and includes the attempt ID even when its local state has become `FAILED`. `JobMaster.TaskManagerHeartbeatListener.reportPayload` calls `DefaultExecutionDeploymentReconciler`, which fails only expected attempts absent from the reported deployment set. Thus a task stuck in cleanup remains reported as deployed and this reconciliation route does not independently recognize its failure. The `SUPPRESS_FAILED` gateway path suppresses event-loss failover in that state, so scheduler recognition depends on eventual final-state notification or another detector (for example TaskManager disconnect); no bounded fallback has been established.
+
+This is implementation-call-path evidence, not proof that all runtime configurations stall: disconnects, other failure routes, and external cleanup completion remain possible. `TaskTest.testTaskFailedWithCleanupFailingExternally` confirms cleanup/failure handling generally but does not hold cleanup or exercise the scheduler. The TaskExecutor integration test and TaskManager loss cases remain open. No Flink source changes were made in the main checkout; the detached validation worktree still contains only the isolated fork patch and test.
+
+The follow-up `mvn -pl flink-rpc/flink-rpc-akka,flink-rpc/flink-rpc-akka-loader -am -DskipTests -Denforcer.skip=true -Dspotless.skip -Dcheckstyle.skip -Drat.skip package` could not start because Maven could not open the local repository lock for `org.apache:apache:pom:39`. Its temporary duplicate-plugin POM workaround was restored byte-for-byte. The missing `flink-rpc-akka/target/dependencies` directory is therefore still the immediate TaskExecutorTest setup blocker.
