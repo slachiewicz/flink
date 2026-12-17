@@ -1,6 +1,6 @@
 # FLINK-40078 formal-verification proof of concept — final report
 
-Status: **proof of concept complete and reproduced locally**. This is local research on an issue assigned to another contributor. Nothing was pushed, published, scheduled, or posted, and no Apache Flink working tree was modified. Formal-model results apply only to the stated finite bounds; they do not verify Flink.
+Status: **proof of concept complete and reproduced locally**. This is local research on an issue assigned to another contributor. The formal-verification repository was pushed to the personal remote `slachiewicz/flink` on branch `review-fixes` at `faeb1f338ba1035e5e5016d6ff77910408839e70`. No upstream Apache Flink source branch, PR, issue, or schedule was changed. The pushed branch has no common Git ancestor with Flink `master`, so it is a separate research repository hosted under that remote. Formal-model results apply only to the stated finite bounds; they do not verify Flink.
 
 ## Evidence separation
 
@@ -18,7 +18,7 @@ Pinned revisions: base `60d21c286de62ac4e5d3ed05dcdc323982dcfe8e`, branch head `
 Commands were run from the repository root. Observed outcomes:
 
 - `make validate` → SANY parsed `OperatorEventFailure.tla`; 29 pinned source snapshots checked.
-- `make check`, `make check-all` → exit 0; every run's `actual == expected` (70 runs in `all`).
+- `make check` → exit 0; 15 fast runs, all `actual == expected`. `make check-all` → exit 0; 70 extended runs, all `actual == expected`.
 - `make mutations` → exit 0; every run's `actual == expected`.
 - `make stock` → exit 0; 70 stock-TLC runs, none inconclusive, all expected outcomes matched.
 - `make java` (JDK `17.0.20-amzn`) → exit 0; 9 + 1 tests successful, 0 failed.
@@ -46,7 +46,7 @@ Each criterion is mapped to the artifact that carries the evidence, not restated
 9. **Negative controls demonstrate sensitivity** — `reports/mutations.md` (strip, ignore, unknown, ack, cp, early, stale, noTimer, unfair, strong, clean, late) and `reports/java-mutation.log`.
 10. **Reproducible from documented commands** — README "Reproduce", `Makefile`, `reports/all.json` per-run `command` and `digest`.
 11. **Limitations explicit** — README "Results and interpretation" / "Model contract", REVIEW.md, `NEXT.md`.
-12. **No unauthorized external writes** — `git log`, clean working tree, no remotes configured in this repository.
+12. **Publication boundary** — the only push was the user-authorized personal branch `slachiewicz/flink:review-fixes`. No upstream Apache Flink repository or issue was changed. The checkout tracks that personal remote, so it is not accurate to say there are no remotes.
 
 ## Confirmed finding and unresolved conflict
 
