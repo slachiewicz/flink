@@ -4,7 +4,7 @@
   "branch": "ff24968ae2ea141ee7bf950e5c31911a81207141",
   "environment": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "python": "3.15.3",
-  "java": "openjdk version \"17.0.20\" 2026-07-21 LTS\nOpenJDK Runtime Environment Corretto-17.0.20.8.1 (build 17.0.20+8-LTS)\nOpenJDK 64-Bit Server VM Corretto-17.0.20.8.1 (build 17.0.20+8-LTS, mixed mode, sharing)",
+  "java": "openjdk version \"27\" 2026-09-15\nOpenJDK Runtime Environment Corretto-27.0.0.33.1 (build 27+33-FR)\nOpenJDK 64-Bit Server VM Corretto-27.0.0.33.1 (build 27+33-FR, mixed mode, sharing)",
   "runtime": "stock tla2tools.jar; no local FPSet substitution",
   "assumptions": "README.md",
   "java_replay": "see java.log if separately executed",
@@ -14,7 +14,7 @@
     "OperatorEventFailure.tla": "061cec04dbda9c3df3e74f204a2e0dac6f1225021e09f1caaafa48c743c64d8b",
     "run.py": "140d2ffc84254028a22c4dd59c565331337551e2d35a367d6786262cf5614eb5",
     "local.py": "0edbfd381407887c6adbcbc9e2ff5528025e78c22b0f78204a9bda82c99347b9",
-    "source-mapping.json": "aac60186e0c21cbf29ade0d12f99196bbe7dc85de487ba3ff2f958189d298bc7",
+    "source-mapping.json": "435f36d52739d51a4a520cc373fbcafbfc60ee14f9b13d6645c93e87878ac668",
     "tla2tools.jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
   },
   "runs": [
@@ -34,11 +34,11 @@
       "generated": 27,
       "distinct": 20,
       "depth": 5,
-      "seconds": 0.717,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Cause---1-000-1797506135781579000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Cause---1-000.cfg OperatorEventFailure",
+      "seconds": 2.891,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Cause---1-000-1797521865255047000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Cause---1-000.cfg OperatorEventFailure",
       "config": "b0aaab9d260aa3e5dfa52f51f308d01a7a9a332710962de646c51412aef2fa79",
       "output": "stock/reports/ORIGINAL-Cause---1-000.log",
-      "digest": "f39931558660e1e4b792835055f7c9d53a0c927ca0de0cda72ef7ec06e5bcc20",
+      "digest": "45a0bb2ae7663ad3b689f077f1d8fdb119cea6766cdf30b81d0ed578f631933d",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -60,11 +60,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.739,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe---1-000-1797506136500072000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe---1-000.cfg OperatorEventFailure",
+      "seconds": 0.847,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe---1-000-1797521868147329000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe---1-000.cfg OperatorEventFailure",
       "config": "65c677d18cc86ea321fe1b5bcd173e070c02d107201c668a01210dd4df17d259",
       "output": "stock/reports/ORIGINAL-Safe---1-000.log",
-      "digest": "0d07f7457572e46474058c23cbcce61df6c0cdfe076d863ed4932d68d303a3f2",
+      "digest": "d9598da56439c0bd71d9a1ab9eddb80a99017ef286b5faaa6e9d781799200f91",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -86,11 +86,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.75,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Publishes---1-000-1797506137239914000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Publishes---1-000.cfg OperatorEventFailure",
+      "seconds": 0.816,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Publishes---1-000-1797521868995113000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Publishes---1-000.cfg OperatorEventFailure",
       "config": "5805e09e05b96a4d25f71ea6a2ffa044e9541662768a7ef05eca8e229fd4694f",
       "output": "stock/reports/ORIGINAL-Publishes---1-000.log",
-      "digest": "13c2564e694a8e69b9bec8f891a5012348c223e714cede944799fe0b6cd62914",
+      "digest": "fc9f12ecd341bbd88fcc1a01645410540cb9ba9776591e264a314a3053a32339",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -112,11 +112,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.723,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Recognition---1-000-1797506137990108000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Recognition---1-000.cfg OperatorEventFailure",
+      "seconds": 1.471,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Recognition---1-000-1797521869811046000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Recognition---1-000.cfg OperatorEventFailure",
       "config": "068d26977913c6e7474a108d97a28b14af1572d40175f70692b91f25590df453",
       "output": "stock/reports/ORIGINAL-Recognition---1-000.log",
-      "digest": "5f36d25fc0b001375c09a560eb92cb3645cb73528bebf54b2b46601a33e863bd",
+      "digest": "5a898ed8a7e522e4bdf26f12c62f45001450470c41155394fa3a059e960daefd",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -139,10 +139,10 @@
       "distinct": 170,
       "depth": 14,
       "seconds": 0.759,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-RecognitionByEvent---1-000-1797506138717011000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-RecognitionByEvent---1-000.cfg OperatorEventFailure",
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-RecognitionByEvent---1-000-1797521871282451000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-RecognitionByEvent---1-000.cfg OperatorEventFailure",
       "config": "8225029bbba87405c8740f5141ef818aa45aa6a75a132509a1ef8ebe18247643",
       "output": "stock/reports/ORIGINAL-RecognitionByEvent---1-000.log",
-      "digest": "c7859f9f1471498dd262eb6f4313f14ffc89201f221103d7f3d6d0399481ce66",
+      "digest": "512c3c91ea942c319d4647379deb03fa2d0d8f72f036421292b666fd193b0e28",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -164,11 +164,11 @@
       "generated": 26121,
       "distinct": 8590,
       "depth": 19,
-      "seconds": 0.947,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe---2-110-1797506139477491000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe---2-110.cfg OperatorEventFailure",
+      "seconds": 0.971,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe---2-110-1797521872042023000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe---2-110.cfg OperatorEventFailure",
       "config": "2d75dd92b82578e207ea368842dcc44814421daae5c17f740eb9f1afee49e2a5",
       "output": "stock/reports/ORIGINAL-Safe---2-110.log",
-      "digest": "c629112616589abd0ba7ed215ff38a1e73ef20d5d34eb318e5cdf241871ffda7",
+      "digest": "4d8a714a3c5171e573bf4099501ea69526cc6bceefe1a57845af93d8e9dbedcd",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -190,11 +190,11 @@
       "generated": 2781,
       "distinct": 1106,
       "depth": 16,
-      "seconds": 0.991,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Progress---1-110-1797506140425046000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Progress---1-110.cfg OperatorEventFailure",
+      "seconds": 0.947,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Progress---1-110-1797521873013742000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Progress---1-110.cfg OperatorEventFailure",
       "config": "fe394457ddca838b8a744d30d64bba4d21d5d3d14956de9d8a51e039afed98bd",
       "output": "stock/reports/ORIGINAL-Progress---1-110.log",
-      "digest": "703287a428bfb52ff9364d269abee9b953a2d07acec61e59f1606552cf97e0c4",
+      "digest": "fb7df75b209a48da99faf819a444d635fd68f2a24e3f20f904548fe2b3699d8c",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -216,11 +216,11 @@
       "generated": 301,
       "distinct": 146,
       "depth": 14,
-      "seconds": 0.739,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe---1-001-1797506141416687000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe---1-001.cfg OperatorEventFailure",
+      "seconds": 0.693,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe---1-001-1797521873961416000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe---1-001.cfg OperatorEventFailure",
       "config": "900bf977ba418836122b6c81bb3eb813604d8b0f124e967dbb70e895c6a0850b",
       "output": "stock/reports/ORIGINAL-Safe---1-001.log",
-      "digest": "af4e609a34f086669f5de7c9cc5711b5c539a2a6a61721ef6a7faca4a2643273",
+      "digest": "ddcdefedcddc90d43871e4035104b402d44e6fb283c2f1ab990e89df8af766f9",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -242,11 +242,11 @@
       "generated": 320,
       "distinct": 167,
       "depth": 14,
-      "seconds": 0.715,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Cause---1-000-1797506142156768000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Cause---1-000.cfg OperatorEventFailure",
+      "seconds": 0.718,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Cause---1-000-1797521874655365000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Cause---1-000.cfg OperatorEventFailure",
       "config": "820527e298b6c65a73b5ce60f6209cc45aebe74e9e53a3a37e8a5d2cd769fac1",
       "output": "stock/reports/SUPPRESS_FAILED-Cause---1-000.log",
-      "digest": "de9cd9aa20185111c968f77d69bb66603488079eeeb3b235a7abf0045a0e4c08",
+      "digest": "45c3beab34efd516c690eef6fc5d2479a9d9aaabab29bf164fa5d94946f9cae1",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -268,11 +268,11 @@
       "generated": 320,
       "distinct": 167,
       "depth": 14,
-      "seconds": 0.703,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Safe---1-000-1797506142872021000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Safe---1-000.cfg OperatorEventFailure",
+      "seconds": 0.709,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Safe---1-000-1797521875374160000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Safe---1-000.cfg OperatorEventFailure",
       "config": "c1eb4fa55551588258c260c8edb8305e19733c22f3a747d9113201cc9886852f",
       "output": "stock/reports/SUPPRESS_FAILED-Safe---1-000.log",
-      "digest": "e6d7fa44a9cef14083d6a934c81ac98119e3179a8abf8f6332e07212253ecafe",
+      "digest": "e7523460eb59522fe7ea040e94627d8b40fe7e77ee026d246f7be1f0a53005af",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -294,11 +294,11 @@
       "generated": 320,
       "distinct": 167,
       "depth": 14,
-      "seconds": 0.76,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Publishes---1-000-1797506143575766000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Publishes---1-000.cfg OperatorEventFailure",
+      "seconds": 0.715,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Publishes---1-000-1797521876083810000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Publishes---1-000.cfg OperatorEventFailure",
       "config": "2050389a94dd25e2da21a4732a57ff0905411ceeded42e7a9043da4c6cef13ce",
       "output": "stock/reports/SUPPRESS_FAILED-Publishes---1-000.log",
-      "digest": "51a44bdbc61c6a31783c8aca873a6e3a1f337a69d68ae525d7b4990e720ab99f",
+      "digest": "8df524af1446be2d5ec16c1473e15334e7f2013b7cb9a76b7841d855d72960e9",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -320,11 +320,11 @@
       "generated": 320,
       "distinct": 167,
       "depth": 14,
-      "seconds": 0.755,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Recognition---1-000-1797506144336938000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Recognition---1-000.cfg OperatorEventFailure",
+      "seconds": 0.728,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Recognition---1-000-1797521876800051000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Recognition---1-000.cfg OperatorEventFailure",
       "config": "130930a6e8997e7a57e2b15ea657024836bf6f370c3dd24e66bb45d98efa89f5",
       "output": "stock/reports/SUPPRESS_FAILED-Recognition---1-000.log",
-      "digest": "aa0297ebf32bfd2cefab39cbadc1f268eea787b28e3c1d950aea38287d88b701",
+      "digest": "e7546f5c426bd8f204b536f74242974b8be6d50e610b938fe98e0f4fd25bedc9",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -346,11 +346,11 @@
       "generated": 320,
       "distinct": 167,
       "depth": 14,
-      "seconds": 0.749,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-RecognitionByEvent---1-000-1797506145094262000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-RecognitionByEvent---1-000.cfg OperatorEventFailure",
+      "seconds": 0.733,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-RecognitionByEvent---1-000-1797521877528985000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-RecognitionByEvent---1-000.cfg OperatorEventFailure",
       "config": "0952a5b73118560c23b8ad5cd54cbb1d745753b08defc173d01acb8ce0864f3c",
       "output": "stock/reports/SUPPRESS_FAILED-RecognitionByEvent---1-000.log",
-      "digest": "2d41cd4684c4ab3d4951676ecb64b493030119a0bb3c65efe36e462445bec78a",
+      "digest": "248b53967498fffd530d5eeed4421ebffd135b0095a08c64256bbb27f537f492",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -372,11 +372,11 @@
       "generated": 25427,
       "distinct": 8040,
       "depth": 19,
-      "seconds": 0.953,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Safe---2-110-1797506145844235000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Safe---2-110.cfg OperatorEventFailure",
+      "seconds": 0.947,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Safe---2-110-1797521878262786000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Safe---2-110.cfg OperatorEventFailure",
       "config": "1dc60894ce706298907c74a3e5a984d50c1ed2a8b4289ab3c084b9306c7535be",
       "output": "stock/reports/SUPPRESS_FAILED-Safe---2-110.log",
-      "digest": "1a6c07fb70f2435bd1ac0abdeed0b48b6d6d07ab35ae227a7fc931f059d8ac13",
+      "digest": "5d6d2d1dc10ec78f1f89ad4853e3d2cf748e17d3f69953f708dc2bbb5b0005d9",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -398,11 +398,11 @@
       "generated": 2691,
       "distinct": 1052,
       "depth": 16,
-      "seconds": 0.967,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Progress---1-110-1797506146798118000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Progress---1-110.cfg OperatorEventFailure",
+      "seconds": 1.008,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Progress---1-110-1797521879235179000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Progress---1-110.cfg OperatorEventFailure",
       "config": "462f79bcfd51db7fdd324f1bfb9bc6b9606d2384dc30046c3eb9e29b27bdf0c4",
       "output": "stock/reports/SUPPRESS_FAILED-Progress---1-110.log",
-      "digest": "3a74505f3b589b80483ef282feb92cedd5c5fdee11f281d001024f90ab03ca61",
+      "digest": "e04342b3f7b9f346546136d6b02a08613b6e7d263e023324bb4bdf2ad2653d94",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -424,11 +424,11 @@
       "generated": 301,
       "distinct": 146,
       "depth": 14,
-      "seconds": 0.734,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Safe---1-001-1797506147766065000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Safe---1-001.cfg OperatorEventFailure",
+      "seconds": 0.702,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Safe---1-001-1797521880244335000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Safe---1-001.cfg OperatorEventFailure",
       "config": "be9c619a3bf1d831ad98dac7ac30dd949ca4d2bc755fd361d5b0531aa7df3803",
       "output": "stock/reports/SUPPRESS_FAILED-Safe---1-001.log",
-      "digest": "4af5f5f5d515df9537f804f0dffdf6b053c3b1951f5a86980580986ecc6cebef",
+      "digest": "fad624a4879065c54fd7ebc5d08396abd7a880667a20c6c1bce737308b43e8ae",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -450,11 +450,11 @@
       "generated": 27,
       "distinct": 20,
       "depth": 5,
-      "seconds": 0.905,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Cause---1-000-1797506148500588000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Cause---1-000.cfg OperatorEventFailure",
+      "seconds": 0.678,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Cause---1-000-1797521880946676000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Cause---1-000.cfg OperatorEventFailure",
       "config": "974802067bc78da7d0d5ce750ff9953b792f3f9519b7d91bc25c979b78079ef3",
       "output": "stock/reports/PROPAGATE_CAUSE-Cause---1-000.log",
-      "digest": "f426bc488e72c8a4032febc2e2709cf7e0fb43eab9c7f0bdfd14e6e57b00ad48",
+      "digest": "d47c073e29d0647501a303e0d916eeae4bf2f793f35f55b1d08a035371375694",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -476,11 +476,11 @@
       "generated": 336,
       "distinct": 188,
       "depth": 14,
-      "seconds": 0.741,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Safe---1-000-1797506149406918000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Safe---1-000.cfg OperatorEventFailure",
+      "seconds": 0.707,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Safe---1-000-1797521881626453000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Safe---1-000.cfg OperatorEventFailure",
       "config": "18d07a3e002d2786cef79ba22c0f75de271c256b67214a9ab9bba47261caea83",
       "output": "stock/reports/PROPAGATE_CAUSE-Safe---1-000.log",
-      "digest": "d4857f4101883b1d6ef0b98bfc7c98321a31c4d8f11e2de74e191e70460b32a2",
+      "digest": "b55dbccdcb35f1ae33d3c210e9187275dfbe9b940f2a6405340f38dbcf4ecdf9",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -502,11 +502,11 @@
       "generated": 336,
       "distinct": 188,
       "depth": 14,
-      "seconds": 0.795,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Publishes---1-000-1797506150149333000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Publishes---1-000.cfg OperatorEventFailure",
+      "seconds": 0.742,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Publishes---1-000-1797521882334168000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Publishes---1-000.cfg OperatorEventFailure",
       "config": "3847c7128279dccaa4d2f3cdfb8eae293a8a119f3f144c2eace7a1c90e34504d",
       "output": "stock/reports/PROPAGATE_CAUSE-Publishes---1-000.log",
-      "digest": "20763f017af859e100f5e69165d2c7ac15325cd3c4c099de97de7b24ced20dcc",
+      "digest": "63ca82ca109c56a12eafe3ceb32630975495044783640be573034884076870c1",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -528,11 +528,11 @@
       "generated": 336,
       "distinct": 188,
       "depth": 14,
-      "seconds": 0.777,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Recognition---1-000-1797506150945336000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Recognition---1-000.cfg OperatorEventFailure",
+      "seconds": 0.763,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Recognition---1-000-1797521883077292000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Recognition---1-000.cfg OperatorEventFailure",
       "config": "afb520787af772ec7b2cd1173b6e8a3f0ce2a90ee65b7c75a36ccda86be3b972",
       "output": "stock/reports/PROPAGATE_CAUSE-Recognition---1-000.log",
-      "digest": "75b08094125aeecb34fda505ac5454b642db2adf50ede99b0d7aea59d604b0bf",
+      "digest": "64e0f28e887e25801c634501d2fe50808e7ae80e88abe8a5522955f46f02e8c8",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -554,11 +554,11 @@
       "generated": 336,
       "distinct": 188,
       "depth": 14,
-      "seconds": 0.763,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-RecognitionByEvent---1-000-1797506151722987000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-RecognitionByEvent---1-000.cfg OperatorEventFailure",
+      "seconds": 0.741,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-RecognitionByEvent---1-000-1797521883841032000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-RecognitionByEvent---1-000.cfg OperatorEventFailure",
       "config": "aa2046181ff5f0267377de1edec25175eedd29951a485e2805ed400558c5fb57",
       "output": "stock/reports/PROPAGATE_CAUSE-RecognitionByEvent---1-000.log",
-      "digest": "2e71cb03be7aadaf51474567503a8afb5eede79dfb873927395d019f4638aa7b",
+      "digest": "1a8dd528a65614b915aebdaa8403458804b17940eff7d15021b88c85788a9a3f",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -580,11 +580,11 @@
       "generated": 28469,
       "distinct": 9586,
       "depth": 19,
-      "seconds": 0.981,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Safe---2-110-1797506152486365000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Safe---2-110.cfg OperatorEventFailure",
+      "seconds": 1.373,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Safe---2-110-1797521884582914000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Safe---2-110.cfg OperatorEventFailure",
       "config": "0c9d87968590d748840a1d0a085f8f9b5f61ae8608f6d5dcefda0ac092d0b8e9",
       "output": "stock/reports/PROPAGATE_CAUSE-Safe---2-110.log",
-      "digest": "cd72d4d10ef330680b9dbaf86aa3a37071e5f4ddf33ea9286437a8e479e0bffe",
+      "digest": "060cb59d7ecba3a9eedb3346eedd8ee837b4e5d0a8d50517020f7ecb1e03f9e2",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -606,11 +606,11 @@
       "generated": 2953,
       "distinct": 1190,
       "depth": 16,
-      "seconds": 0.999,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Progress---1-110-1797506153468302000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Progress---1-110.cfg OperatorEventFailure",
+      "seconds": 1.74,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Progress---1-110-1797521885958932000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Progress---1-110.cfg OperatorEventFailure",
       "config": "ab5c3bdabd4c3c49fd66dbbbc6c4282ce8dfbcb7e1f6b5a5899fbf1d5adc7434",
       "output": "stock/reports/PROPAGATE_CAUSE-Progress---1-110.log",
-      "digest": "b597fab1ba1cbf22ebe642ba64c67c15ca22869102a7d23494cecde57123b8ce",
+      "digest": "b09360a25673a64ebb1f0fdcfb6f7cfb6d8fea31ea02b1226d6db5f7b44f8f86",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -632,11 +632,11 @@
       "generated": 301,
       "distinct": 146,
       "depth": 14,
-      "seconds": 0.826,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Safe---1-001-1797506154467924000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Safe---1-001.cfg OperatorEventFailure",
+      "seconds": 0.755,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Safe---1-001-1797521887701098000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Safe---1-001.cfg OperatorEventFailure",
       "config": "9f4d6e548b616667913e2cfa5aaa9c7551d085ab2c09c3a54230d74e92ef689b",
       "output": "stock/reports/PROPAGATE_CAUSE-Safe---1-001.log",
-      "digest": "4ca97a9222be6e8767f0d90e73000c11cb6bed8b7be8760c4f7569babb324935",
+      "digest": "220684cf738a80807f634817f0e3ef0f39c8768507f094f00a0cd150f45b2450",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -658,11 +658,11 @@
       "generated": 49,
       "distinct": 33,
       "depth": 6,
-      "seconds": 0.935,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Cause---1-000-1797506155294956000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Cause---1-000.cfg OperatorEventFailure",
+      "seconds": 0.799,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Cause---1-000-1797521888456428000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Cause---1-000.cfg OperatorEventFailure",
       "config": "674c70c889421ac78485772733ed665053ebf8b3510e09a4425e8f5c5cca203b",
       "output": "stock/reports/DEFERRED_FAILOVER-Cause---1-000.log",
-      "digest": "4b5a53499fe8f2f6970940fe6f18b3efaa20fedcd36572fe6d07c68a975e79d9",
+      "digest": "d13e89dca2ebf9972039cc5e9456dc8cff415b0cd541be083e7ff7c7bbb5c1a7",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -684,11 +684,11 @@
       "generated": 373,
       "distinct": 200,
       "depth": 14,
-      "seconds": 0.917,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Safe---1-000-1797506156230182000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Safe---1-000.cfg OperatorEventFailure",
+      "seconds": 0.765,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Safe---1-000-1797521889256856000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Safe---1-000.cfg OperatorEventFailure",
       "config": "d9a4e35ca419f856f15faa75b5da23f4dcbff92af01c364bc0c177636abd36ea",
       "output": "stock/reports/DEFERRED_FAILOVER-Safe---1-000.log",
-      "digest": "d57b34777e9cc47859dad07dd81f18c6b8ecaa5584d6051eb3f83176e7129613",
+      "digest": "0b1c3a4d982221b48eda5f288f7f3863378140b8e0b4a05fb552bf01e459859e",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -710,11 +710,11 @@
       "generated": 373,
       "distinct": 200,
       "depth": 14,
-      "seconds": 1.024,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Publishes---1-000-1797506157148385000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Publishes---1-000.cfg OperatorEventFailure",
+      "seconds": 0.894,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Publishes---1-000-1797521890022326000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Publishes---1-000.cfg OperatorEventFailure",
       "config": "deb624fac42150ebff627f8a1069149044975ec4f1d445ea683c26d8fcc7d3f7",
       "output": "stock/reports/DEFERRED_FAILOVER-Publishes---1-000.log",
-      "digest": "77be9c1c5c40fd426d5b90d5906639bebf9e8a637b30a049d046b5f815be57eb",
+      "digest": "1f21e3f8c3da40d8cfe3033088129762914868f2081215f2610c37662c6b14e2",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -736,11 +736,11 @@
       "generated": 373,
       "distinct": 200,
       "depth": 14,
-      "seconds": 1.017,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Recognition---1-000-1797506158172660000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Recognition---1-000.cfg OperatorEventFailure",
+      "seconds": 0.728,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Recognition---1-000-1797521890916604000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Recognition---1-000.cfg OperatorEventFailure",
       "config": "476ac704c6c99f0e7ac5ec9ed42e3d2a429a6364534c069d76482185c6e40008",
       "output": "stock/reports/DEFERRED_FAILOVER-Recognition---1-000.log",
-      "digest": "684ad0b07124b5224b47eb37717c7ead50a581359ca9cbd6a1f782b73a244b19",
+      "digest": "1030958a8f6d08a1f247fb7d87d196264844454ad2831448558b4192982a42ba",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -762,11 +762,11 @@
       "generated": 373,
       "distinct": 200,
       "depth": 14,
-      "seconds": 1.131,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-RecognitionByEvent---1-000-1797506159190546000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-RecognitionByEvent---1-000.cfg OperatorEventFailure",
+      "seconds": 0.76,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-RecognitionByEvent---1-000-1797521891645609000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-RecognitionByEvent---1-000.cfg OperatorEventFailure",
       "config": "5184375a1ddcd1c69fe0e71666751a7c99470dab75d2482293ec3df8bd069931",
       "output": "stock/reports/DEFERRED_FAILOVER-RecognitionByEvent---1-000.log",
-      "digest": "764384dccc34a836a1bc1d98f7e1100c4288deddec971ab91bcac1845f7cd2a5",
+      "digest": "8a2056385fe3b468a1f5739b8f2a821a26eee64eb905f2ab837734ad702cce68",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -788,11 +788,11 @@
       "generated": 30650,
       "distinct": 9938,
       "depth": 19,
-      "seconds": 1.566,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Safe---2-110-1797506160322206000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Safe---2-110.cfg OperatorEventFailure",
+      "seconds": 1.048,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Safe---2-110-1797521892407341000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Safe---2-110.cfg OperatorEventFailure",
       "config": "6f66f571c5a0822d164537b764b7f5bcf130c7917025cd31dd7ece8153163bfa",
       "output": "stock/reports/DEFERRED_FAILOVER-Safe---2-110.log",
-      "digest": "c1096542b33b0403bf3720dad62c3e779b0fd0910c3870ba800fc6c1f564dbd9",
+      "digest": "70012fda7a8b841b2b88d1f8c67e89ea4d4e4bf9f97e303b4c9abbd99c6cfea9",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -814,11 +814,11 @@
       "generated": 3028,
       "distinct": 1190,
       "depth": 16,
-      "seconds": 2.074,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Progress---1-110-1797506161888601000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Progress---1-110.cfg OperatorEventFailure",
+      "seconds": 0.996,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Progress---1-110-1797521893456241000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Progress---1-110.cfg OperatorEventFailure",
       "config": "4c1718832264950d91247c098801a4292c97301ab17b6610d3afc18b2f86a4ea",
       "output": "stock/reports/DEFERRED_FAILOVER-Progress---1-110.log",
-      "digest": "efd13e9122e964fd9d2cf90de78c88571893223a5e9c0b555b80c9f128a7496c",
+      "digest": "9ca1403233e51b293844c2e5410b2072170a58f911e81307ace8cf93f4386e37",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -840,11 +840,11 @@
       "generated": 301,
       "distinct": 146,
       "depth": 14,
-      "seconds": 0.877,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Safe---1-001-1797506163962912000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Safe---1-001.cfg OperatorEventFailure",
+      "seconds": 0.767,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Safe---1-001-1797521894453235000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Safe---1-001.cfg OperatorEventFailure",
       "config": "3cdb73a955427d98a0623868a5d284b5537637117d6e65c94b170d2fa5ac4d99",
       "output": "stock/reports/DEFERRED_FAILOVER-Safe---1-001.log",
-      "digest": "dfe1fa3b44cb53b34377f4ee60360cb50936d062966fb0ebdec213dac2d3e18a",
+      "digest": "41b8c312036f6c5d9b9a7bcec7513c4852dedeec47c80e77c755bf2c21582b95",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -866,11 +866,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.831,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Cause---1-000-1797506164841653000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Cause---1-000.cfg OperatorEventFailure",
+      "seconds": 0.721,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Cause---1-000-1797521895221662000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Cause---1-000.cfg OperatorEventFailure",
       "config": "5106dc9743e8e616c66048a284ff929bd5c7310e9a48542e0f476e45c2583058",
       "output": "stock/reports/ORDERED-Cause---1-000.log",
-      "digest": "fc6eeb9bc6599797f3d33bc76e2ac1886d7bd3aa3f439fbad4acb31fb2c6f13b",
+      "digest": "2efd0cda07997a161f3595bd6dc1c1963eaada495febe766022c5b22e98683fd",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -892,11 +892,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.845,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Safe---1-000-1797506165673423000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Safe---1-000.cfg OperatorEventFailure",
+      "seconds": 0.748,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Safe---1-000-1797521895943478000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Safe---1-000.cfg OperatorEventFailure",
       "config": "b1024d2529da68d308d917795373e9dcc7487c07d236ca61fce70fbc0daa4200",
       "output": "stock/reports/ORDERED-Safe---1-000.log",
-      "digest": "7c65566f6d5dac82eb56199fd8e5c2a140f21005d6780cc4f5c1f705085174ee",
+      "digest": "2f703b6176e295a7374c602a2e888b0a6bf42868d209f708fbf70b8c6d802770",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -918,11 +918,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.93,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Publishes---1-000-1797506166519279000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Publishes---1-000.cfg OperatorEventFailure",
+      "seconds": 0.781,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Publishes---1-000-1797521896692772000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Publishes---1-000.cfg OperatorEventFailure",
       "config": "d79af848df81faf4365a3c7d067ae0e7a31bd7209e2851da35f1a07e4c742cc8",
       "output": "stock/reports/ORDERED-Publishes---1-000.log",
-      "digest": "7900ee30b4dfbadae6cdac8c613da3f9372d84152bbb7387f0d0af91aed2ad82",
+      "digest": "fc79e6645227f545edf6302a559bcc7eca110f507f32b24c90406c72ef7300b1",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -944,11 +944,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.892,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Recognition---1-000-1797506167449888000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Recognition---1-000.cfg OperatorEventFailure",
+      "seconds": 0.781,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Recognition---1-000-1797521897479080000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Recognition---1-000.cfg OperatorEventFailure",
       "config": "e8d0c473c6a32a95a3885d3f203e6045a6728290ebd4e7d097049be28ad0e566",
       "output": "stock/reports/ORDERED-Recognition---1-000.log",
-      "digest": "6d0748de9b50d7bca4cc39768c130ebea27909ef90c61028fb4a4e457670cd8e",
+      "digest": "db339588250376b3015c490c8dd98619053c63f256fced965377eae13646d20b",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -970,11 +970,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 1.04,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-RecognitionByEvent---1-000-1797506168342387000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-RecognitionByEvent---1-000.cfg OperatorEventFailure",
+      "seconds": 0.787,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-RecognitionByEvent---1-000-1797521898260696000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-RecognitionByEvent---1-000.cfg OperatorEventFailure",
       "config": "98e6e003f7cdc128ad2af634def877357385d451a0ba8d2153efb2f1afb114e0",
       "output": "stock/reports/ORDERED-RecognitionByEvent---1-000.log",
-      "digest": "4799f77dd162a67d29c55dc87e7f0db15f1bbf8cc99223d591f546ed2c5fc40f",
+      "digest": "7d8eb17bd1a951fcd05dc60fe0cadb5c005c98c2318fbeb8363136167c3a180c",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -996,11 +996,11 @@
       "generated": 26121,
       "distinct": 8590,
       "depth": 19,
-      "seconds": 0.964,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Safe---2-110-1797506169382540000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Safe---2-110.cfg OperatorEventFailure",
+      "seconds": 0.966,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Safe---2-110-1797521899048771000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Safe---2-110.cfg OperatorEventFailure",
       "config": "ca34d70299a28e6a92bf6b685796de0c0cae09e53f9afbfa391937b7388b327a",
       "output": "stock/reports/ORDERED-Safe---2-110.log",
-      "digest": "22acaa98baf8fb708f592f5b2d38b6dfa68b271a49dea66327c03cef4cce12d0",
+      "digest": "8e50dab336ce9df66129e2fbb1eb2df8def70e4e2eb8ce1a794972e174ac094a",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1022,11 +1022,11 @@
       "generated": 2781,
       "distinct": 1106,
       "depth": 16,
-      "seconds": 1.142,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Progress---1-110-1797506170347149000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Progress---1-110.cfg OperatorEventFailure",
+      "seconds": 1.376,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Progress---1-110-1797521900015220000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Progress---1-110.cfg OperatorEventFailure",
       "config": "ca1cf29a10f4410b36ac7f1175bb460b78fa1859898fdfe69143943da92a1726",
       "output": "stock/reports/ORDERED-Progress---1-110.log",
-      "digest": "64475346f0bba5be73d79898cd9061fb87912edda0de37f4f562b624bf8e01ab",
+      "digest": "47f26c09def61acd21dc6f1d4982876fcdc91fa12d57853cfba80a3e6a35c5a5",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1048,11 +1048,11 @@
       "generated": 301,
       "distinct": 146,
       "depth": 14,
-      "seconds": 0.74,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Safe---1-001-1797506171489578000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Safe---1-001.cfg OperatorEventFailure",
+      "seconds": 0.772,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Safe---1-001-1797521901392540000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Safe---1-001.cfg OperatorEventFailure",
       "config": "ad5d8a1b73bc9ad43bda3ef55dc19e708b28b09171eeb9df09b1c4aadc73cef0",
       "output": "stock/reports/ORDERED-Safe---1-001.log",
-      "digest": "8ec79a6ac83ff06c069779bd555898887117c6d44488a9e4210047c6d4526407",
+      "digest": "19a92cf041418a23ddc25cce5b12be34269331a6f490ccdda371647e2263eeec",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1074,11 +1074,11 @@
       "generated": 336,
       "distinct": 188,
       "depth": 14,
-      "seconds": 0.744,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-PublishedCause---1-000-1797506172230388000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-PublishedCause---1-000.cfg OperatorEventFailure",
+      "seconds": 0.743,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-PublishedCause---1-000-1797521902165452000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-PublishedCause---1-000.cfg OperatorEventFailure",
       "config": "0d5450bc70fc3495df20b2ffa9f1880e47483183bd323170b4f12d4f9035685a",
       "output": "stock/reports/PROPAGATE_CAUSE-PublishedCause---1-000.log",
-      "digest": "9f07ec55fd51f5d3bbcf57aba70a54466c4292e6eb5bf63c5f8c89ecd21ca788",
+      "digest": "3d8a2b0b319e2b7b6aa30a607a08b4573bb4ee99546c2ab4c8c1ea319dd28970",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1100,11 +1100,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.777,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-PublishedCauseBare---1-000-1797506172974517000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-PublishedCauseBare---1-000.cfg OperatorEventFailure",
+      "seconds": 0.776,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-PublishedCauseBare---1-000-1797521902909780000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-PublishedCauseBare---1-000.cfg OperatorEventFailure",
       "config": "60b637a39ec813339029df4d2eef39766a8955786e9f892177bbec204bb00c41",
       "output": "stock/reports/ORDERED-PublishedCauseBare---1-000.log",
-      "digest": "be0dae84537320f78218d5bb4984d1e5da41f97cbc1e8d981b375ac282981b54",
+      "digest": "521244226fa15456542b6458697665f7873fcf3813ae61f3c81bb2fdf6f3d375",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1126,11 +1126,11 @@
       "generated": 27,
       "distinct": 20,
       "depth": 5,
-      "seconds": 0.764,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-PublishedCauseBare---1-000-1797506173752317000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-PublishedCauseBare---1-000.cfg OperatorEventFailure",
+      "seconds": 1.324,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-PublishedCauseBare---1-000-1797521903685927000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-PublishedCauseBare---1-000.cfg OperatorEventFailure",
       "config": "f62bd0b907c626f8348441dea4408d96933e68b175a4397a2611c9ba26322431",
       "output": "stock/reports/PROPAGATE_CAUSE-PublishedCauseBare---1-000.log",
-      "digest": "3e423ee78c9682648bf6d715babdeb44905d6dd903a6b04393aabbe15eaee7ff",
+      "digest": "9aa9c25b8fb99eac1c595a7638b39ab083ac666539ff71fb2bd59baa8a9e09fb",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1152,11 +1152,11 @@
       "generated": 2691,
       "distinct": 1052,
       "depth": 16,
-      "seconds": 0.736,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-OldEventFenced---1-110-1797506174516949000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-OldEventFenced---1-110.cfg OperatorEventFailure",
+      "seconds": 0.771,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-OldEventFenced---1-110-1797521905010287000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-OldEventFenced---1-110.cfg OperatorEventFailure",
       "config": "eceed21dd29cc1e42bb37e1e0430bff32dfe5ac8335959c1cf9ebfb405e5f767",
       "output": "stock/reports/SUPPRESS_FAILED-OldEventFenced---1-110.log",
-      "digest": "76f3f5ee8df290aab405e26bdb1b3e16b5c9061aca3f6f3ee5a2b43cd16aed04",
+      "digest": "927f087251013184d8d31e9c4ff0c3b3f7be4b4301e1e4bc390e913ba4fe4a9d",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1178,11 +1178,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.801,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-General---1-000-1797506175254077000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-General---1-000.cfg OperatorEventFailure",
+      "seconds": 0.797,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-General---1-000-1797521905782514000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-General---1-000.cfg OperatorEventFailure",
       "config": "a20f01a4bfd73c3870af8e43f0ac0dbb6a5874c3f45d4adeeaf833691be13c02",
       "output": "stock/reports/ORIGINAL-General---1-000.log",
-      "digest": "7b004d732cff2d9cf3a73d60933cdf83e46f35855c1db1bbaaeec6f6d3a4d2bd",
+      "digest": "12cbc84091b17e8e5906487418c1b913ab50d31c4855e1f39a5b9737d98497bc",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1204,11 +1204,11 @@
       "generated": 27,
       "distinct": 21,
       "depth": 4,
-      "seconds": 0.709,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoGap---1-110-1797506176055420000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoGap---1-110.cfg OperatorEventFailure",
+      "seconds": 0.692,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoGap---1-110-1797521906580195000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoGap---1-110.cfg OperatorEventFailure",
       "config": "2332e1ae4ba83aac674fb1440c5002450096f57f42a5ba9388ee084dd03df493",
       "output": "stock/reports/SUPPRESS_FAILED-NoGap---1-110.log",
-      "digest": "5da1be78a8c22ae61aabc4984e9b3f8aaa4aa35e6b954cb6a6bdb613cd2ba7d5",
+      "digest": "7280d4e84d229658cc872678884275773ccaecc22cb84801380785878f29f1ad",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1230,11 +1230,11 @@
       "generated": 264,
       "distinct": 147,
       "depth": 7,
-      "seconds": 0.821,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoBlock---1-110-1797506176765572000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoBlock---1-110.cfg OperatorEventFailure",
+      "seconds": 0.722,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoBlock---1-110-1797521907272868000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoBlock---1-110.cfg OperatorEventFailure",
       "config": "8c54b0eba8b9371fe5391383e587d1c598c881a495db0a5c4e788ab5004a3d7d",
       "output": "stock/reports/SUPPRESS_FAILED-NoBlock---1-110.log",
-      "digest": "0b903b0f8828a061ddb4d56cccf857f331503accc852f8119450e652d0503ec6",
+      "digest": "0748b5ee0dffbb94f1fc01e01aa5a081b760459bff87e01ec616f44164efb4bd",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1256,11 +1256,11 @@
       "generated": 398,
       "distinct": 201,
       "depth": 8,
-      "seconds": 0.789,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoDrop---1-110-1797506177586900000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoDrop---1-110.cfg OperatorEventFailure",
+      "seconds": 0.775,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoDrop---1-110-1797521907995783000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoDrop---1-110.cfg OperatorEventFailure",
       "config": "452c313bb9d247c92c4ceeb8bf77d8413f98891fa401edcb63e01fbd54898ec2",
       "output": "stock/reports/SUPPRESS_FAILED-NoDrop---1-110.log",
-      "digest": "5c1743ee863ccbf5c0cfdbeb2c017d7ed5be1243b17cdf0e9af813101a68ec8f",
+      "digest": "31a62b88d0c915e134692c95622a726face8a61934ae4a3d01237f6da5669022",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1282,11 +1282,11 @@
       "generated": 29,
       "distinct": 23,
       "depth": 4,
-      "seconds": 0.719,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoRecovery---1-110-1797506178376291000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoRecovery---1-110.cfg OperatorEventFailure",
+      "seconds": 0.764,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoRecovery---1-110-1797521908771235000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoRecovery---1-110.cfg OperatorEventFailure",
       "config": "b6fea8843a9ef2654c0651630ebb38428559e870ab41914713388bdcb1ad1f8e",
       "output": "stock/reports/SUPPRESS_FAILED-NoRecovery---1-110.log",
-      "digest": "dd305b5faa987f8d9061e45da91fc3d05040ff3a991f2225d6c5c56cc3845886",
+      "digest": "b8dbec08881821ef921011b0bd19e0868993f4816d12bf6bcf0a4538b553f476",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1308,11 +1308,11 @@
       "generated": 231,
       "distinct": 127,
       "depth": 7,
-      "seconds": 0.751,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoPending---1-110-1797506179095489000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoPending---1-110.cfg OperatorEventFailure",
+      "seconds": 0.789,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoPending---1-110-1797521909535781000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoPending---1-110.cfg OperatorEventFailure",
       "config": "2530c5cfaa6a3f3a2aa6d25e1775fc0d42c2055689c4e84f1914168b63b19df8",
       "output": "stock/reports/SUPPRESS_FAILED-NoPending---1-110.log",
-      "digest": "171f8755fe81fd83e17f0478e9d67b25819b24c627fc7c2f742eaf9705d54f82",
+      "digest": "05628125cd6c3455b6d574174b7bbc7cee62b7e5e49f1843b0042eaae59bddd8",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1334,11 +1334,11 @@
       "generated": 14,
       "distinct": 11,
       "depth": 3,
-      "seconds": 0.772,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoWaiting---1-110-1797506179847938000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoWaiting---1-110.cfg OperatorEventFailure",
+      "seconds": 0.932,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoWaiting---1-110-1797521910325581000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoWaiting---1-110.cfg OperatorEventFailure",
       "config": "b5a160fb68f5c9f08b0d7940d1a00da1e30d9fe2c3d4dbff793ae74308b8c308",
       "output": "stock/reports/SUPPRESS_FAILED-NoWaiting---1-110.log",
-      "digest": "391c99bdc211be41702e2cc3385903fd47e0d3502b3566afe6579b4ed3e2e151",
+      "digest": "76c1f047a020cb314432899b26034d666791cba242ed2aec46dcc526905236b0",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1360,11 +1360,11 @@
       "generated": 15,
       "distinct": 12,
       "depth": 3,
-      "seconds": 0.717,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoAck---1-110-1797506180621001000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoAck---1-110.cfg OperatorEventFailure",
+      "seconds": 0.914,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoAck---1-110-1797521911258270000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoAck---1-110.cfg OperatorEventFailure",
       "config": "bcbdb413db401ee7a1d7c54487ad691d7d61a19374b9dec7bd18cabce5d3d415",
       "output": "stock/reports/SUPPRESS_FAILED-NoAck---1-110.log",
-      "digest": "3afacf77027f4247a691943a95b9881f05aa5fc007f42e56553b615305a53e24",
+      "digest": "61adfe5e7a95f3fa663bab0167b5e3b1e7c0749d5af6fd80afde607361b8c1ca",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1386,11 +1386,11 @@
       "generated": 102,
       "distinct": 62,
       "depth": 5,
-      "seconds": 0.727,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoAbort---1-110-1797506181339063000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoAbort---1-110.cfg OperatorEventFailure",
+      "seconds": 0.876,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoAbort---1-110-1797521912173035000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoAbort---1-110.cfg OperatorEventFailure",
       "config": "c9c1d3365e8ef6cac31558f3dfd74451c8f9d089e6e9803aeb7938e3339cbe89",
       "output": "stock/reports/SUPPRESS_FAILED-NoAbort---1-110.log",
-      "digest": "8a31bf7bd76f577636c7cc4dd239c6a42a95dc313118e30d33cb437f3107d518",
+      "digest": "51284bcb1b9c47909770485dab79c8debb4caa28d9403315943477b250854412",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1412,11 +1412,11 @@
       "generated": 105,
       "distinct": 65,
       "depth": 5,
-      "seconds": 0.756,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoComplete---1-110-1797506182067328000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoComplete---1-110.cfg OperatorEventFailure",
+      "seconds": 0.822,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoComplete---1-110-1797521913051546000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoComplete---1-110.cfg OperatorEventFailure",
       "config": "1f688644a9f36e507b1b66f75a551e8a4d1c158620b181c17b90730377319b83",
       "output": "stock/reports/SUPPRESS_FAILED-NoComplete---1-110.log",
-      "digest": "515480bfdeba7e0b281654ec55122a6a5e5d2db0d003a1956cadff0bef939cd6",
+      "digest": "580d5bf0cae3e70252d9748ba5fdf4a70dbfce6d69a62f77b91e8023fbcf8d72",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1438,11 +1438,11 @@
       "generated": 2691,
       "distinct": 1052,
       "depth": 16,
-      "seconds": 0.773,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoLate---1-110-1797506182823832000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoLate---1-110.cfg OperatorEventFailure",
+      "seconds": 0.845,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoLate---1-110-1797521913874780000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoLate---1-110.cfg OperatorEventFailure",
       "config": "e60e7b3ff6ab59db35f0c2572e25f63af88a045a3656e291a959f6bd28097a85",
       "output": "stock/reports/SUPPRESS_FAILED-NoLate---1-110.log",
-      "digest": "241160c8e0b453da6c50b67963be9f9ffe918477021f23cba1bde7c76a792119",
+      "digest": "a7bffacaade89acc605d166c38d5faef2b3abc33518b3d4c150a45e5eee398b3",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1464,11 +1464,11 @@
       "generated": 429,
       "distinct": 218,
       "depth": 8,
-      "seconds": 0.776,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoLate-stale-1-110-1797506183597303000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoLate-stale-1-110.cfg OperatorEventFailure",
+      "seconds": 0.759,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-NoLate-stale-1-110-1797521914720524000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-NoLate-stale-1-110.cfg OperatorEventFailure",
       "config": "b6456f0d2b7a581fab0822ffd9ac7d1a9e7b250a954caf29f8de52e7b2b97692",
       "output": "stock/reports/SUPPRESS_FAILED-NoLate-stale-1-110.log",
-      "digest": "634552a2a68c8be5ab51577c6b77e6c904f5d2e4478e768cbdba3a5a374502b4",
+      "digest": "c6361c5a1587cdd33554b84854bc39f90e8c7a95a314ab8e8cdbc57794232ca9",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1490,11 +1490,11 @@
       "generated": 74,
       "distinct": 48,
       "depth": 5,
-      "seconds": 0.713,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-OldEventFenced-stale-1-110-1797506184374883000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-OldEventFenced-stale-1-110.cfg OperatorEventFailure",
+      "seconds": 0.784,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-OldEventFenced-stale-1-110-1797521915480209000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-OldEventFenced-stale-1-110.cfg OperatorEventFailure",
       "config": "12c981d9810f25261ac723f1a745354b09918e99fe027d5203b1e73e3f5857f3",
       "output": "stock/reports/SUPPRESS_FAILED-OldEventFenced-stale-1-110.log",
-      "digest": "91f69228dae0defe1d372f4402c05b00e0cefbfbbe76c44c1a828df537a8ec39",
+      "digest": "d4dc4c06fa7fa315eb278ad1cbbfcec98144f7371e238bb6e5fe30185d71f0f7",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1516,11 +1516,11 @@
       "generated": 325,
       "distinct": 164,
       "depth": 14,
-      "seconds": 0.769,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Recognition-ignore-1-000-1797506185088607000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Recognition-ignore-1-000.cfg OperatorEventFailure",
+      "seconds": 0.928,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Recognition-ignore-1-000-1797521916264927000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Recognition-ignore-1-000.cfg OperatorEventFailure",
       "config": "261eeb0c3219f048ff6a798ca28ec50761ae606d5f4f29ff52cb777c54a590ce",
       "output": "stock/reports/ORIGINAL-Recognition-ignore-1-000.log",
-      "digest": "c62a11282093d48cdfac7bfb4136f3f2666fd5eaafa06fa7ade6aa2e290ac9bc",
+      "digest": "e49765b751c16f85c1fa963fc11b74bd98f0f30c38a9127838fda1bb3a938e2d",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1542,11 +1542,11 @@
       "generated": 194,
       "distinct": 111,
       "depth": 9,
-      "seconds": 0.737,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-unknown-1-010-1797506185858499000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-unknown-1-010.cfg OperatorEventFailure",
+      "seconds": 0.784,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-unknown-1-010-1797521917193378000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-unknown-1-010.cfg OperatorEventFailure",
       "config": "eb2f3ce47a95bad0ed084d6b940fe882034bb904fed0d6dc2c437afb010303b0",
       "output": "stock/reports/ORIGINAL-Safe-unknown-1-010.log",
-      "digest": "5d8f8981a5281aa10aa9b792b0a0cfa4fb9584e7cac9c1b4985ac69677a133ed",
+      "digest": "24a767b2f602cc9ab213550b76bbeab6da9850aa79fd3554b70280289e9201cb",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1568,11 +1568,11 @@
       "generated": 35,
       "distinct": 26,
       "depth": 5,
-      "seconds": 0.715,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-ack-1-010-1797506186597040000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-ack-1-010.cfg OperatorEventFailure",
+      "seconds": 0.719,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-ack-1-010-1797521917978507000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-ack-1-010.cfg OperatorEventFailure",
       "config": "44f878887d4b9f1c3b380c675699ab605f88cd2a40c97162767badafe6281fc9",
       "output": "stock/reports/ORIGINAL-Safe-ack-1-010.log",
-      "digest": "1bb3b4d0aa977b8e11335f69059aa72ee5fba3a7b327d43c5020588562952be2",
+      "digest": "0c142949e5358ed42fc831c1a5d93cecb32c6985cc4b286b8f927fdc7c265b8d",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1594,11 +1594,11 @@
       "generated": 37,
       "distinct": 27,
       "depth": 5,
-      "seconds": 0.716,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-cp-1-010-1797506187313661000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-cp-1-010.cfg OperatorEventFailure",
+      "seconds": 0.745,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-cp-1-010-1797521918698654000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-cp-1-010.cfg OperatorEventFailure",
       "config": "d4202eb48d1f64c2a0f9a5270a81b0f5994ea8b059e8a874f9b93cfce68bdf33",
       "output": "stock/reports/ORIGINAL-Safe-cp-1-010.log",
-      "digest": "adf6a497e0c03ce645034b982492681d6ca8a39d494672df9077f044ca11320c",
+      "digest": "65aebae57d781eaef67804031ff43315406d0491d6bfa986419452b0d5983061",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1620,11 +1620,11 @@
       "generated": 22,
       "distinct": 18,
       "depth": 5,
-      "seconds": 0.689,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-early-1-010-1797506188029687000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-early-1-010.cfg OperatorEventFailure",
+      "seconds": 0.747,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-early-1-010-1797521919444359000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-early-1-010.cfg OperatorEventFailure",
       "config": "abc065285b4859a2eaf9a341bdc753aaf054aadcc523b3fac1cf302fc7916304",
       "output": "stock/reports/ORIGINAL-Safe-early-1-010.log",
-      "digest": "6e6a9a73b62e7dc501dc126ffd0f0ab92c17adc876278dcc16153e275a6ddbf7",
+      "digest": "8c3085d9ce736d685df13459c02969a347cdde0b0ba1c94f2b6d5328907cd1e2",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1646,11 +1646,11 @@
       "generated": 302,
       "distinct": 155,
       "depth": 11,
-      "seconds": 0.742,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-stale-1-010-1797506188719852000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-stale-1-010.cfg OperatorEventFailure",
+      "seconds": 0.769,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Safe-stale-1-010-1797521920192211000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Safe-stale-1-010.cfg OperatorEventFailure",
       "config": "f630ab95c632b355e40758f0ff01da42179d9a4e04a5d1d92a4e0618d9a1c9e9",
       "output": "stock/reports/ORIGINAL-Safe-stale-1-010.log",
-      "digest": "5eecdc9f13a06dce117f78d55aff4da5da1e28c3adff750934bfd2274064a256",
+      "digest": "25296e245821ff27790195da133f95338a9a83c535ece0da52681e62861aec81",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1672,11 +1672,11 @@
       "generated": 27,
       "distinct": 20,
       "depth": 5,
-      "seconds": 0.694,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Cause-strip-1-000-1797506189462595000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Cause-strip-1-000.cfg OperatorEventFailure",
+      "seconds": 0.731,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORDERED-Cause-strip-1-000-1797521920961574000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORDERED-Cause-strip-1-000.cfg OperatorEventFailure",
       "config": "84c57e97d80c0fabf5cb297b4e4144932c866b9918b74ebd99107d7ab05adb12",
       "output": "stock/reports/ORDERED-Cause-strip-1-000.log",
-      "digest": "d44a7dd3d9e76ec49fdbb24b473c6055f58a1898f95ee98386e57ef4f56eef55",
+      "digest": "93b1012c4bfc41bc97896187171ce2112dbaee449c93169eb3eefadb93d55dbb",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1698,11 +1698,11 @@
       "generated": 42,
       "distinct": 29,
       "depth": 6,
-      "seconds": 0.702,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-PublishedCause-strip-1-000-1797506190157640000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-PublishedCause-strip-1-000.cfg OperatorEventFailure",
+      "seconds": 0.744,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-PublishedCause-strip-1-000-1797521921693954000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-PublishedCause-strip-1-000.cfg OperatorEventFailure",
       "config": "5a16119fc27ab7c857f3ee6a0b882af5bd1ed13b071b5ade061ab9ab2f862e94",
       "output": "stock/reports/PROPAGATE_CAUSE-PublishedCause-strip-1-000.log",
-      "digest": "39108bcf6533682d18a1433d23d900d444f816687201f2b5ce8a8614bba070fc",
+      "digest": "4e127f1476d133b77abb45142575c3b25555b248f67c3687f0b961b8b1a6e39b",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1724,11 +1724,11 @@
       "generated": 330,
       "distinct": 179,
       "depth": 14,
-      "seconds": 0.768,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Recognition-noTimer-1-000-1797506190860314000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Recognition-noTimer-1-000.cfg OperatorEventFailure",
+      "seconds": 0.812,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-DEFERRED_FAILOVER-Recognition-noTimer-1-000-1797521922438357000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/DEFERRED_FAILOVER-Recognition-noTimer-1-000.cfg OperatorEventFailure",
       "config": "d3ee8566c1c77ac87bfa545013e3bf28a0bed18a05fb81151a036a129ef69e72",
       "output": "stock/reports/DEFERRED_FAILOVER-Recognition-noTimer-1-000.log",
-      "digest": "9b378671801dfb4cf8dd42ffd1365b581f49821335329dded7653a61b38d82fa",
+      "digest": "9b374feae4a179c3f6a0204f97bb273c48ca0e0be8c117f7c74a6e111a281e05",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1750,11 +1750,11 @@
       "generated": 320,
       "distinct": 167,
       "depth": 14,
-      "seconds": 0.837,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Recognition-clean-1-000-1797506191629588000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Recognition-clean-1-000.cfg OperatorEventFailure",
+      "seconds": 0.747,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Recognition-clean-1-000-1797521923251241000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Recognition-clean-1-000.cfg OperatorEventFailure",
       "config": "79b29b35077c5308ff566d309b92e9e9510287d23d110043adb91a8d08fd7a67",
       "output": "stock/reports/SUPPRESS_FAILED-Recognition-clean-1-000.log",
-      "digest": "59fa1a5c8bc8140e22a4847a958ceb379c111ed539d4f8237fb429ff60f41310",
+      "digest": "31876b5f32b2910952f89fe94ee008440e5a5655a4e7940566454d6594f82c53",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1776,11 +1776,11 @@
       "generated": 320,
       "distinct": 167,
       "depth": 14,
-      "seconds": 0.749,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Recognition-strong-1-000-1797506192467505000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Recognition-strong-1-000.cfg OperatorEventFailure",
+      "seconds": 0.808,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-SUPPRESS_FAILED-Recognition-strong-1-000-1797521923998731000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/SUPPRESS_FAILED-Recognition-strong-1-000.cfg OperatorEventFailure",
       "config": "8fe45735979ee117cf6da96c17930218c3c154397b8390b535201fd8c712cdf6",
       "output": "stock/reports/SUPPRESS_FAILED-Recognition-strong-1-000.log",
-      "digest": "7e7e6b4e8fe6bfd5bb07c67657cafcbb3208e6eff4c276391bf3532f6f85ec32",
+      "digest": "f36590563df2d6b6903a7def36e71fb58fd740da8bcd73205dd55795108de8cc",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1802,11 +1802,11 @@
       "generated": 315,
       "distinct": 170,
       "depth": 14,
-      "seconds": 0.764,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Progress-unfair-1-000-1797506193217076000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Progress-unfair-1-000.cfg OperatorEventFailure",
+      "seconds": 0.83,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-ORIGINAL-Progress-unfair-1-000-1797521924807225000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/ORIGINAL-Progress-unfair-1-000.cfg OperatorEventFailure",
       "config": "9f2c02c42a87280d11dab9e298ed6229ead1f7033b50833a5344c52a0c9486ce",
       "output": "stock/reports/ORIGINAL-Progress-unfair-1-000.log",
-      "digest": "cb6664dd465f4ebad54f98237487802d10b3e9a9b7a7f975d93049ea2be26561",
+      "digest": "10db57648dadd115d5ea59b7dbd125d0d0c805b73e2c39876b6ee7f711fc187a",
       "complete": false,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
@@ -1828,11 +1828,11 @@
       "generated": 195,
       "distinct": 114,
       "depth": 14,
-      "seconds": 0.714,
-      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Cause-late-1-000-1797506193981763000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Cause-late-1-000.cfg OperatorEventFailure",
+      "seconds": 0.73,
+      "command": "java -Xmx512m -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -metadir states/stock-PROPAGATE_CAUSE-Cause-late-1-000-1797521925637753000 -workers 1 -fp 0 -seed 1 -deadlock -config stock/reports/PROPAGATE_CAUSE-Cause-late-1-000.cfg OperatorEventFailure",
       "config": "72674d368de9fa154e60b71653d8984bdfe496c04c3b68946bbf77e1ca330332",
       "output": "stock/reports/PROPAGATE_CAUSE-Cause-late-1-000.log",
-      "digest": "12c725c8fbba974a85f0db1ef7f1ec5289edc6819bc642832b40a8081fce56cd",
+      "digest": "a8a3982d153180b6fc34ad92a26ef80ff17d8c28a1024d1224db5fc5e2cc7f72",
       "complete": true,
       "tool": [
         "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"

@@ -1,16 +1,16 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 6627] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 17.0.20 x86_64, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 54174] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
 Parsing file /Users/slachiewicz/oss/flink-formal-verification/OperatorEventFailure.tla
 Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
 Semantic processing of module Naturals
 Semantic processing of module OperatorEventFailure
-Starting... (2026-12-17 12:16:10)
+Starting... (2026-12-17 16:38:20)
 Implied-temporal checking--satisfiability problem has 3 branches.
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-17 12:16:10.
-Progress(16) at 2026-12-17 12:16:11: 2,781 states generated, 1,106 distinct states found, 0 states left on queue.
-Checking 3 branches of temporal properties for the complete state space with 3318 total distinct states at (2026-12-17 12:16:11)
-Finished checking temporal properties in 00s at 2026-12-17 12:16:11
+Finished computing initial states: 1 distinct state generated at 2026-12-17 16:38:20.
+Progress(16) at 2026-12-17 16:38:21: 2.781 states generated, 1.106 distinct states found, 0 states left on queue.
+Checking 3 branches of temporal properties for the complete state space with 3318 total distinct states at (2026-12-17 16:38:21)
+Finished checking temporal properties in 00s at 2026-12-17 16:38:21
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
@@ -18,4 +18,4 @@ Model checking completed. No error has been found.
 2781 states generated, 1106 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 16.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
-Finished in 00s at (2026-12-17 12:16:11)
+Finished in 00s at (2026-12-17 16:38:21)
