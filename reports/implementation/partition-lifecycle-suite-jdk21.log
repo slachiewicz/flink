@@ -1,0 +1,1389 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24919 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[WARNING] Using credentials of server 'apache.releases.https' for repository https://repository.apache.org/service/local/staging/deploy/maven2, although no repository or mirror with this id is declared in settings or on the command line and the server declares no <repositoryOrigins>. Declare 'https://repository.apache.org' in <repositoryOrigins> of that server in settings to bind these credentials explicitly, or set maven.repository.credentialScope=strict to refuse such credential use.
+[WARNING] Using credentials of server 'apache.snapshots.https' for repository https://repository.apache.org/content/repositories/snapshots, although no repository or mirror with this id is declared in settings or on the command line and the server declares no <repositoryOrigins>. Declare 'https://repository.apache.org' in <repositoryOrigins> of that server in settings to bind these credentials explicitly, or set maven.repository.credentialScope=strict to refuse such credential use.
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.apache.flink:flink-examples-table_2.12:jar:2.5-SNAPSHOT
+[WARNING] 'artifactId' contains an expression but should be a constant. @ org.apache.flink:flink-examples-table_${scala.binary.version}:2.5-SNAPSHOT, /private/tmp/flink-formal-base/flink-examples/flink-examples-table/pom.xml, line 32, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.apache.flink:flink-table-api-scala_2.12:jar:2.5-SNAPSHOT
+[WARNING] 'artifactId' contains an expression but should be a constant. @ org.apache.flink:flink-table-api-scala_${scala.binary.version}:2.5-SNAPSHOT, /private/tmp/flink-formal-base/flink-table/flink-table-api-scala/pom.xml, line 29, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.apache.flink:flink-table-api-scala-bridge_2.12:jar:2.5-SNAPSHOT
+[WARNING] 'artifactId' contains an expression but should be a constant. @ org.apache.flink:flink-table-api-scala-bridge_${scala.binary.version}:2.5-SNAPSHOT, /private/tmp/flink-formal-base/flink-table/flink-table-api-scala-bridge/pom.xml, line 29, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.apache.flink:flink-table-planner_2.12:jar:2.5-SNAPSHOT
+[WARNING] 'artifactId' contains an expression but should be a constant. @ org.apache.flink:flink-table-planner_${scala.binary.version}:2.5-SNAPSHOT, /private/tmp/flink-formal-base/flink-table/flink-table-planner/pom.xml, line 29, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.apache.flink:flink-dist_2.12:jar:2.5-SNAPSHOT
+[WARNING] 'artifactId' contains an expression but should be a constant. @ org.apache.flink:flink-dist_${scala.binary.version}:2.5-SNAPSHOT, /private/tmp/flink-formal-base/flink-dist/pom.xml, line 31, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for org.apache.flink:flink-dist-scala_2.12:jar:2.5-SNAPSHOT
+[WARNING] 'artifactId' contains an expression but should be a constant. @ org.apache.flink:flink-dist-scala_${scala.binary.version}:2.5-SNAPSHOT, /private/tmp/flink-formal-base/flink-dist-scala/pom.xml, line 31, column 14
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Flink :                                                            [pom]
+[INFO] Flink : Annotations                                                [jar]
+[INFO] Flink : Architecture Tests                                         [pom]
+[INFO] Flink : Architecture Tests : Base                                  [jar]
+[INFO] Flink : Test utils :                                               [pom]
+[INFO] Flink : Test utils : Junit                                         [jar]
+[INFO] Flink : Metrics :                                                  [pom]
+[INFO] Flink : Metrics : Core                                             [jar]
+[INFO] Flink : Core API                                                   [jar]
+[INFO] Flink : Architecture Tests : Test                                  [jar]
+[INFO] Flink : Test utils : MigrationTestUtils                            [jar]
+[INFO] Flink : Core                                                       [jar]
+[INFO] Flink : DataStream : API                                           [jar]
+[INFO] Flink : RPC :                                                      [pom]
+[INFO] Flink : RPC : Core                                                 [jar]
+[INFO] Flink : RPC : Akka                                                 [jar]
+[INFO] Flink : RPC : Akka-Loader                                          [jar]
+[INFO] Flink : Test utils : Connector                                     [jar]
+[INFO] Flink : FileSystems :                                              [pom]
+[INFO] Flink : FileSystems : Hadoop FS                                    [jar]
+[INFO] Flink : Connectors :                                               [pom]
+[INFO] Flink : Connectors : Datagen                                       [jar]
+[INFO] Flink : Runtime                                                    [jar]
+[INFO] 
+[INFO] -------------------< org.apache.flink:flink-parent >--------------------
+[INFO] Building Flink : 2.5-SNAPSHOT                                     [1/23]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- apache-rat:0.17:check (default) @ flink-parent ---
+[INFO] RAT will not execute since it is configured to be skipped via system property 'rat.skip'.
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-parent ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-parent ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-parent ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-parent ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-parent ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------< org.apache.flink:flink-annotations >-----------------
+[INFO] Building Flink : Annotations 2.5-SNAPSHOT                         [2/23]
+[INFO]   from flink-annotations/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-annotations ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-annotations ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-annotations ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-annotations ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-annotations ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-annotations ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-annotations/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-annotations ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-annotations ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-annotations/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-annotations ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-annotations ---
+[INFO] 
+[INFO] -------------< org.apache.flink:flink-architecture-tests >--------------
+[INFO] Building Flink : Architecture Tests 2.5-SNAPSHOT                  [3/23]
+[INFO]   from flink-architecture-tests/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-architecture-tests ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-architecture-tests ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-architecture-tests ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-architecture-tests ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-architecture-tests ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-architecture-tests ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------< org.apache.flink:flink-architecture-tests-base >-----------
+[INFO] Building Flink : Architecture Tests : Base 2.5-SNAPSHOT           [4/23]
+[INFO]   from flink-architecture-tests/flink-architecture-tests-base/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-architecture-tests-base ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-architecture-tests-base ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-architecture-tests-base ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-architecture-tests-base ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-architecture-tests-base ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-architecture-tests-base ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-architecture-tests/flink-architecture-tests-base/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-architecture-tests-base ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-architecture-tests-base ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-architecture-tests/flink-architecture-tests-base/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-architecture-tests-base ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-architecture-tests-base ---
+[INFO] 
+[INFO] --------------< org.apache.flink:flink-test-utils-parent >--------------
+[INFO] Building Flink : Test utils : 2.5-SNAPSHOT                        [5/23]
+[INFO]   from flink-test-utils-parent/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-test-utils-parent ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-test-utils-parent ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-test-utils-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-test-utils-parent ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-test-utils-parent ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-test-utils-parent ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --------------< org.apache.flink:flink-test-utils-junit >---------------
+[INFO] Building Flink : Test utils : Junit 2.5-SNAPSHOT                  [6/23]
+[INFO]   from flink-test-utils-parent/flink-test-utils-junit/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-test-utils-junit ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-test-utils-junit ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-test-utils-junit ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-test-utils-junit ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-test-utils-junit ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-test-utils-junit ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-test-utils-parent/flink-test-utils-junit/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-test-utils-junit ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-test-utils-junit ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-test-utils-junit ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-test-utils-junit ---
+[INFO] 
+[INFO] -------------------< org.apache.flink:flink-metrics >-------------------
+[INFO] Building Flink : Metrics : 2.5-SNAPSHOT                           [7/23]
+[INFO]   from flink-metrics/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-metrics ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-metrics ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-metrics ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-metrics ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-metrics ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-metrics ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------< org.apache.flink:flink-metrics-core >-----------------
+[INFO] Building Flink : Metrics : Core 2.5-SNAPSHOT                      [8/23]
+[INFO]   from flink-metrics/flink-metrics-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-metrics-core ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-metrics-core ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-metrics-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-metrics-core ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-metrics-core ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-metrics-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-metrics/flink-metrics-core/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-metrics-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-metrics-core ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-metrics-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-metrics-core ---
+[INFO] 
+[INFO] ------------------< org.apache.flink:flink-core-api >-------------------
+[INFO] Building Flink : Core API 2.5-SNAPSHOT                            [9/23]
+[INFO]   from flink-core-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-core-api ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-core-api ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-core-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-core-api ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-core-api ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-core-api ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-core-api/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-core-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-core-api ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-core-api/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-core-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-core-api ---
+[INFO] 
+[INFO] -----------< org.apache.flink:flink-architecture-tests-test >-----------
+[INFO] Building Flink : Architecture Tests : Test 2.5-SNAPSHOT          [10/23]
+[INFO]   from flink-architecture-tests/flink-architecture-tests-test/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-architecture-tests-test ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-architecture-tests-test ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-architecture-tests-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-architecture-tests-test ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-architecture-tests-test ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-architecture-tests-test ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-architecture-tests/flink-architecture-tests-test/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-architecture-tests-test ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-architecture-tests-test ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-architecture-tests-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-architecture-tests-test ---
+[INFO] 
+[INFO] ------------< org.apache.flink:flink-migration-test-utils >-------------
+[INFO] Building Flink : Test utils : MigrationTestUtils 2.5-SNAPSHOT    [11/23]
+[INFO]   from flink-test-utils-parent/flink-migration-test-utils/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-migration-test-utils ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-migration-test-utils ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-migration-test-utils ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-migration-test-utils ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-migration-test-utils ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-migration-test-utils ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-migration-test-utils ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-migration-test-utils ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-test-utils-parent/flink-migration-test-utils/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-migration-test-utils ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-migration-test-utils ---
+[INFO] 
+[INFO] --------------------< org.apache.flink:flink-core >---------------------
+[INFO] Building Flink : Core 2.5-SNAPSHOT                               [12/23]
+[INFO]   from flink-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-core ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-core ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-core ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-core ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-core/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-core ---
+[INFO] Copying 1774 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-core ---
+[INFO] 
+[INFO] ---------------< org.apache.flink:flink-datastream-api >----------------
+[INFO] Building Flink : DataStream : API 2.5-SNAPSHOT                   [13/23]
+[INFO]   from flink-datastream-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-datastream-api ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-datastream-api ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-datastream-api ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-datastream-api ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-datastream-api ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-datastream-api ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-datastream-api/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-datastream-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-datastream-api ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-datastream-api/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-datastream-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-datastream-api ---
+[INFO] 
+[INFO] ---------------------< org.apache.flink:flink-rpc >---------------------
+[INFO] Building Flink : RPC : 2.5-SNAPSHOT                              [14/23]
+[INFO]   from flink-rpc/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-rpc ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-rpc ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-rpc ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-rpc ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-rpc ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-rpc ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ------------------< org.apache.flink:flink-rpc-core >-------------------
+[INFO] Building Flink : RPC : Core 2.5-SNAPSHOT                         [15/23]
+[INFO]   from flink-rpc/flink-rpc-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-rpc-core ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-rpc-core ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-rpc-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-rpc-core ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-rpc-core ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-rpc-core ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-rpc/flink-rpc-core/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-rpc-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-rpc-core ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-rpc-core ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-rpc-core ---
+[INFO] 
+[INFO] ------------------< org.apache.flink:flink-rpc-akka >-------------------
+[INFO] Building Flink : RPC : Akka 2.5-SNAPSHOT                         [16/23]
+[INFO]   from flink-rpc/flink-rpc-akka/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-rpc-akka ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-rpc-akka ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-rpc-akka ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-rpc-akka ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-rpc-akka ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-rpc-akka ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-rpc-akka ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-rpc-akka ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-rpc-akka ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-rpc-akka ---
+[INFO] 
+[INFO] ---------------< org.apache.flink:flink-rpc-akka-loader >---------------
+[INFO] Building Flink : RPC : Akka-Loader 2.5-SNAPSHOT                  [17/23]
+[INFO]   from flink-rpc/flink-rpc-akka-loader/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-rpc-akka-loader ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-rpc-akka-loader ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-rpc-akka-loader ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-rpc-akka-loader ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-rpc-akka-loader ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-rpc-akka-loader ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-rpc-akka-loader ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-rpc-akka-loader ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-rpc-akka-loader ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-rpc-akka-loader ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-rpc-akka-loader ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-rpc-akka-loader ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-rpc-akka-loader ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-rpc-akka-loader ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-rpc-akka-loader ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-rpc-akka-loader ---
+[INFO] 
+[INFO] ------------< org.apache.flink:flink-test-utils-connector >-------------
+[INFO] Building Flink : Test utils : Connector 2.5-SNAPSHOT             [18/23]
+[INFO]   from flink-test-utils-parent/flink-test-utils-connector/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-test-utils-connector ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-test-utils-connector ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-test-utils-connector ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-test-utils-connector ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-test-utils-connector ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-test-utils-connector ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-test-utils-parent/flink-test-utils-connector/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-test-utils-connector ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-test-utils-connector ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-test-utils-parent/flink-test-utils-connector/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-test-utils-connector ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-test-utils-connector ---
+[INFO] 
+[INFO] -----------------< org.apache.flink:flink-filesystems >-----------------
+[INFO] Building Flink : FileSystems : 2.5-SNAPSHOT                      [19/23]
+[INFO]   from flink-filesystems/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-filesystems ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-filesystems ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-filesystems ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-filesystems ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-filesystems ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-filesystems ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ------------------< org.apache.flink:flink-hadoop-fs >------------------
+[INFO] Building Flink : FileSystems : Hadoop FS 2.5-SNAPSHOT            [20/23]
+[INFO]   from flink-filesystems/flink-hadoop-fs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] Not applying session authentication to repository apache.snapshots.https (https://repository.apache.org/content/repositories/snapshots) declared by a remote artifact descriptor; set aether.remoteRepositoryManager.authToDescriptorRepositories=true to restore the legacy behavior of matching credentials to such repositories by repository ID
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-hadoop-fs ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-hadoop-fs ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-hadoop-fs ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-hadoop-fs ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-hadoop-fs ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-hadoop-fs ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-filesystems/flink-hadoop-fs/src/main/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-hadoop-fs ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-hadoop-fs ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-hadoop-fs ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-hadoop-fs ---
+[INFO] 
+[INFO] -----------------< org.apache.flink:flink-connectors >------------------
+[INFO] Building Flink : Connectors : 2.5-SNAPSHOT                       [21/23]
+[INFO]   from flink-connectors/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-connectors ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-connectors ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-connectors ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-connectors ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-connectors ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-connectors ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --------------< org.apache.flink:flink-connector-datagen >--------------
+[INFO] Building Flink : Connectors : Datagen 2.5-SNAPSHOT               [22/23]
+[INFO]   from flink-connectors/flink-connector-datagen/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-connector-datagen ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-connector-datagen ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-connector-datagen ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-connector-datagen ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-connector-datagen ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-connector-datagen ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-connector-datagen ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-connector-datagen ---
+[INFO] skip non existing resourceDirectory /private/tmp/flink-formal-base/flink-connectors/flink-connector-datagen/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-connector-datagen ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-connector-datagen ---
+[INFO] 
+[INFO] -------------------< org.apache.flink:flink-runtime >-------------------
+[INFO] Building Flink : Runtime 2.5-SNAPSHOT                            [23/23]
+[INFO]   from flink-runtime/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (validate) @ flink-runtime ---
+[INFO] 
+[INFO] --- spotless:2.46.1:check (spotless-check) @ flink-runtime ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- git-commit-id:4.0.2:revision (get-the-git-infos) @ flink-runtime ---
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven-version) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-java-version) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (enforce-maven) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-snakeyaml) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (ban-unsafe-jackson) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-log4j-1) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-akka-rpc-dependencies) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.1.0:enforce (forbid-direct-table-planner-dependencies) @ flink-runtime ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- directory:1.0:directory-of (directories) @ flink-runtime ---
+[INFO] Directory of org.apache.flink:flink-parent set to: /private/tmp/flink-formal-base
+[INFO] 
+[INFO] --- remote-resources:3.2.0:process (process-resource-bundles) @ flink-runtime ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.8
+[INFO] Copying 3 resources from 1 bundle.
+[WARNING] Using credentials of server 'sonatype-central-portal' for repository https://repo.maven.apache.org/maven2/, although no repository or mirror with this id is declared in settings or on the command line and the server declares no <repositoryOrigins>. Declare 'https://repo.maven.apache.org' in <repositoryOrigins> of that server in settings to bind these credentials explicitly, or set maven.repository.credentialScope=strict to refuse such credential use.
+[WARNING] Using credentials of server 'sonatype-central-portal' for repository https://central.sonatype.com/repository/maven-snapshots/, although no repository or mirror with this id is declared in settings or on the command line and the server declares no <repositoryOrigins>. Declare 'https://central.sonatype.com' in <repositoryOrigins> of that server in settings to bind these credentials explicitly, or set maven.repository.credentialScope=strict to refuse such credential use.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ flink-runtime ---
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources-filtered to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] The encoding used to copy filtered properties files has not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ flink-runtime ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ flink-runtime ---
+[INFO] Copying 377 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ flink-runtime ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ flink-runtime ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.flink.runtime.taskexecutor.TaskExecutorPartitionLifecycleTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/slachiewicz/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.6/byte-buddy-agent-1.17.6.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.542 s -- in org.apache.flink.runtime.taskexecutor.TaskExecutorPartitionLifecycleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[WARNING] 
+[WARNING] Plugin [INTERNAL, EXTERNAL] validation issues were detected in following plugin(s)
+[WARNING] 
+[WARNING]  * com.diffplug.spotless:spotless-maven-plugin:2.46.1
+[WARNING]   Declared at location(s):
+[WARNING]    * org.apache.flink:flink-parent:2.5-SNAPSHOT (pom.xml) @ line 1761
+[WARNING]   Mojo EXTERNAL issue(s):
+[WARNING]    * Mojo spotless:check (com.diffplug.spotless.maven.SpotlessCheckMojo)
+[WARNING]      - Plugin uses Plexus Component requirements (@Component annotation). Use Maven 4 Dependency Injection (for v4 plugins) or JSR 330 annotations (for v3 plugins) to inject dependencies instead.
+[WARNING] 
+[WARNING]  * org.apache.maven.plugins:maven-checkstyle-plugin:3.3.1
+[WARNING]   Declared at location(s):
+[WARNING]    * org.apache.flink:flink-parent:2.5-SNAPSHOT (pom.xml) @ line 1757
+[WARNING]    * org.apache.flink:flink-core:2.5-SNAPSHOT (flink-core/pom.xml) @ line 194
+[WARNING]    * org.apache.flink:flink-runtime:2.5-SNAPSHOT (flink-runtime/pom.xml) @ line 383
+[WARNING]   Plugin EXTERNAL issue(s):
+[WARNING]    * Plugin depends on plexus-container-default, which is EOL
+[WARNING]   Mojo EXTERNAL issue(s):
+[WARNING]    * Mojo checkstyle:check (org.apache.maven.plugins.checkstyle.CheckstyleViolationCheckMojo)
+[WARNING]      - Plugin uses Plexus Component requirements (@Component annotation). Use Maven 4 Dependency Injection (for v4 plugins) or JSR 330 annotations (for v3 plugins) to inject dependencies instead.
+[WARNING] 
+[WARNING]  * org.apache.maven.plugins:maven-enforcer-plugin:3.1.0
+[WARNING]   Declared at location(s):
+[WARNING]    * org.apache.flink:flink-parent:2.5-SNAPSHOT (pom.xml) @ line 1874
+[WARNING]    * org.apache.flink:flink-architecture-tests:2.5-SNAPSHOT (flink-architecture-tests/pom.xml) @ line 185
+[WARNING]    * org.apache.flink:flink-architecture-tests-test:2.5-SNAPSHOT (flink-architecture-tests/flink-architecture-tests-test/pom.xml) @ line 72
+[WARNING]    * org.apache.flink:flink-rpc-akka:2.5-SNAPSHOT (flink-rpc/flink-rpc-akka/pom.xml) @ line 203
+[WARNING]    * org.apache.flink:flink-rpc-akka-loader:2.5-SNAPSHOT (flink-rpc/flink-rpc-akka-loader/pom.xml) @ line 146
+[WARNING]    * org.apache.flink:flink-filesystems:2.5-SNAPSHOT (flink-filesystems/pom.xml) @ line 76
+[WARNING]    * org.apache.flink:flink-connectors:2.5-SNAPSHOT (flink-connectors/pom.xml) @ line 70
+[WARNING]    * org.apache.flink:flink-runtime:2.5-SNAPSHOT (flink-runtime/pom.xml) @ line 368
+[WARNING]   Mojo EXTERNAL issue(s):
+[WARNING]    * Mojo enforcer:enforce (org.apache.maven.plugins.enforcer.EnforceMojo)
+[WARNING]      - Mojo implements `Contextualizable` interface from Plexus Container, which is EOL.
+[WARNING] 
+[WARNING]  * org.apache.maven.plugins:maven-remote-resources-plugin:3.2.0
+[WARNING]   Declared at location(s):
+[WARNING]    * org.apache:apache:39 (/Users/slachiewicz/.m2/repository/org/apache/apache/39/apache-39.pom) @ line 368
+[WARNING]   Mojo EXTERNAL issue(s):
+[WARNING]    * Mojo remote-resources:process (org.apache.maven.plugin.resources.remote.ProcessRemoteResourcesMojo)
+[WARNING]      - Plugin uses Plexus Component requirements (@Component annotation). Use Maven 4 Dependency Injection (for v4 plugins) or JSR 330 annotations (for v3 plugins) to inject dependencies instead.
+[WARNING] 
+[WARNING]  * org.commonjava.maven.plugins:directory-maven-plugin:1.0
+[WARNING]   Plugin EXTERNAL issue(s):
+[WARNING]    * Plugin should declare Maven artifacts in `provided` scope. If the plugin already declares them in `provided` scope, update the maven-plugin-plugin to latest version. Artifacts found with wrong scope: [org.apache.maven:maven-core:3.8.1, org.apache.maven:maven-plugin-api:3.8.1, org.apache.maven:maven-model:3.8.1]
+[WARNING] 
+[WARNING]  * pl.project13.maven:git-commit-id-plugin:4.0.2
+[WARNING]   Declared at location(s):
+[WARNING]    * org.apache.flink:flink-runtime:2.5-SNAPSHOT (flink-runtime/pom.xml) @ line 333
+[WARNING]   Plugin EXTERNAL issue(s):
+[WARNING]    * Plugin should declare Maven artifacts in `provided` scope. If the plugin already declares them in `provided` scope, update the maven-plugin-plugin to latest version. Artifacts found with wrong scope: [org.apache.maven:maven-plugin-api:3.0, org.apache.maven:maven-core:3.0]
+[WARNING]   Mojo EXTERNAL issue(s):
+[WARNING]    * Mojo git-commit-id:revision (pl.project13.maven.git.GitCommitIdMojo)
+[WARNING]      - Plugin uses Plexus Component requirements (@Component annotation). Use Maven 4 Dependency Injection (for v4 plugins) or JSR 330 annotations (for v3 plugins) to inject dependencies instead.
+[WARNING] 
+[WARNING] 
+[WARNING] Fix reported issues by adjusting plugin configuration or by upgrading above listed plugins. If no upgrade available, please notify plugin maintainers about reported issues.
+[WARNING] For more or less details, use 'maven.plugin.validation' property with one of the values (case insensitive): [NONE, INLINE, SUMMARY, BRIEF, VERBOSE]
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Flink : 2.5-SNAPSHOT:
+[INFO] 
+[INFO] Flink : ............................................ SUCCESS [  1.147 s]
+[INFO] Flink : Annotations ................................ SUCCESS [  0.157 s]
+[INFO] Flink : Architecture Tests ......................... SUCCESS [  0.025 s]
+[INFO] Flink : Architecture Tests : Base .................. SUCCESS [  0.038 s]
+[INFO] Flink : Test utils : ............................... SUCCESS [  0.026 s]
+[INFO] Flink : Test utils : Junit ......................... SUCCESS [  0.088 s]
+[INFO] Flink : Metrics : .................................. SUCCESS [  0.030 s]
+[INFO] Flink : Metrics : Core ............................. SUCCESS [  0.048 s]
+[INFO] Flink : Core API ................................... SUCCESS [  0.049 s]
+[INFO] Flink : Architecture Tests : Test .................. SUCCESS [  0.051 s]
+[INFO] Flink : Test utils : MigrationTestUtils ............ SUCCESS [  0.076 s]
+[INFO] Flink : Core ....................................... SUCCESS [  0.742 s]
+[INFO] Flink : DataStream : API ........................... SUCCESS [  0.042 s]
+[INFO] Flink : RPC : ...................................... SUCCESS [  0.020 s]
+[INFO] Flink : RPC : Core ................................. SUCCESS [  0.030 s]
+[INFO] Flink : RPC : Akka ................................. SUCCESS [  0.052 s]
+[INFO] Flink : RPC : Akka-Loader .......................... SUCCESS [  0.095 s]
+[INFO] Flink : Test utils : Connector ..................... SUCCESS [  0.073 s]
+[INFO] Flink : FileSystems : .............................. SUCCESS [  0.018 s]
+[INFO] Flink : FileSystems : Hadoop FS .................... SUCCESS [  0.654 s]
+[INFO] Flink : Connectors : ............................... SUCCESS [  0.024 s]
+[INFO] Flink : Connectors : Datagen ....................... SUCCESS [  0.027 s]
+[INFO] Flink : Runtime .................................... SUCCESS [  5.451 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.129 s
+[INFO] Finished at: 2026-12-17T15:36:38+01:00
+[INFO] ------------------------------------------------------------------------

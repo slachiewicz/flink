@@ -13,7 +13,7 @@ check: partition-check
 check-all: partition-check
 mutations: partition-check
 report:
-	cat reports/FLINK-39414/all.md
+	cat reports/FLINK-39414/all.md reports/FLINK-39414/epochs/results.md
 else
 $(error Unknown case)
 endif
@@ -35,5 +35,7 @@ java: sources
 partition-check: bootstrap
 	python3 local.py
 	java -cp tla2tools.jar tla2sany.SANY specs/partition-lifecycle/PartitionRetention.tla
+	java -cp tla2tools.jar tla2sany.SANY specs/partition-lifecycle/PartitionTimerEpochs.tla
 	python3 specs/partition-lifecycle/run.py all
 	python3 specs/partition-lifecycle/run.py mutations
+	python3 specs/partition-lifecycle/run_epochs.py

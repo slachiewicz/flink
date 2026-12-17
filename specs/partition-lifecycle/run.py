@@ -133,7 +133,7 @@ def main():
             f"Model SHA-256: `{normal_records[0]['specification_sha256']}`",
             f"Tool: {normal_records[0]['tool']}; Java: {normal_records[0]['java']}; host: {normal_records[0]['os']}; workers: 1; heap: 512 MiB.",
             "",
-            "Assumptions: one job, one TaskExecutor, one JobManager recovery episode and two partitions. Timer events abstract configured timeouts. Liveness assumes weak fairness of reconnect, timer, task termination and release actions. A timer does not run before the retain action in the retained scenario; the no-retain scenario checks that cleanup is actually requested. The negative control intentionally ignores the cleanup marker and must violate `RetainedPartitionsRemainAvailable`.",
+            "Assumptions: one job, one TaskExecutor, one JobManager recovery episode and two partitions. Timer events abstract configured timeouts. Liveness assumes weak fairness of disconnect, reconnect, the enabled retain action, timer, task termination and release. A timer does not run before the retain action in the retained scenario; the no-retain scenario checks that cleanup is actually requested. The negative control intentionally ignores the cleanup marker and must violate `RetainedPartitionsRemainAvailable`.",
             "",
             "See `specs/partition-lifecycle/README.md` for source anchors, abstraction limits and the distinction between the Jira test-stability issue and a production correctness defect.",
             "",

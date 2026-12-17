@@ -1,5 +1,5 @@
 TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
-Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 48778] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 52484] (Mac OS X 27.2.1 aarch64, Amazon.com Inc. 27 x86_64, MSBDiskFPSet, DiskStateQueue).
 Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/partition-lifecycle/PartitionRetention.tla
 Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
 Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
@@ -10,9 +10,9 @@ Semantic processing of module Sequences
 Semantic processing of module FiniteSets
 Semantic processing of module TLC
 Semantic processing of module PartitionRetention
-Starting... (2026-12-17 15:31:21)
+Starting... (2026-12-17 16:14:13)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-17 15:31:21.
+Finished computing initial states: 1 distinct state generated at 2026-12-17 16:14:13.
 Error: Invariant RetainedPartitionsRemainAvailable is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -88,4 +88,4 @@ State 7: <ReleasePartitions line 74, col 5 to line 79, col 54 of module Partitio
 15 states generated, 11 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 7.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
-Finished in 00s at (2026-12-17 15:31:21)
+Finished in 00s at (2026-12-17 16:14:13)

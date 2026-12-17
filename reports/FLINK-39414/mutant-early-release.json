@@ -47,7 +47,7 @@
   "states_generated": 15,
   "distinct_states": 11,
   "search_depth": 7,
-  "duration_seconds": 0.369,
+  "duration_seconds": 0.301,
   "return_code": 12,
   "expected": "counterexample: RetainedPartitionsRemainAvailable",
   "actual": "expected-counterexample",

@@ -72,6 +72,7 @@ Prepare a private packet with one test patch, exact SHAs, focused commands, base
 5. Resolve with maintainers whether the current suppression has an acceptable recovery bound. Do not recommend cause forwarding on the event RPC thread until serialization, cancellation and competing-writer behavior are tested.
 6. If the single scheduler test remains useful, prepare a minimal patch against the current PR head. Confirm issue ownership and review status at that time. Share it only after explicit approval. Do not open a parallel PR.
 7. Refresh the model from any implementation changes, run the stock TLC matrix, audit raw traces and manifests, and update the report. CI/Linux remains outstanding until executed.
+8. **FLINK-39414 hypothesis, Java-feasible but contract unresolved:** `java/partition-timer-epoch.patch` shows a timer from a first loss can trigger cleanup during a later recovery while the later timer is still pending. Confirm whether `taskmanager.registration.timeout` restarts for each JobManager loss before proposing a production change. The patch is based on PR #30388's test commit and is local research only.
 
 **Completion criteria** — focused base/fork Maven test is reproducible; liveness behavior is demonstrated under held cleanup or explicitly left conditional; remaining limitations are accurately reported; repository and report status agree.
 

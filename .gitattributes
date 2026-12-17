@@ -1,2 +1,4 @@
 # Preserve raw tool output, including its original blank-line whitespace.
 reports/implementation/*.log -whitespace
+# Preserve unified-diff context lines in replayable source patches.
+*.patch -whitespace

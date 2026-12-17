@@ -49,7 +49,7 @@
   "states_generated": 11,
   "distinct_states": 8,
   "search_depth": 5,
-  "duration_seconds": 0.424,
+  "duration_seconds": 0.304,
   "return_code": 0,
   "expected": "complete exploration; all configured properties hold",
   "actual": "verified",

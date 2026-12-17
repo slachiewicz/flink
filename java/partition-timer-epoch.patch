@@ -1,0 +1,78 @@
+diff --git a/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorPartitionLifecycleTest.java b/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorPartitionLifecycleTest.java
+index 666c10b652d..2f8b99d3ed5 100644
+--- a/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorPartitionLifecycleTest.java
++++ b/flink-runtime/src/test/java/org/apache/flink/runtime/taskexecutor/TaskExecutorPartitionLifecycleTest.java
+@@ -368,6 +368,73 @@ class TaskExecutorPartitionLifecycleTest {
+         testJMCrashedAndPossibleRetainPartitions(true, false);
+     }
+ 
++    @Test
++    void testFirstRecoveryTimerCanRequestCleanupAfterSecondDisconnect() throws Exception {
++        configuration.set(BatchExecutionOptions.JOB_RECOVERY_ENABLED, true);
++        configuration.set(TaskManagerOptions.REGISTRATION_TIMEOUT, duration);
++        configuration.set(SLOT_TIMEOUT, Duration.ofMinutes(5));
++        taskExecutorTimer = new ManuallyTriggeredScheduledExecutorService();
++
++        final CompletableFuture<JobID> releasePartitionsForJobFuture = new CompletableFuture<>();
++        testPartitionRelease(
++                partitionTracker ->
++                        partitionTracker.setStopTrackingAndReleaseAllPartitionsConsumer(
++                                releasePartitionsForJobFuture::complete),
++                (jobId, resultPartitionDeploymentDescriptor, taskExecutor, taskExecutorGateway) -> {
++                    submittedTask.getTerminationFuture().get();
++                    final List<ScheduledFuture<?>> timersBefore =
++                            taskExecutorTimer.getAllNonPeriodicScheduledTask();
++
++                    slotOfferedLatch.reset();
++                    jobManagerLeaderRetriever.notifyListener(null, UUID.randomUUID());
++                    disconnectTaskManagerFuture.get();
++                    List<ScheduledFuture<?>> timersAfterFirstDisconnect =
++                            taskExecutorTimer.getAllNonPeriodicScheduledTask();
++                    timersAfterFirstDisconnect.removeAll(timersBefore);
++                    assertThat(timersAfterFirstDisconnect).hasSize(1);
++                    final ScheduledTask<?> firstRecoveryTimer =
++                            (ScheduledTask<?>) timersAfterFirstDisconnect.get(0);
++
++                    slotOfferedLatch.reset();
++                    jobManagerLeaderRetriever.notifyListener(jobMasterAddress, UUID.randomUUID());
++                    slotOfferedLatch.await();
++
++                    jobManagerLeaderRetriever.notifyListener(null, UUID.randomUUID());
++                    taskExecutor
++                            .getMainThreadExecutableForTesting()
++                            .callAsync(() -> null, timeout)
++                            .get();
++
++                    List<ScheduledFuture<?>> timersAfterSecondDisconnect =
++                            taskExecutorTimer.getAllNonPeriodicScheduledTask();
++                    timersAfterSecondDisconnect.removeAll(timersBefore);
++                    assertThat(timersAfterSecondDisconnect).hasSize(2);
++                    final ScheduledTask<?> secondRecoveryTimer =
++                            (ScheduledTask<?>) timersAfterSecondDisconnect.get(1);
++                    assertThat(firstRecoveryTimer != secondRecoveryTimer).isTrue();
++                    assertThatFuture(releasePartitionsForJobFuture).isNotDone();
++
++                    slotOfferedLatch.reset();
++                    jobManagerLeaderRetriever.notifyListener(jobMasterAddress, UUID.randomUUID());
++                    slotOfferedLatch.await();
++
++                    // This timer was created by the first loss. It may still decide cleanup
++                    // while the second recovery attempt is connected and its own timer is queued.
++                    firstRecoveryTimer.execute();
++                    for (int i = 0; i < 2; i++) {
++                        taskExecutor
++                                .getMainThreadExecutableForTesting()
++                                .callAsync(() -> null, timeout)
++                                .get();
++                    }
++
++                    assertThatFuture(releasePartitionsForJobFuture)
++                            .succeedsWithin(timeout.toMillis(), TimeUnit.MILLISECONDS)
++                            .isEqualTo(jobId);
++                    assertThat(secondRecoveryTimer.isCancelled()).isFalse();
++                });
++    }
++
+     private void testJMCrashedAndPossibleRetainPartitions(
+             boolean enableRetainPartitions, boolean enableBatchJobRecovery) throws Exception {
+         configuration.set(BatchExecutionOptions.JOB_RECOVERY_ENABLED, enableBatchJobRecovery);
