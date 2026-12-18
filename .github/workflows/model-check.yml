@@ -21,9 +21,9 @@ jobs:
           export PATH="$JAVA_HOME_17_X64/bin:$PATH"
           mv reports baseline
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            make check CASE=FLINK-40078 && make check CASE=FLINK-39414
+            make check CASE=FLINK-40078 && make check CASE=FLINK-39414 && make protocol-check
           else
-            make check-all CASE=FLINK-40078 && make mutations CASE=FLINK-40078 && make check-all CASE=FLINK-39414
+            make check-all CASE=FLINK-40078 && make mutations CASE=FLINK-40078 && make check-all CASE=FLINK-39414 && make protocol-check && make protocol-stock-check
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

@@ -1,0 +1,77 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 39734] (Mac OS X 27.2.1 aarch64, Oracle Corporation 27.0.1.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/leadership-fencing/AdaptiveRescaleFencing.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AdaptiveRescaleFencing
+Starting... (2026-12-18 22:52:22)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 22:52:22.
+Error: Invariant CallbackAppliedOnlyToCapturedContext is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ callbackIgnored = FALSE
+/\ callbackPending = FALSE
+/\ stateIdentity = 1
+/\ callbackEffects = 0
+/\ ownerClosed = FALSE
+/\ activeTerm = 1
+/\ callbackTerm = 0
+/\ effectTerm = 0
+/\ effectState = 0
+/\ callbackState = 0
+/\ callbackQueued = FALSE
+/\ leaderTerm = 1
+
+State 2: <QueueRescaleCallback line 36, col 5 to line 46, col 78 of module AdaptiveRescaleFencing>
+/\ callbackIgnored = FALSE
+/\ callbackPending = TRUE
+/\ stateIdentity = 1
+/\ callbackEffects = 0
+/\ ownerClosed = FALSE
+/\ activeTerm = 1
+/\ callbackTerm = 1
+/\ effectTerm = 0
+/\ effectState = 0
+/\ callbackState = 1
+/\ callbackQueued = TRUE
+/\ leaderTerm = 1
+
+State 3: <AdaptiveStateTransition line 49, col 5 to line 56, col 61 of module AdaptiveRescaleFencing>
+/\ callbackIgnored = FALSE
+/\ callbackPending = TRUE
+/\ stateIdentity = 2
+/\ callbackEffects = 0
+/\ ownerClosed = FALSE
+/\ activeTerm = 1
+/\ callbackTerm = 1
+/\ effectTerm = 0
+/\ effectState = 0
+/\ callbackState = 1
+/\ callbackQueued = TRUE
+/\ leaderTerm = 1
+
+State 4: <FireCallback line 83, col 5 to line 103, col 64 of module AdaptiveRescaleFencing>
+/\ callbackIgnored = FALSE
+/\ callbackPending = FALSE
+/\ stateIdentity = 2
+/\ callbackEffects = 1
+/\ ownerClosed = FALSE
+/\ activeTerm = 1
+/\ callbackTerm = 1
+/\ effectTerm = 1
+/\ effectState = 2
+/\ callbackState = 1
+/\ callbackQueued = TRUE
+/\ leaderTerm = 1
+
+4 states generated, 4 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-18 22:52:22)

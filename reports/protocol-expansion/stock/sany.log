@@ -1,0 +1,74 @@
+### checkpoint-abort: exit 0
+
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/checkpointing/CheckpointAbortLateAck.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module CheckpointAbortLateAck
+
+### attempt-fencing: exit 0
+
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/task-lifecycle/AttemptFencing.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AttemptFencing
+
+### regional-restart: exit 0
+
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/regional-failover/RegionalRestart.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module RegionalRestart
+
+### adaptive-fencing: exit 0
+
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/leadership-fencing/AdaptiveRescaleFencing.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AdaptiveRescaleFencing
+
+### partition-timers: exit 0
+
+****** SANY2 Version 2.1 created 24 February 2014
+
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/partition-lifecycle/PartitionTimerEpochs.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module PartitionTimerEpochs

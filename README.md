@@ -21,6 +21,8 @@ make check-all
 make mutations CASE=FLINK-40078
 make report CASE=FLINK-39414
 make stock
+make check CASE=PROTOCOLS
+make protocol-stock-check
 make report
 # Switch PATH to JDK 17 for the Java runs
 make java
@@ -30,6 +32,8 @@ bash java/standalone.sh
 ```
 
 FLINK-39414 raw TLC output and machine-readable run manifests are written beneath `reports/FLINK-39414/`. The retained, unretained, no-recovery and mutant outcomes are described in `specs/partition-lifecycle/README.md`.
+
+The five additional bounded protocol probes run with `make check CASE=PROTOCOLS`; `make protocol-stock-check` repeats the same 16 normal, witness and mutation configurations using the unmodified TLC JAR. Scope and source mappings are in `specs/protocol-expansion/README.md`, with raw and structured results in `reports/protocol-expansion/`.
 
 Bootstrap checks the [official release](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4) against an [independent checksum](https://github.com/libersoft-org/libersystem/blob/main/toolchain.lock). The JAR reports TLC 2.19. The main matrix uses local.py, which substitutes Object for UnicastRemoteObject in one FPSet class under .build; this modified local runtime is single-process only and its class hash is in the JSON. `make stock` runs the same matrix with the unmodified JAR via stock/run.py and writes stock/reports; it completed with no inconclusive rows on this host after the model revision. Both manifests record their runtime explicitly. stock/reports/retry.log is retained from the earlier spec revision. CI is prepared for stock execution and has not run. Current [TLC documentation](https://github.com/tlaplus/tlaplus/blob/master/general/docs/current-tools.md) describes JSON dumpTrace. The pinned help advertises state dumps without that switch. Keep raw state traces, extract summary metrics only.
 

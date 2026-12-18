@@ -1,0 +1,66 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 39726] (Mac OS X 27.2.1 aarch64, Oracle Corporation 27.0.1.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/task-lifecycle/AttemptFencing.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AttemptFencing
+Starting... (2026-12-18 22:52:20)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 22:52:20.
+Error: Invariant NoOldResponseReachabilityWitness is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ states = [old |-> "running", successor |-> "absent"]
+/\ oldResponseSeen = FALSE
+/\ failedBy = [old |-> "none", successor |-> "none"]
+/\ schedulerSawFailure = FALSE
+/\ currentAttempt = "old"
+/\ delayedFailure = FALSE
+/\ registered = {"old"}
+
+State 2: <FailLocally line 23, col 5 to line 28, col 85 of module AttemptFencing>
+/\ states = [old |-> "failed", successor |-> "absent"]
+/\ oldResponseSeen = FALSE
+/\ failedBy = [old |-> "old", successor |-> "none"]
+/\ schedulerSawFailure = FALSE
+/\ currentAttempt = "old"
+/\ delayedFailure = TRUE
+/\ registered = {"old"}
+
+State 3: <ObserveFailureIndependently line 31, col 5 to line 35, col 36 of module AttemptFencing>
+/\ states = [old |-> "failed", successor |-> "absent"]
+/\ oldResponseSeen = FALSE
+/\ failedBy = [old |-> "old", successor |-> "none"]
+/\ schedulerSawFailure = TRUE
+/\ currentAttempt = "old"
+/\ delayedFailure = TRUE
+/\ registered = {"old"}
+
+State 4: <InstallSuccessor line 38, col 5 to line 44, col 83 of module AttemptFencing>
+/\ states = [old |-> "failed", successor |-> "running"]
+/\ oldResponseSeen = FALSE
+/\ failedBy = [old |-> "old", successor |-> "none"]
+/\ schedulerSawFailure = TRUE
+/\ currentAttempt = "successor"
+/\ delayedFailure = TRUE
+/\ registered = {"successor"}
+
+State 5: <ReceiveOldFailure line 47, col 5 to line 57, col 68 of module AttemptFencing>
+/\ states = [old |-> "failed", successor |-> "running"]
+/\ oldResponseSeen = TRUE
+/\ failedBy = [old |-> "old", successor |-> "none"]
+/\ schedulerSawFailure = TRUE
+/\ currentAttempt = "successor"
+/\ delayedFailure = FALSE
+/\ registered = {"successor"}
+
+5 states generated, 5 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-18 22:52:20)

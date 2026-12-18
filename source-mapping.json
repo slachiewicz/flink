@@ -362,5 +362,63 @@
     "actions": [
       "PartitionRetention"
     ]
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinator.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "sha256": "d114635007548a3ed32b94dd5f1b98cc2a0dc6cfc4e13d5dbb21dbc0d29ab438",
+    "methods": {
+      "receiveAcknowledgeMessage": 1205,
+      "abortPendingCheckpoint": 2284
+    },
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/SchedulerBase.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "sha256": "ef43d27895e9089c1a17881fec9c5bf005dcb16da707567875aa90370aef072f",
+    "methods": {
+      "updateTaskExecutionState": 808
+    },
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/ExecutionGraph.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "sha256": "3f3578d9d207cceafa720026e4de3dd3e1bdcc11352dfbf61d732839d92dd8ea",
+    "methods": {
+      "updateState": 208
+    },
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/executiongraph/failover/RestartPipelinedRegionFailoverStrategy.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "sha256": "ba81b6f2a8653c598fb51ef32d00a047bb171e1160153d148ebe6c4c87494666",
+    "methods": {
+      "getTasksNeedingRestart": 110,
+      "getRegionsToRestart": 158
+    },
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/adaptive/AdaptiveScheduler.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "sha256": "d576a8b3847c977271e07a54b46249a5ed9b5cf0c2f11f5036fa3f02efabea49",
+    "methods": {
+      "isState": 1707,
+      "runIfState": 1712
+    },
+    "actions": []
+  },
+  {
+    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/jobmaster/JobMaster.java",
+    "revision": "ca17e52868e2da8995c9d7a2dcb942c083a28bc1",
+    "sha256": "f403e56b9554715de4f1c884a5e4c6ae370bd426a089a3cbcd5a59800a24c3c7",
+    "methods": {
+      "onStop": 495,
+      "stopScheduling": 1277
+    },
+    "actions": []
   }
 ]

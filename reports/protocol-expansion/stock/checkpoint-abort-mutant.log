@@ -1,0 +1,77 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 39542] (Mac OS X 27.2.1 aarch64, Oracle Corporation 27.0.1.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/checkpointing/CheckpointAbortLateAck.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module CheckpointAbortLateAck
+Starting... (2026-12-18 22:51:59)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 22:51:59.
+Error: Invariant AbortedNeverCompletes is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ inFlight = {}
+/\ sharedStateRegistered = {}
+/\ timedOut = FALSE
+/\ abortObserved = FALSE
+/\ status = "idle"
+/\ acked = {}
+
+State 2: <StartCheckpoint line 19, col 5 to line 21, col 84 of module CheckpointAbortLateAck>
+/\ inFlight = {}
+/\ sharedStateRegistered = {}
+/\ timedOut = FALSE
+/\ abortObserved = FALSE
+/\ status = "pending"
+/\ acked = {}
+
+State 3: <SendAck line 24, col 5 to line 29, col 82 of module CheckpointAbortLateAck>
+/\ inFlight = {"a"}
+/\ sharedStateRegistered = {}
+/\ timedOut = FALSE
+/\ abortObserved = FALSE
+/\ status = "pending"
+/\ acked = {}
+
+State 4: <ReceiveAck line 32, col 5 to line 44, col 44 of module CheckpointAbortLateAck>
+/\ inFlight = {}
+/\ sharedStateRegistered = {"a"}
+/\ timedOut = FALSE
+/\ abortObserved = FALSE
+/\ status = "pending"
+/\ acked = {"a"}
+
+State 5: <SendAck line 24, col 5 to line 29, col 82 of module CheckpointAbortLateAck>
+/\ inFlight = {"b"}
+/\ sharedStateRegistered = {"a"}
+/\ timedOut = FALSE
+/\ abortObserved = FALSE
+/\ status = "pending"
+/\ acked = {"a"}
+
+State 6: <Abort line 47, col 5 to line 50, col 69 of module CheckpointAbortLateAck>
+/\ inFlight = {"b"}
+/\ sharedStateRegistered = {"a"}
+/\ timedOut = FALSE
+/\ abortObserved = TRUE
+/\ status = "aborted"
+/\ acked = {"a"}
+
+State 7: <ReceiveAck line 32, col 5 to line 44, col 44 of module CheckpointAbortLateAck>
+/\ inFlight = {}
+/\ sharedStateRegistered = {"a", "b"}
+/\ timedOut = FALSE
+/\ abortObserved = TRUE
+/\ status = "completed"
+/\ acked = {"a", "b"}
+
+39 states generated, 27 distinct states found, 4 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 4).
+Finished in 00s at (2026-12-18 22:51:59)

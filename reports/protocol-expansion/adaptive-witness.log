@@ -1,0 +1,97 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 8 cores with 455MB heap and 64MB offheap memory [pid: 18860] (Mac OS X 27.2.1 aarch64, Oracle Corporation 27.0.1.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/slachiewicz/oss/flink-formal-verification/specs/leadership-fencing/AdaptiveRescaleFencing.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Naturals.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/TLC.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/Sequences.tla
+Parsing file /private/var/folders/46/zh5s3qfd0j7gr6x4ffj03s_h0000gn/T/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AdaptiveRescaleFencing
+Starting... (2026-12-18 22:38:33)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-18 22:38:33.
+Error: Successor state is not completely specified by action FireCallback of the next-state relation. The following variable is not assigned: callbackDroppedOnHandoff.
+
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ callbackIgnored = FALSE
+/\ callbackPending = FALSE
+/\ stateIdentity = 1
+/\ callbackEffects = 0
+/\ ownerClosed = FALSE
+/\ activeTerm = 1
+/\ callbackTerm = 0
+/\ effectTerm = 0
+/\ callbackDroppedOnHandoff = FALSE
+/\ effectState = 0
+/\ callbackState = 0
+/\ callbackQueued = FALSE
+/\ leaderTerm = 1
+
+State 2: <QueueRescaleCallback line 30, col 5 to line 40, col 45 of module AdaptiveRescaleFencing>
+/\ callbackIgnored = FALSE
+/\ callbackPending = TRUE
+/\ stateIdentity = 1
+/\ callbackEffects = 0
+/\ ownerClosed = FALSE
+/\ activeTerm = 1
+/\ callbackTerm = 1
+/\ effectTerm = 0
+/\ callbackDroppedOnHandoff = FALSE
+/\ effectState = 0
+/\ callbackState = 1
+/\ callbackQueued = TRUE
+/\ leaderTerm = 1
+
+State 3: <RevokeAndCloseOldLeader line 52, col 5 to line 60, col 62 of module AdaptiveRescaleFencing>
+/\ callbackIgnored = FALSE
+/\ callbackPending = TRUE
+/\ stateIdentity = 0
+/\ callbackEffects = 0
+/\ ownerClosed = TRUE
+/\ activeTerm = 0
+/\ callbackTerm = 1
+/\ effectTerm = 0
+/\ callbackDroppedOnHandoff = FALSE
+/\ effectState = 0
+/\ callbackState = 1
+/\ callbackQueued = TRUE
+/\ leaderTerm = 2
+
+State 4: <GrantNewLeader line 63, col 5 to line 70, col 62 of module AdaptiveRescaleFencing>
+/\ callbackIgnored = FALSE
+/\ callbackPending = TRUE
+/\ stateIdentity = 3
+/\ callbackEffects = 0
+/\ ownerClosed = FALSE
+/\ activeTerm = 2
+/\ callbackTerm = 1
+/\ effectTerm = 0
+/\ callbackDroppedOnHandoff = FALSE
+/\ effectState = 0
+/\ callbackState = 1
+/\ callbackQueued = TRUE
+/\ leaderTerm = 2
+
+State 5: <FireCallback line 73, col 5 to line 93, col 64 of module AdaptiveRescaleFencing>
+/\ callbackIgnored = TRUE
+/\ callbackPending = FALSE
+/\ stateIdentity = 3
+/\ callbackEffects = 0
+/\ ownerClosed = FALSE
+/\ activeTerm = 2
+/\ callbackTerm = 1
+/\ effectTerm = 0
+/\ callbackDroppedOnHandoff = null
+/\ effectState = 0
+/\ callbackState = 1
+/\ callbackQueued = TRUE
+/\ leaderTerm = 2
+
+21 states generated, 17 distinct states found, 6 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-18 22:38:33)

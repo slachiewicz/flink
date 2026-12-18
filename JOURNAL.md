@@ -1,5 +1,13 @@
 # Execution journal · 2026-12-16
 
+## 2026-12-18 · five bounded protocol probes
+
+- Added executable TLA+ models for checkpoint abort vs late acknowledgment, task execution-attempt fencing, three-region failover closure, and AdaptiveScheduler callback state/leader fencing; retained the existing two-epoch partition-timer case as the fifth protocol. Every new model is bounded, has source anchors, states its assumptions, and is described in `specs/protocol-expansion/README.md`.
+- Added explicit non-vacuity traces and negative controls. `make protocol-check` and `make protocol-stock-check` each completed 16 runs: 8 configured safety/liveness or fence-isolation checks verified, and 8 expected witness/mutation/current-policy counterexamples were found. The stock TLC outcomes and state counts exactly matched the local FPSet run. No parser errors, timeouts, or unexpected traces occurred. A first stock run under the restricted sandbox failed before exploration because TLC could not open its local RMI listener; the approved rerun completed all 16 cases.
+- Added `scripts/check_protocol_expansion.py`, generated Markdown/JSON manifests and raw traces under `reports/protocol-expansion/`, source mappings for six Flink classes at `ca17e52868e2da8995c9d7a2dcb942c083a28bc1`, an audit check for local/stock result parity, and a local CI workflow step. No Java test or Flink production source was changed.
+- Limits: four of the five probes remain abstract only. Scheduler recognition is assumed as a precondition for attempt replacement; regional liveness assumes resources and main-thread scheduling progress; AdaptiveScheduler/JobMaster handoff is an abstraction, not full leader-election or RPC fencing; Linux CI is unrun.
+- Review follow-up: attempt-local failure and independent scheduler recognition are separate model actions; the model does not claim that this recognition route exists for FLINK-40078. Regional `ProgressSpec` now checks closure and recovery liveness. AdaptiveScheduler separates same-leader rescale state fencing from leadership handoff and checks leader-only/state-only guards individually; each guard suffices for the forced handoff schedule, while the rescale-only state-fence mutation is detected. This demonstrates sensitivity for those sequences, not that both guards are necessary in general.
+
 ## 2026-12-17 · finding remediation
 
 Reran every gate on the existing workspace: SANY parse, 29 source snapshots, 55-run TLC matrix, mutation matrix, Java replay with and without restart under JDK 17. All expected outcomes matched. Commissioned a fresh-context adversarial review; it found no High-severity defect and six Medium/Low precision issues. Fixed all six in the artifacts instead of only documenting them.
