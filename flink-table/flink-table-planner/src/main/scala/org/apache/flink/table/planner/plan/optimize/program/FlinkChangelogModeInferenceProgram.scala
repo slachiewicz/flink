@@ -1391,9 +1391,8 @@ class FlinkChangelogModeInferenceProgram extends FlinkOptimizeProgram[StreamOpti
             _: StreamPhysicalLimit | _: StreamPhysicalPythonGroupAggregate |
             _: StreamPhysicalPythonGroupTableAggregate | _: StreamPhysicalGroupWindowAggregateBase |
             _: StreamPhysicalWindowAggregate | _: StreamPhysicalSort | _: StreamPhysicalRank |
-            _: StreamPhysicalSortLimit | _: StreamPhysicalTemporalJoin |
-            _: StreamPhysicalLateralSnapshotJoin | _: StreamPhysicalCorrelateBase |
-            _: StreamPhysicalLookupJoin | _: StreamPhysicalWatermarkAssigner |
+            _: StreamPhysicalSortLimit | _: StreamPhysicalLateralSnapshotJoin |
+            _: StreamPhysicalCorrelateBase | _: StreamPhysicalLookupJoin |
             _: StreamPhysicalWindowTableFunction | _: StreamPhysicalWindowRank |
             _: StreamPhysicalWindowDeduplicate | _: StreamPhysicalTemporalSort |
             _: StreamPhysicalMatch | _: StreamPhysicalOverAggregate |
@@ -1407,6 +1406,24 @@ class FlinkChangelogModeInferenceProgram extends FlinkOptimizeProgram[StreamOpti
               this.visit(child, fullDeleteOrNone(childModifyKindSet))
           }.toList
           createNewNode(rel, Some(children.flatten), fullDeleteOrNone(getModifyKindSet(rel)))
+
+        case temporalJoin: StreamPhysicalTemporalJoin =>
+          val left = temporalJoin.getLeft.asInstanceOf[StreamPhysicalRel]
+          val right = temporalJoin.getRight.asInstanceOf[StreamPhysicalRel]
+          val rightModifyKindSet = getModifyKindSet(right)
+          // The right input of an event-time temporal join has no ChangelogNormalize that could
+          // provide full deletes. The join only needs the key and the rowtime of a delete.
+          val newRight = this
+            .visit(right, fullDeleteOrNone(rightModifyKindSet))
+            .orElse(this.visit(right, deleteOnKeyOrNone(rightModifyKindSet)))
+          (this.visit(left, fullDeleteOrNone(getModifyKindSet(left))), newRight) match {
+            case (Some(l), Some(r)) =>
+              createNewNode(
+                temporalJoin,
+                Some(List(l, r)),
+                fullDeleteOrNone(getModifyKindSet(temporalJoin)))
+            case _ => None
+          }
 
         case process: StreamPhysicalProcessTableFunction =>
           // Required delete traits depend on the table argument declaration,
@@ -1525,7 +1542,8 @@ class FlinkChangelogModeInferenceProgram extends FlinkOptimizeProgram[StreamOpti
           }
 
         case _: StreamPhysicalExchange | _: StreamPhysicalExpand |
-            _: StreamPhysicalMiniBatchAssigner | _: StreamPhysicalDropUpdateBefore =>
+            _: StreamPhysicalMiniBatchAssigner | _: StreamPhysicalWatermarkAssigner |
+            _: StreamPhysicalDropUpdateBefore =>
           // transparent forward requiredTrait to children
           visitChildren(rel, requiredTrait) match {
             case None => None

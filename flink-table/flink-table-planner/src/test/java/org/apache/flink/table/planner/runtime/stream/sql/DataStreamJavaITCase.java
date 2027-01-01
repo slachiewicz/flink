@@ -588,6 +588,74 @@ class DataStreamJavaITCase {
     }
 
     @TestTemplate
+    void testFromChangelogStreamUpsertWithWatermarkOnComputedColumn() {
+        final StreamTableEnvironment tableEnv = StreamTableEnvironment.create(env);
+
+        final DataStream<Row> changelogStream =
+                env.fromData(
+                        Types.ROW_NAMED(new String[] {"id", "ms"}, Types.INT, Types.LONG),
+                        Row.ofKind(RowKind.INSERT, 1, 1000L),
+                        Row.ofKind(RowKind.INSERT, 2, 2000L),
+                        Row.ofKind(RowKind.DELETE, 1, null));
+        tableEnv.createTemporaryView(
+                "t",
+                tableEnv.fromChangelogStream(
+                        changelogStream,
+                        Schema.newBuilder()
+                                .column("id", INT().notNull())
+                                .column("ms", BIGINT())
+                                .columnByExpression("ts", "TO_TIMESTAMP_LTZ(ms, 3)")
+                                .watermark("ts", "ts")
+                                .primaryKey("id")
+                                .build(),
+                        ChangelogMode.upsert()));
+
+        testResult(
+                tableEnv.executeSql("SELECT * FROM t"),
+                Row.ofKind(RowKind.INSERT, 1, 1000L, Instant.ofEpochMilli(1000)),
+                Row.ofKind(RowKind.INSERT, 2, 2000L, Instant.ofEpochMilli(2000)),
+                Row.ofKind(RowKind.DELETE, 1, 1000L, Instant.ofEpochMilli(1000)));
+    }
+
+    @TestTemplate
+    void testFromAndToChangelogStreamUpsertWithWatermarkAndFullDelete() throws Exception {
+        final StreamTableEnvironment tableEnv = StreamTableEnvironment.create(env);
+
+        final DataStream<Row> changelogStream =
+                env.fromData(
+                        Types.ROW_NAMED(
+                                new String[] {"id", "v", "ts"},
+                                Types.INT,
+                                Types.STRING,
+                                Types.INSTANT),
+                        Row.ofKind(RowKind.INSERT, 1, "a", Instant.ofEpochMilli(1000)),
+                        Row.ofKind(RowKind.INSERT, 2, "b", Instant.ofEpochMilli(2000)),
+                        Row.ofKind(RowKind.DELETE, 1, null, null));
+        tableEnv.createTemporaryView(
+                "t",
+                tableEnv.fromChangelogStream(
+                        changelogStream,
+                        Schema.newBuilder()
+                                .column("id", INT().notNull())
+                                .column("v", STRING())
+                                .column("ts", TIMESTAMP_LTZ(3))
+                                .watermark("ts", "ts")
+                                .primaryKey("id")
+                                .build(),
+                        ChangelogMode.upsert()));
+
+        testResult(
+                tableEnv.toChangelogStream(
+                        tableEnv.sqlQuery("SELECT id, v FROM t"),
+                        Schema.newBuilder().primaryKey("id").build(),
+                        // expect full deletes, therefore, require changelog normalize
+                        ChangelogMode.upsert(false)),
+                Row.ofKind(RowKind.INSERT, 1, "a"),
+                Row.ofKind(RowKind.INSERT, 2, "b"),
+                Row.ofKind(RowKind.DELETE, 1, "a"));
+    }
+
+    @TestTemplate
     void testFromAndToChangelogStreamUpsert() throws Exception {
         final StreamTableEnvironment tableEnv = StreamTableEnvironment.create(env);
 
