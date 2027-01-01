@@ -29,8 +29,11 @@ import org.apache.flink.table.data.GenericRowData;
 import org.apache.flink.table.data.RowData;
 import org.apache.flink.table.runtime.generated.GeneratedWatermarkGenerator;
 import org.apache.flink.table.runtime.generated.WatermarkGenerator;
+import org.apache.flink.types.RowKind;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import javax.annotation.Nullable;
 
@@ -40,6 +43,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static org.apache.flink.table.runtime.operators.wmassigners.WatermarkAssignerOperator.calculateProcessingTimeTimerInterval;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.fail;
 
 /** Tests of {@link WatermarkAssignerOperator}. */
@@ -166,6 +170,38 @@ class WatermarkAssignerOperatorTest extends WatermarkAssignerOperatorTestBase {
 
         stepProcessingTime(testHarness, idleTimeout * 20, idleTimeout * 30, idleTimeout / 10);
         assertThat(testHarness.getOutput()).containsExactly(WatermarkStatus.IDLE);
+    }
+
+    @Test
+    void testDeleteWithNullRowtimeIsForwarded() throws Exception {
+        OneInputStreamOperatorTestHarness<RowData, RowData> testHarness =
+                createTestHarness(0, WATERMARK_GENERATOR, -1);
+        testHarness.getExecutionConfig().setAutoWatermarkInterval(50);
+        testHarness.open();
+
+        StreamRecord<RowData> insert = new StreamRecord<>(GenericRowData.of(4L));
+        StreamRecord<RowData> delete =
+                new StreamRecord<>(GenericRowData.ofKind(RowKind.DELETE, (Object) null));
+        testHarness.processElement(insert);
+        testHarness.processElement(delete);
+        testHarness.setProcessingTime(51);
+
+        assertThat(testHarness.getOutput()).containsExactly(insert, delete, new Watermark(3));
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = RowKind.class, mode = EnumSource.Mode.EXCLUDE, names = "DELETE")
+    void testNullRowtimeFailsForOtherRowKinds(RowKind rowKind) throws Exception {
+        OneInputStreamOperatorTestHarness<RowData, RowData> testHarness =
+                createTestHarness(0, WATERMARK_GENERATOR, -1);
+        testHarness.open();
+
+        assertThatThrownBy(
+                        () ->
+                                testHarness.processElement(
+                                        new StreamRecord<>(
+                                                GenericRowData.ofKind(rowKind, (Object) null))))
+                .hasMessageContaining("RowTime field should not be null");
     }
 
     private void stepProcessingTime(

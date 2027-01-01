@@ -91,6 +91,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.time.DayOfWeek;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
@@ -555,6 +556,35 @@ class DataStreamJavaITCase {
         final Table result = tableEnv.sqlQuery("SELECT f0, SUM(f1) FROM t GROUP BY f0");
 
         testResult(result.execute(), getOutput(inputOrOutput));
+    }
+
+    @TestTemplate
+    void testFromChangelogStreamUpsertWithWatermarkAndKeyOnlyDelete() {
+        final StreamTableEnvironment tableEnv = StreamTableEnvironment.create(env);
+
+        final DataStream<Row> changelogStream =
+                env.fromData(
+                        Types.ROW_NAMED(new String[] {"id", "ts"}, Types.INT, Types.INSTANT),
+                        Row.ofKind(RowKind.INSERT, 1, Instant.ofEpochMilli(1000)),
+                        Row.ofKind(RowKind.INSERT, 2, Instant.ofEpochMilli(2000)),
+                        Row.ofKind(RowKind.DELETE, 1, null));
+        tableEnv.createTemporaryView(
+                "t",
+                tableEnv.fromChangelogStream(
+                        changelogStream,
+                        Schema.newBuilder()
+                                .column("id", INT().notNull())
+                                .column("ts", TIMESTAMP_LTZ(3))
+                                .watermark("ts", "ts")
+                                .primaryKey("id")
+                                .build(),
+                        ChangelogMode.upsert()));
+
+        testResult(
+                tableEnv.executeSql("SELECT * FROM t"),
+                Row.ofKind(RowKind.INSERT, 1, Instant.ofEpochMilli(1000)),
+                Row.ofKind(RowKind.INSERT, 2, Instant.ofEpochMilli(2000)),
+                Row.ofKind(RowKind.DELETE, 1, Instant.ofEpochMilli(1000)));
     }
 
     @TestTemplate

@@ -207,6 +207,14 @@ public class TemporalRowTimeJoinOperator extends BaseTwoInputStreamOperatorWithS
     @Override
     public void processElement2(StreamRecord<RowData> element) throws Exception {
         RowData row = element.getValue();
+        if (row.isNullAt(rightTimeAttribute)) {
+            // e.g. a key-only delete, it cannot be assigned to a version without a rowtime
+            throw new RuntimeException(
+                    "RowTime field of the versioned (right) input of an event-time temporal join"
+                            + " should not be null, but received a "
+                            + row.getRowKind()
+                            + " row without it.");
+        }
 
         long rowTime = getRightTime(row);
         rightState.put(rowTime, row);

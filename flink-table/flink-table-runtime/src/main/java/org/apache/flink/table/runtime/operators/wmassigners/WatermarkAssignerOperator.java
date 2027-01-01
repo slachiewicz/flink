@@ -31,6 +31,7 @@ import org.apache.flink.streaming.runtime.tasks.ProcessingTimeService;
 import org.apache.flink.streaming.runtime.watermarkstatus.WatermarkStatus;
 import org.apache.flink.table.data.RowData;
 import org.apache.flink.table.runtime.generated.WatermarkGenerator;
+import org.apache.flink.types.RowKind;
 
 import static org.apache.flink.util.Preconditions.checkArgument;
 import static org.apache.flink.util.Preconditions.checkNotNull;
@@ -134,6 +135,11 @@ public class WatermarkAssignerOperator extends AbstractStreamOperator<RowData>
 
         RowData row = element.getValue();
         if (row.isNullAt(rowtimeFieldIndex)) {
+            if (row.getRowKind() == RowKind.DELETE) {
+                // a key-only delete has no rowtime and does not contribute to the watermark
+                output.collect(element);
+                return;
+            }
             throw new RuntimeException(
                     "RowTime field should not be null,"
                             + " please convert it to a non-null long value.");

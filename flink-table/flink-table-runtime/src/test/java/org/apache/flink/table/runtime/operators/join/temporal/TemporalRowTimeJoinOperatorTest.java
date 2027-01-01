@@ -34,6 +34,7 @@ import static org.apache.flink.table.runtime.util.StreamRecordUtils.insertRecord
 import static org.apache.flink.table.runtime.util.StreamRecordUtils.updateAfterRecord;
 import static org.apache.flink.table.runtime.util.StreamRecordUtils.updateBeforeRecord;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /** Harness tests for {@link TemporalRowTimeJoinOperatorTest}. */
 class TemporalRowTimeJoinOperatorTest extends TemporalTimeJoinOperatorTestBase {
@@ -114,6 +115,20 @@ class TemporalRowTimeJoinOperatorTest extends TemporalTimeJoinOperatorTestBase {
 
         assertor.assertOutputEquals("output wrong.", expectedOutput, testHarness.getOutput());
         testHarness.close();
+    }
+
+    @Test
+    void testRightRowWithoutRowtimeFails() throws Exception {
+        TemporalRowTimeJoinOperator joinOperator =
+                new TemporalRowTimeJoinOperator(rowType, rowType, joinCondition, 0, 0, 0, 0, true);
+        try (KeyedTwoInputStreamOperatorTestHarness<RowData, RowData, RowData, RowData>
+                testHarness = createTestHarness(joinOperator)) {
+            testHarness.open();
+            testHarness.processElement2(insertRecord(2L, "k1", "1a2"));
+
+            assertThatThrownBy(() -> testHarness.processElement2(deleteRecord(null, "k1", null)))
+                    .hasMessageContaining("should not be null, but received a DELETE row");
+        }
     }
 
     /** Test rowtime temporal join when set idle state retention. */
